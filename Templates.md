@@ -1,0 +1,1 @@
+Templates (Vorlagen) können in der Pensionsverwaltung angelegt werden und in verschiedenen Bereichen der Anwendung wiederverwendet werden.
