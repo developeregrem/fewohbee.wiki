@@ -54,7 +54,7 @@ Da diese Prozessoptimierung auch für andere kleinere bis mittlere Beherbergungs
 
 ### Übersicht einer Rechnung
 
-![Invoice Dteails](https://github.com/developeregrem/pve-examples/blob/master/images/invoice-details.png)
+![Invoice Details](https://github.com/developeregrem/pve-examples/blob/master/images/invoice-details.png)
 
 ### Statistik (Auslastung)
 
