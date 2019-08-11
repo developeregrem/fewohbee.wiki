@@ -3,6 +3,8 @@
 * [Funktionen](#functions)
 * [Impressionen / Bilder](#images)
 * [Installation](https://github.com/developeregrem/pve/wiki/Installation)
+  * [Vorwort](https://github.com/developeregrem/pve/wiki/Installation#vorwort)
+  * [Anforderungen](https://github.com/developeregrem/pve/wiki/Installation#requirements)
   * [Hardware](https://github.com/developeregrem/pve/wiki/Hardware)
   * [Software](https://github.com/developeregrem/pve/wiki/Software)
 * Verwendung
