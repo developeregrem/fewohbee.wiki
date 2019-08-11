@@ -2,7 +2,9 @@
 * [Über die Anwendung](#about)
 * [Funktionen](#functions)
 * [Impressionen / Bilder](#images)
-* Installation
+* [Installation](https://github.com/developeregrem/pve/wiki/Installation)
+  * [Hardware](https://github.com/developeregrem/pve/wiki/Hardware)
+  * [Software](https://github.com/developeregrem/pve/wiki/Software)
 * Verwendung
   * [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte)
   * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
