@@ -1,10 +1,10 @@
 # Übersicht
-Templates (Vorlagen) können in der Pensionsverwaltung angelegt werden und in verschiedenen Bereichen der Anwendung wiederverwendet werden.
+Templates (Vorlagen) können in der Pensionsverwaltung angelegt werden und in verschiedenen Bereichen der Anwendung wiederverwendet werden, um Exporte zu PDF oder E-Mail individuelle gestalten zu können.
 
 > Das Anlegen einer Vorlage ist derzeit noch nicht sehr intuitiv und erfordert für eine speziellere Verwendung noch etwas Expertenwissen (z.B. Twig). Es ist daher ratsam die bereitgestellten [Beispiele](https://github.com/developeregrem/pve-examples/tree/master/templates) als Basis zu nehmen und sukzessiv anzupassen.
 
 # Verwendung
-Vorlagen können innerhalb der Anwendung an den folgenden Stellen verwendet werden:
+Vorlagen können innerhalb der Anwendung für die folgenden Zwecke verwendet werden:
 
 * Rechnung erzeugen (PDF)
 * Konversationen für eine Reservierung
