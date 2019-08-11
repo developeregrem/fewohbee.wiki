@@ -13,6 +13,8 @@
 * Für Entwickler
   * Technologie Stack
 
+> Das Wiki befindet sich derzeit noch im Aufbau. Inhalte werden nach und nach hinzugefügt. Sollte etwas wichtiges fehlen kontaktier mich gerne unter alex.pensionsverwaltung (at) gmail.com.
+
 <a name="about"></a>
 ## Über die Anwendung
 
