@@ -8,7 +8,7 @@ Grundlegend gibt es die folgenden Möglichkeiten, die Pensionsverwaltung einzuse
 
 Da die Sicherheit der Daten und der Anwendung an erster Stelle steht, ist es empfehlenswert die Anwendung im selben Netzwerk zu betreiben, indem sich auch der oder die PCs befindet, mit denen die Unterkunft derzeit verwaltet wird.
 
-Sofern in der Unterkunft nur Arbeits-PC existiert, wäre es grundlegend auch denkbar die Anwendung auf eben diesem PC mitzuinstallieren. Die bevorzugte Variante ist jedoch ein eigenes Stück Hardware anzuschaffen, auf dem ausschließlich die Anwendung läuft. Dies hat folgende Vorteile:
+Sofern in der Unterkunft nur ein Arbeits-PC existiert, wäre es grundlegend auch denkbar die Anwendung auf eben diesem PC mitzuinstallieren. Die bevorzugte Variante ist jedoch ein eigenes Stück Hardware anzuschaffen, auf dem ausschließlich die Anwendung läuft. Dies hat folgende Vorteile:
 
 * Sollte der Arbeits-PC einmal ausfallen, sind alle Daten weiterhin verfügbar und nicht verloren.
 * Der Zugriff kann von jedem Gerät PC oder Smartphone erfolgen, die Anwendung ist nicht an ein best. Gerät gekoppelt
