@@ -77,13 +77,13 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
     > Passwort generieren z.B. mit `openssl rand -base64 32` 
 
   * für den verschlüsselten Zugriff mit dem Browser mittels http**s** stehen zwei Möglichkeiten Bereit:
-    * Selbst signiertes Zertifikat, falls die Anwendung _nicht_ über eine öffentliche IP Adresse aufgerufen werden kann
+    * Selbst signiertes Zertifikat, falls die Anwendung _nicht_ über eine öffentliche IP Adresse aufgerufen werden kann.
 
       > setze: `LETSENCRYPT=false` und `SELF_SIGNED=true`
 
     * Letsencrypt Zertifikat, falls die Anwendung über eine öffentliche IP aufgerufen werden kann.
 
-      > setze: `LETSENCRYPT=false` und `SELF_SIGNED=true`
+      > setze: `LETSENCRYPT=true` und `SELF_SIGNED=false`
 
   * Pensionsverwaltungs spezifische Einstellungen
     * erzeuge und setze einen zufälligen Wert für `APP_SECRET`
