@@ -135,7 +135,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 <a name="updates"></a>
 # Updates
 
-In dem Ordner pve-dockerized existiert ein Script, mit dem die Anwendung vollautomatisch aktualisiert werden kann. Hierfür die folgenden Befehle ausführen:
+In dem Ordner `pve-dockerized` existiert ein Script, mit dem die Anwendung vollautomatisch aktualisiert werden kann. Hierfür die folgenden Befehle ausführen:
 
 ````
 chmod +x update-docker.sh
