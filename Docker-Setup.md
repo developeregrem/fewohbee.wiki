@@ -88,7 +88,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
   * Pensionsverwaltungs spezifische Einstellungen
     * erzeuge und setze einen zufälligen Wert für `APP_SECRET`
 
-      > z.B. mittels openssl rand 23 | sha1sum
+      > z.B. mittels `openssl rand 23 | sha1sum`
 
     * unter `DATABASE_URL` hier den Wert `db_password` mit dem Wert des Parameters `MYSQL_PASSWORD` ersetzen.
     * Um aus der Anwendung heraus Mails senden zu können, muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter MAILER_URL eingetragen.
