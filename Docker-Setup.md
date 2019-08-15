@@ -6,6 +6,7 @@
   * [Anwendung starten](#app-start)
 * [Pensionsverwaltung initialisieren](#pve-init)
 * [Updates](#updates)
+* [Datenbank Backups](#db-backups)
 
 Mit [pve-dockerized](https://github.com/developeregrem/pve-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung in der aktuell stabilen Version laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
 
@@ -143,3 +144,34 @@ chmod +x update-docker.sh
 ````
 
 Der letzte Befehl aktualisiert alle eingesetzten Images und lädt die neueste (stabile) Version der Pensionsverwaltung herunter.
+
+<a name="db-backups"></a>
+# Datenbank Backups
+
+In dem Ordner `pve-dockerized` existiert ein Script, mit dem eine vollautomatische Sicherung der Datenbank angelegt werden kann. 
+
+* Hierfür empfiehlt es sich einen separaten Datenbank Nutzer anzulegen.
+
+  > Der Name und das Passwort wurden initial bereits bei der [Konfiguration](#configuration) der `.env` Datei definiert: `MYSQL_BACKUP_USER` und `MYSQL_BACKUP_PASSWORD`
+
+  ````
+    docker-compose exec db /bin/sh
+    mysql -uroot -p
+  ````
+
+  gib das MySQL root-Passwort aus der `.env` Datei ein (`MYSQL_ROOT_PASSWORD`) und führe den folgenden SQL Befehl aus.
+
+  ````
+    GRANT LOCK TABLES, SELECT ON *.* TO '<backupuser>'@'%' IDENTIFIED BY '<pw>';
+  ````
+
+  Die Werte für `<backupuser>` und `<pw>` müssen durch die Werte aus der `.env` Datei ersetzt werden (`MYSQL_BACKUP_USER` und `MYSQL_BACKUP_PASSWORD`).
+
+* Anschließend zweimal `Strg + D` drücken, um sich aus der Datenbank abzumelden und wieder zurück in den `pve-dockerized` Ordner zu gelangen.
+* Anschließend das Backupscript ausführen
+
+  ````
+    chmod +x backup-db.sh
+    ./backup-db.sh
+  ````
+  > Die Datanbank-Backups sind im Ordner `../dbbackup` zu finden.
