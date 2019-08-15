@@ -26,4 +26,5 @@ Einige werden sich jetzt vermutlich denken, so ein separater Server ist doch gro
 
 Ich selbst habe zurzeit den [Odroid C2](https://www.hardkernel.com/shop/odroid-c2/) von hardkernel im Einsatz. 
 Als Betriebssystem kommt das Linux derivat [Armbian](https://www.armbian.com/odroid-c2/) in der headless Variante zum Einsatz.
-Um den Installationsaufwand gering zu halten habe ich die benötigte Software (siehe [Anforderungen](https://github.com/developeregrem/pve/wiki/Installation#requirements)) in Form von Docker-Images und docker-compose vorkonfiguriert [hier](https://github.com/developeregrem/acme-php-nginx-dockerized) bereitgestellt.
+
+Um den Installationsaufwand gering zu halten habe ich die benötigte Software (siehe [Anforderungen](https://github.com/developeregrem/pve/wiki/Installation#requirements)) in Form von Docker-Images und docker-compose vorkonfiguriert bereitgestellt siehe: [Docker-Setup](https://github.com/developeregrem/pve/wiki/Docker-Setup).
