@@ -121,6 +121,8 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 <a name="pve-init"></a>
 # Pensionsverwaltung initialisieren
 
+* mittels
+
   `docker-compose exec --user www-data php /bin/sh -c "php pve/bin/console app:first-run"`
 
 * Zuletzt mit einem Webbrowser auf die Anwendung zugreifen (hier im Beispiel mit)
