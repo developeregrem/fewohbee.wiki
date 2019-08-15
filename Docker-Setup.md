@@ -135,6 +135,8 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login.
 
+* Um die Anwendung zu nutzen, bitte die Anleitung [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte) beachten.
+
 <a name="updates"></a>
 # Updates
 
