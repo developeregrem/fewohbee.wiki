@@ -5,8 +5,9 @@
   * [Konfiguration](#configuration)
   * [Anwendung starten](#app-start)
 * [Pensionsverwaltung initialisieren](#pve-init)
+* [Updates](#updates)
 
-Mit [pve-dockerized](https://github.com/developeregrem/pve-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
+Mit [pve-dockerized](https://github.com/developeregrem/pve-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung in der aktuell stabilen Version laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
 
 Auf dieser seite wird beschrieben, wie die Pensionsverwaltung mithilfe von Docker und docker-compose verwendet werden kann.
 
@@ -129,4 +130,16 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   https://pve
 
-  > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login .
+  > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login.
+
+<a name="updates"></a>
+# Updates
+
+In dem Ordner pve-dockerized existiert ein Script, mit dem die Anwendung vollautomatisch aktualisiert werden kann. Hierfür die folgenden Befehle ausführen:
+
+````
+chmod +x update-docker.sh
+./update-docker.sh
+````
+
+Der letzte Befehl aktualisiert alle eingesetzten Images und lädt die neueste (stabile) Version der Pensionsverwaltung herunter.
