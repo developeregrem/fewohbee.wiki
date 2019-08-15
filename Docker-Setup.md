@@ -104,6 +104,8 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   `docker-compose up -d`
 
+  > mit `-d` wird auch sichergestellt, dass die Anwendung bei einem Neustart des Betriebssystems automatisch mitgestartet wird.
+
 * SSL Zertifikat für den verschlüsselten Zugriff mit https erzeugen lassen
 
   `docker-compose exec acme /bin/sh -c "./run.sh"`
