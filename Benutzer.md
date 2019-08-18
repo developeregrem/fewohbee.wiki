@@ -23,7 +23,7 @@ Klickt man in der Benutzerübersicht unter Aktionen auf das Symbol ![Bearbeiten]
 
 ## Benutzer löschen
 
-Klickt man in der Benutzerübersicht unter Aktionen auf das Symbol ![Löschen](https://github.com/developeregrem/pve-examples/blob/master/images/delete.png) erhält man die Detailansicht des Nutzers.
+Klickt man in der Benutzerübersicht unter Aktionen auf das Symbol ![Löschen](https://github.com/developeregrem/pve-examples/blob/master/images/delete.png) kann das ausgewählte Element gelöscht werden.
 
 ## Rollen
 
