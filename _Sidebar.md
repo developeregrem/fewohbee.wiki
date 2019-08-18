@@ -9,7 +9,7 @@
   * [Software](https://github.com/developeregrem/pve/wiki/Software)
 * Verwendung
   * [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte)
-  * [Einstellungen](#)
+  * Einstellungen
     * [Benutzer](https://github.com/developeregrem/pve/wiki/Benutzer)
     * [Zimmer](https://github.com/developeregrem/pve/wiki/Zimmer)
     * [Preisliste](https://github.com/developeregrem/pve/wiki/Preisliste)
