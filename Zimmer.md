@@ -30,3 +30,5 @@ Klickt man in der Übersicht unter Aktionen auf das Symbol ![Bearbeiten](https:/
 ## Löschen
 
 Klickt man in der Übersicht unter Aktionen auf das Symbol ![Löschen](https://github.com/developeregrem/pve-examples/blob/master/images/delete.png) kann das ausgewählte Element gelöscht werden.
+
+> Ein Zimmer darf nur gelöscht werden, wenn keine Reservierungen diesem Zimmer zugeordnet sind.
