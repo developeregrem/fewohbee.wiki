@@ -1,5 +1,5 @@
 
-Über den Menüpunkt `Einstellungen -> Niederlassungen` gelangt man zur Verwaltung seiner Niederlassungen. In der Pensionsverwaltung ist es möglich mehr als ein Objekt oder Niederlassung zu verwaltung. Verfügt man über mehrere Standorte oder Objekte können diese hier hinterlegt werden. In den Einzelnen Ansichten (z.B. Reservierungsübersicht), kann die Auswahl für einen bestimmten Standort oder Objekt eingegrenzt werden. 
+Über den Menüpunkt `Einstellungen -> Niederlassungen` gelangt man zur Verwaltung seiner Niederlassungen. In der Pensionsverwaltung ist es möglich mehr als ein Objekt oder Niederlassung zu verwalten. Verfügt man über mehrere Standorte oder Objekte können diese hier hinterlegt werden. In den Einzelnen Ansichten (z.B. Reservierungsübersicht), kann die Auswahl für einen bestimmten Standort oder Objekt eingegrenzt werden. 
 
 ## Niederlassungsübersicht
 
