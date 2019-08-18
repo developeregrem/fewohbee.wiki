@@ -14,7 +14,7 @@
     * [Zimmer](https://github.com/developeregrem/pve/wiki/Zimmer)
     * [Preisliste](https://github.com/developeregrem/pve/wiki/Preisliste)
     * [Niederlassungen](https://github.com/developeregrem/pve/wiki/Niederlassungen)
-    * [Reservierungsherkunft](https://github.com/developeregrem/pve/wiki/Reservierungsherkunft)
+    * [Res. Herkunft](https://github.com/developeregrem/pve/wiki/Reservierungsherkunft)
     * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
 * Für Entwickler
   * Technologie Stack
