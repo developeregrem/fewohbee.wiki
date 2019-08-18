@@ -11,6 +11,8 @@
   * [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte)
   * [Einstellungen](#)
     * [Benutzer](https://github.com/developeregrem/pve/wiki/Benutzer)
+    * [Zimmer](https://github.com/developeregrem/pve/wiki/Zimmer)
+    * [Niederlassungen](https://github.com/developeregrem/pve/wiki/Niederlassungen)
     * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
 * Für Entwickler
   * Technologie Stack
