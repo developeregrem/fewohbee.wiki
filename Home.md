@@ -10,7 +10,13 @@
   * [Software](https://github.com/developeregrem/pve/wiki/Software)
 * Verwendung
   * [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte)
-  * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
+  * Einstellungen
+    * [Benutzer](https://github.com/developeregrem/pve/wiki/Benutzer)
+    * [Zimmer](https://github.com/developeregrem/pve/wiki/Zimmer)
+    * [Preisliste](https://github.com/developeregrem/pve/wiki/Preisliste)
+    * [Niederlassungen](https://github.com/developeregrem/pve/wiki/Niederlassungen)
+    * [Res. Herkunft](https://github.com/developeregrem/pve/wiki/Reservierungsherkunft)
+    * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
 * Für Entwickler
   * Technologie Stack
 
