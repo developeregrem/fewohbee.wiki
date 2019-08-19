@@ -38,7 +38,7 @@ Wurde ein Gast ausgewählt oder angelegt, gelangt man zur Übersicht der Reservi
 
 ![Reservation Add](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-add-4.png) 
 
-Über den Menüpunkt `Gäste in diesem Zimmer` können weitere Gäste hinzugefügt werden. Sollte derjenige der Reserviert haben nicht der Gast sein, so kann dies ebenfalls über diesen Menüpunkt angepasst werden.
+Über den Menüpunkt `Gäste in diesem Zimmer` können weitere Gäste hinzugefügt werden. Sollte derjenige der Reserviert hat nicht der Gast sein, so kann dies ebenfalls über diesen Menüpunkt angepasst werden.
 
 ![Reservation Add](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-add-5.png)
 
