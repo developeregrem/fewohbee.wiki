@@ -1,5 +1,5 @@
 
-Über den Menüpunkt `Reservierungsübersicht` gelangt gelangt man zum Herzstück der Pensionsverwaltung. Hier wird das Reservierungsbuch mit allen Reservierungen dargestellt.
+Über den Menüpunkt `Reservierungsübersicht` gelangt man zum Herzstück der Pensionsverwaltung. Hier wird das Reservierungsbuch mit allen Reservierungen dargestellt.
 
 ## Übersicht
 
