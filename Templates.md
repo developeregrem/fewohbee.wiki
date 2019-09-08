@@ -46,6 +46,12 @@ Den Vorlagentyp kann man unter "Vorlage hinzufügen" beim Anlegen auswählen, wi
 
 Vorlagen können mithilfe des Editors optisch an die eigenen Bedürfnisse angepasst werden.
 
+Das Feld `zusätzliche Paramater (JSON-String)` beinhaltet Parameter, die Einfluss auf das exportierte PDF Dokument haben.
+* orientation - Orientierung
+  * 'P': Portrait (Hochformat)
+  * 'L': Landscape (Querformat)
+* die anderen haben, entsprechend ihrer Namensgebung, Auswirkungen auf die Seitenränder (Angaben in Pixel)
+
 Darüber Hinaus können je nach Vorlagentyp verschiedene Bausteine in die Vorlage eingefügt werden. Diese Platzhalter werden dann bei dem eigentlichen Export mit den jeweiligen Daten gefüllt. Somit kann in dieser Übersicht eine allgemeingültige Vorlage für z.B. Rechnungen erstellt werden. Die Platzhalter werden dann beim Erzeugen einer ausgewählten Rechnung mit den realen Werten ersetzt.
 
 ### Baustein/Platzhalter hinzufügen
