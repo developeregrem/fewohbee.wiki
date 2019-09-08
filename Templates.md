@@ -63,3 +63,11 @@ Anbei ein Beispiel, für den Vorlagentyp PDF Rechnung:
 ![Template Example Insert](https://github.com/developeregrem/pve-examples/blob/master/images/templates-template-insert.png)
 
 > Im Hintergrund wird HTML Code erzeugt (siehe Ansicht: Quelltext im Editor). Wer Erfahrung mit HTML/CSS besitz, kann die Optik der Ausgabe beliebig anpassen, auch über die Möglichkeiten des WYSIWYG-Editors hinaus. Zur PDF Erzeugung wird der HTML Coder herangezogen.
+
+## Bearbeiten
+
+Klickt man in der Übersicht unter Aktionen auf das Symbol ![Bearbeiten](https://github.com/developeregrem/pve-examples/blob/master/images/edit.png) erhält man die Maske zum Bearbeiten. Hier können alle Felder, wie bei dem Hinzufügen, bearbeitet werden.
+
+## Löschen
+
+Klickt man in der Übersicht unter Aktionen auf das Symbol ![Löschen](https://github.com/developeregrem/pve-examples/blob/master/images/delete.png) kann das ausgewählte Element gelöscht werden.
