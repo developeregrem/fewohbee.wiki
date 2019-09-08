@@ -29,7 +29,7 @@ Nutzt man die Anwendung zum ersten mal, bietet es sich an die bereitgestellten [
 ![Quelltextansicht](https://github.com/developeregrem/pve-examples/blob/master/images/templates-examples.png)
 4. In dieser Ansicht den kompletten Inhalt mit dem aus dem 1. Schritt kopierten Inhalt ersetzen und "Speichern" klicken.
 
-Folgende Beispiele existieren:
+### Folgende Beispiele existieren:
 
 | Beispieldatei        | Vorlagentyp           |
 | ------------- |:-------------:| 
@@ -40,6 +40,26 @@ Folgende Beispiele existieren:
 | [rechnung-default.txt](https://github.com/developeregrem/pve-examples/blob/master/templates/rechnung-default.txt) | PDF Rechnung |
 
 ## Vorlage Anlegen
-Den Verwendungszweck kann man unter "Vorlage hinzufügen" beim Anlegen auswählen, wie das folgende Bild zeigt:
+Den Vorlagentyp kann man unter "Vorlage hinzufügen" beim Anlegen auswählen, wie das folgende Bild zeigt:
 
 ![Templates New](https://github.com/developeregrem/pve-examples/blob/master/images/templates-new.png)
+
+Vorlagen können mithilfe des Editors optisch an die eigenen Bedürfnisse angepasst werden.
+
+Darüber Hinaus können je nach Vorlagentyp verschiedene Bausteine in die Vorlage eingefügt werden. Diese Platzhalter werden dann bei dem eigentlichen Export mit den jeweiligen Daten gefüllt. Somit kann in dieser Übersicht eine allgemeingültige Vorlage für z.B. Rechnungen erstellt werden. Die Platzhalter werden dann beim Erzeugen einer ausgewählten Rechnung mit den realen Werten ersetzt.
+
+### Baustein/Platzhalter hinzufügen
+
+Durch Klick auf das ![Add Template](https://github.com/developeregrem/pve-examples/blob/master/images/templates-template.png) Symbol im Editor, werden alle verfügbaren Platzhalter angezeigt. Die Liste variiert, je nach ausgewähltem Vorlagentyp.
+
+![Add Template](https://github.com/developeregrem/pve-examples/blob/master/images/templates-template-add.png)
+
+Anschließend wählt man über die Liste den Platzhalter aus, den man einfügen möchte und klickt auf "Speichern".
+
+Der Platzhalter wird an der Stelle eingefügt, wo sich der Cursor befindet.
+
+Anbei ein Beispiel, für den Vorlagentyp PDF Rechnung:
+
+![Template Example Insert](https://github.com/developeregrem/pve-examples/blob/master/images/templates-template-insert.png)
+
+> Im Hintergrund wird HTML Code erzeugt (siehe Ansicht: Quelltext im Editor). Wer Erfahrung mit HTML/CSS besitz, kann die Optik der Ausgabe beliebig anpassen, auch über die Möglichkeiten des WYSIWYG-Editors hinaus. Zur PDF Erzeugung wird der HTML Coder herangezogen.
