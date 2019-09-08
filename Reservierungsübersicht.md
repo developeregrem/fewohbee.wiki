@@ -58,6 +58,38 @@ Klickt man in der Übersicht auf eine Reservierung erhält man die Detailansicht
 
 ![Reservation Add](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-details.png)
 
+Über das Feld `Rechnungen` unten links, kann für diese Reservierung direkt eine Rechnung angelegt werden oder vorhandene Rechnungen als PDF Exportiert werden.
+
+## Konversationen
+
+In diesem Reiter können E-Mails und Dokumente auf Basis von [Vorlagen](https://github.com/developeregrem/pve/wiki/Templates) an den Gast gesendet werden.
+
+![Konversation](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-1.png)
+
+Mit Klick auf + wird eine neue Konversation hinzugefügt. Im ersten Schritt kann man weitere Reservierungen hinzufügen.
+
+![Konversation 2](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-2.png)
+
+> Reservierungen werden für das Befüllen der Platzhalter von Vorlagen verwendet. Möchte man z.B. eine Reservierungsbestätigung für mehrere Zimmer senden, so müssen alle in der Bestätigung enthaltenen Buchungen hier hinzugefügt werden.
+
+Mit Klick auf Weiter werden alle Verfügbaren Vorlagen angezeigt:
+
+![Konversation 3](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-3.png)
+
+Am Beispiel "Reservierungsbestätigung PDF" ist gezeigt, dass die Platzhalter nun mit den Inhalten der gewählten Reservierung(en) befüllt werden:
+
+![Konversation 4](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-4.png)
+
+Wählt man in der Vorlagenauswahl die Vorlage (E-Mail) "Reservierungsbestätigung" aus, so kann man den Text der E-Mail und Anhänge anpassen:
+
+![Konversation 6](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-6.png)
+
+Durch Klick auf `+` kann man auswählen, welche Datei im Anhang hinzugefügt werden soll. Hierbei können bereits der Reservierung hinzugefügte Dokumente oder neue (aus Vorlage) ausgewählt werden.
+
+![Konversation 5](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-5.png)
+
+> Durch Klick auf das Symbol ![Download](https://github.com/developeregrem/pve-examples/blob/master/images/download.png) kann man sich die gespeicherten Dokumente vor dem Versandt noch einmal ansehen.
+
 ## Bearbeiten
 
 In der Detailansicht sind alle Werte bearbeitbar. Hierfür klickt man bei dem jeweiligen Bereich auf das Symbol ![Bearbeiten](https://github.com/developeregrem/pve-examples/blob/master/images/edit.png).
