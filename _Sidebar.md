@@ -6,7 +6,7 @@
   * [Anforderungen](https://github.com/developeregrem/pve/wiki/Installation#requirements)
   * [Hardware](https://github.com/developeregrem/pve/wiki/Hardware)
   * [Docker-Setup](https://github.com/developeregrem/pve/wiki/Docker-Setup)
-  * [Software](https://github.com/developeregrem/pve/wiki/Software)
+  * [Konfiguration](https://github.com/developeregrem/pve/wiki/Konfiguration)
 * Verwendung
   * [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte)
   * [Reservierungsübersicht](https://github.com/developeregrem/pve/wiki/Reservierungsübersicht)
