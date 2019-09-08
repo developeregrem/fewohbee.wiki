@@ -90,6 +90,9 @@ Durch Klick auf `+` kann man auswählen, welche Datei im Anhang hinzugefügt wer
 
 > Durch Klick auf das Symbol ![Download](https://github.com/developeregrem/pve-examples/blob/master/images/download.png) kann man sich die gespeicherten Dokumente vor dem Versandt noch einmal ansehen.
 
+> Hinweis:
+> Um E-Mails aus der Anwendung heraus versenden zu können muss ein externer Mailanbieter verwendet werden. Dies kann z.B. der eigene Mailserver sein, der für den Versandt der geschäftlichen Mails verwendet wird. Der Mailserver muss in der Anwendung konfiguriert sein. Siehe: [Konfiguration](https://github.com/developeregrem/pve/wiki/Konfiguration) oder [Konfiguration mit Docker](https://github.com/developeregrem/pve/wiki/Docker-Setup#configuration).
+
 ## Bearbeiten
 
 In der Detailansicht sind alle Werte bearbeitbar. Hierfür klickt man bei dem jeweiligen Bereich auf das Symbol ![Bearbeiten](https://github.com/developeregrem/pve-examples/blob/master/images/edit.png).
