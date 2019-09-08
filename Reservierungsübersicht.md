@@ -42,6 +42,10 @@ Wurde ein Gast ausgewählt oder angelegt, gelangt man zur Übersicht der Reservi
 
 ![Reservation Add](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-add-5.png)
 
+> Klickt man auf ![Bearbeiten](https://github.com/developeregrem/pve-examples/blob/master/images/edit.png) werden die Stammdaten des Gastes bearbeitet. Möchte man einen anderen Gast auswählen, muss man den existierenden aus der Liste Löschen und über das + Symbol den neuen Gast auswählen.
+
+> Konversationen sind erst nach dem Speichern möglich.
+
 > Alle Einstellungen lassen sich im Nachgang noch bearbeiten.
 
 Zum Abschluss auf `Speichern` klicken.
