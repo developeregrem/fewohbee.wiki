@@ -16,6 +16,6 @@
     * [Preisliste](https://github.com/developeregrem/pve/wiki/Preisliste)
     * [Niederlassungen](https://github.com/developeregrem/pve/wiki/Niederlassungen)
     * [Res. Herkunft](https://github.com/developeregrem/pve/wiki/Reservierungsherkunft)
-    * [Templates](https://github.com/developeregrem/pve/wiki/Templates)
+    * [Vorlagen](https://github.com/developeregrem/pve/wiki/Templates)
 * Für Entwickler
   * Technologie Stack
