@@ -39,7 +39,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 * docker-compose installieren
 
   ````
-  sudo apt install python3-pip python3-dev libffi-dev
+  sudo apt install python3-pip python3-dev libffi-dev libssl-dev
   pip3 install setuptools wheel
   pip3 install docker-compose
   ````
