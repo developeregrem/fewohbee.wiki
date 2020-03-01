@@ -1,5 +1,5 @@
 # Übersicht
-Templates (Vorlagen) können in der Pensionsverwaltung angelegt werden und in verschiedenen Bereichen der Anwendung wiederverwendet werden, um Exporte zu PDF oder E-Mail individuell gestalten zu können.
+Templates (Vorlagen) können in der Pensionsverwaltung angelegt werden und in verschiedenen Bereichen der Anwendung wiederverwendet werden, um Exporte zu PDF oder E-Mail individuell gestalten zu können. Dabei werden definierte Platzhalter verwendet, welche bei der Generierung an der jeweiligen Stelle mit den echten Daten ersetzt werden.
 
 # Verwendung
 Vorlagen können innerhalb der Anwendung für die folgenden Zwecke verwendet werden:
