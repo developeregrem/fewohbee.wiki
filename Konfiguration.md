@@ -20,7 +20,10 @@
 
   * unter `DATABASE_URL` die Parameter für die Datenbank setzen.
   * `DB_SERVER_VERSION` entsprechend der Kommentare in der Datei anpassen
-  * Um aus der Anwendung heraus Mails senden zu können, muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter `MAILER_URL` eingetragen.
+
+### E-Mails
+
+  * Um aus der Anwendung heraus Mails senden zu können (Konversationen), muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter `MAILER_URL` der Datei `.env` eingetragen.
 
     > z.B.: `MAILER_URL=smtp://domain.tld:587?encryption=tls&auth_mode=login&username=<username>&password=<password>`
 
