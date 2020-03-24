@@ -3,7 +3,7 @@
 * [pve-dockerized](#pve-dockerized)
   * [Installation](#installation)
   * [Konfiguration](#configuration)
-  * [Anwendung starten](#app-start)
+  * [Anwendung manuell starten/stopen](#app-start)
 * [Pensionsverwaltung initialisieren](#pve-init)
 * [Updates](#updates)
 * [Datenbank Backups](#db-backups)
@@ -61,56 +61,26 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 <a name="configuration"></a>
 ## Konfiguration
 
-* die Datei `.env.dist` kopieren und in `.env` umbenennen
+Zur Unterstützung der Konfiguration erledigt das Script `install.sh` alle wichtigen Schritte automatisiert. Das Script leitet den Nutzer durch die restlichen Schritte:
 
-  `cp .env.dist .env`
+  `chmod +x install.sh`
 
-* `.env` mit einem Texteditor öffnen und anpassen
-  * passe den Hostnamen (`HOST_NAME`) an (z.B. pve, localhost oder mydomain.tld).
-  
-    > Unter dem Hostnamen wird später die Anwendung erreichbar sein. Wird die Anwendung im lokalen Netz installiert, kann als Hostname `pve` beibehalten werden. Später ist die Anwendung dann unter https://pve/ mit dem Webbrowser erreichbar.
-
-    > Der Hostname muss ebenfalls in den Dateien `/etc/hostname` und `/etc/hosts` eingetragen sein, sofern die Anwendung im lokalen Netzwerk installiert wird. Wer Armbian als Betriebssystem einsetzt kann dies mit dem build-in tool `armbian-config` machen.
-
-  * erzeuge und setze zufällige Passwörter für MySQL: `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `MYSQL_BACKUP_PASSWORD`
-
-    > Passwort generieren z.B. mit `openssl rand -base64 32` 
-
-  * für den verschlüsselten Zugriff mit dem Browser mittels http**s** stehen zwei Möglichkeiten Bereit:
-    * Selbst signiertes Zertifikat, falls die Anwendung _nicht_ über eine öffentliche IP Adresse aufgerufen werden kann.
-
-      > setze: `LETSENCRYPT=false` und `SELF_SIGNED=true`
-
-    * Letsencrypt Zertifikat, falls die Anwendung über eine öffentliche IP aufgerufen werden kann.
-
-      > setze: `LETSENCRYPT=true` und `SELF_SIGNED=false`
-
-  * Pensionsverwaltungs spezifische Einstellungen
-    * erzeuge und setze einen zufälligen Wert für `APP_SECRET`
-
-      > z.B. mittels `openssl rand 23 | sha1sum`
-
-    * unter `DATABASE_URL` hier den Wert `db_password` mit dem Wert des Parameters `MYSQL_PASSWORD` ersetzen.
-    * Um aus der Anwendung heraus Mails senden zu können, muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter MAILER_URL eingetragen.
-
-      > z.B.: `MAILER_URL=smtp://domain.tld:587?encryption=tls&auth_mode=login&username=<username>&password=<password>`
-
-    * die restlichen Mail Parameter entsprechend der Beispiele in der Datei anpassen
+  `./install.sh`
 
 <a name="app-start"></a>
-## Anwendung starten
+## Anwendung manuell starten/stopen
 
-* im Ordner von pve-dockerized (`/opt/pve-dockerized/`) die Anwendung starten
+Das Script `install.sh` startet die Anwendung automatisch. Möchte man Konfigurationsänderungen der Datei `.env` vornehmen, muss man die Anwendung anschließend neu starten.
+
+* im Ordner von pve-dockerized (`/opt/pve-dockerized/`) die Anwendung stopen
+
+  `docker-compose stop`
+
+* Anschließend wieder starten
 
   `docker-compose up -d`
 
   > mit `-d` wird auch sichergestellt, dass die Anwendung bei einem Neustart des Betriebssystems automatisch mitgestartet wird.
-
-* SSL Zertifikat für den verschlüsselten Zugriff mit https erzeugen lassen
-
-  `docker-compose exec acme /bin/sh -c "./run.sh"`
-
-  > Abhängig von der eingesetzten Hardware kann dies (einmalig) sehr lange dauern.
 
 * prüfen, ob alle Dienste laufen
 
@@ -123,7 +93,9 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
   > Falls einer der Dienste nicht korrekt gestartet ist kann man z.B. mittels `docker-compose logs web` auf Logs des Containers zugreifen und sehen wo das Problem liegt. (gültige Containernamen hierbei sind: web, php, db, acme, redis)
 
 <a name="pve-init"></a>
-# Pensionsverwaltung initialisieren
+# Pensionsverwaltung manuell initialisieren
+
+_(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 
 * mittels
 
