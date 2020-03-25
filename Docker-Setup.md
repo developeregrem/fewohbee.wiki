@@ -62,10 +62,12 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 ## Konfiguration
 
 Zur Unterstützung der Konfiguration erledigt das Script `install.sh` alle wichtigen Schritte automatisiert. Das Script leitet den Nutzer durch die restlichen Schritte:
+  ````
+  chmod +x install.sh
+  ./install.sh
+  ````
 
-  `chmod +x install.sh`
-
-  `./install.sh`
+Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com/developeregrem/pve/wiki/Konfiguration#e-mails) 
 
 <a name="app-start"></a>
 ## Anwendung manuell starten/stopen
