@@ -1,14 +1,14 @@
 ### Inhaltsübersicht
 * [Docker und docker-compose installieren](#docker-setup)
-* [pve-dockerized](#pve-dockerized)
+* [fewohbee-dockerized](#fewohbee-dockerized)
   * [Installation](#installation)
   * [Konfiguration](#configuration)
   * [Anwendung manuell starten/stopen](#app-start)
-* [Pensionsverwaltung initialisieren](#pve-init)
+* [Pensionsverwaltung initialisieren](#fewohbee-init)
 * [Updates](#updates)
 * [Datenbank Backups](#db-backups)
 
-Mit [pve-dockerized](https://github.com/developeregrem/pve-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung in der aktuell stabilen Version laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
+Mit [fewohbee-dockerized](https://github.com/developeregrem/fewohbee-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung in der aktuell stabilen Version laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
 
 Auf dieser seite wird beschrieben, wie die Pensionsverwaltung mithilfe von Docker und docker-compose verwendet werden kann.
 
@@ -44,8 +44,8 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
   pip3 install docker-compose
   ````
 
-<a name="pve-dockerized"></a>
-# pve-dockerized
+<a name="fewohbee-dockerized"></a>
+# fewohbee-dockerized
 
 <a name="installation"></a>
 ## Installation
@@ -53,8 +53,8 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   ````
   cd /opt
-  git clone https://github.com/developeregrem/pve-dockerized.git
-  cd pve-dockerized
+  git clone https://github.com/developeregrem/fewohbee-dockerized.git
+  cd fewohbee-dockerized
   ````
   > Falls noch nicht vorhanden, muss git installiert werden: `apt install git`
 
@@ -74,7 +74,7 @@ Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com
 
 Das Script `install.sh` startet die Anwendung automatisch. Möchte man Konfigurationsänderungen der Datei `.env` vornehmen, muss man die Anwendung anschließend neu starten.
 
-* im Ordner von pve-dockerized (`/opt/pve-dockerized/`) die Anwendung stopen
+* im Ordner von fewohbee-dockerized (`/opt/fewohbee-dockerized/`) die Anwendung stopen
 
   `docker-compose stop`
 
@@ -90,22 +90,22 @@ Das Script `install.sh` startet die Anwendung automatisch. Möchte man Konfigura
 
   Die Ausgabe sollte ähnlich der im Bild sein. Unter Status müssen alle als "Up" gelistet sein
 
-  ![docker ps](https://github.com/developeregrem/pve-examples/blob/master/images/docker-ps.png)
+  ![docker ps](https://github.com/developeregrem/fewohbee-examples/blob/master/images/docker-ps.png)
 
   > Falls einer der Dienste nicht korrekt gestartet ist kann man z.B. mittels `docker-compose logs web` auf Logs des Containers zugreifen und sehen wo das Problem liegt. (gültige Containernamen hierbei sind: web, php, db, acme, redis)
 
-<a name="pve-init"></a>
+<a name="fewohbee-init"></a>
 # Pensionsverwaltung manuell initialisieren
 
 _(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 
 * mittels
 
-  `docker-compose exec --user www-data php /bin/sh -c "php pve/bin/console app:first-run"`
+  `docker-compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:first-run"`
 
 * Zuletzt mit einem Webbrowser auf die Anwendung zugreifen (hier im Beispiel mit)
 
-  https://pve
+  https://fewohbee
 
   > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login.
 
@@ -114,7 +114,7 @@ _(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 <a name="updates"></a>
 # Updates
 
-In dem Ordner `pve-dockerized` existiert ein Script, mit dem die Anwendung vollautomatisch aktualisiert werden kann. Hierfür die folgenden Befehle ausführen:
+In dem Ordner `fewohbee-dockerized` existiert ein Script, mit dem die Anwendung vollautomatisch aktualisiert werden kann. Hierfür die folgenden Befehle ausführen:
 
 ````
 chmod +x update-docker.sh
@@ -126,7 +126,7 @@ Der letzte Befehl aktualisiert alle eingesetzten Images und lädt die neueste (s
 <a name="db-backups"></a>
 # Datenbank Backups
 
-In dem Ordner `pve-dockerized` existiert ein Script, mit dem eine vollautomatische Sicherung der Datenbank angelegt werden kann. 
+In dem Ordner `fewohbee-dockerized` existiert ein Script, mit dem eine vollautomatische Sicherung der Datenbank angelegt werden kann. 
 
   ````
     chmod +x backup-db.sh
