@@ -62,7 +62,7 @@ Klickt man in der Übersicht auf eine Reservierung erhält man die Detailansicht
 
 ## Konversationen
 
-In diesem Reiter können E-Mails und Dokumente auf Basis von [Vorlagen](https://github.com/developeregrem/pve/wiki/Templates) an den Gast gesendet werden.
+In diesem Reiter können E-Mails und Dokumente auf Basis von [Vorlagen](https://github.com/developeregrem/fewohbee/wiki/Templates) an den Gast gesendet werden.
 
 ![Konversation](https://github.com/developeregrem/pve-examples/blob/master/images/reservation-conversation-1.png)
 
@@ -91,7 +91,7 @@ Durch Klick auf `+` kann man auswählen, welche Datei im Anhang hinzugefügt wer
 > Durch Klick auf das Symbol ![Download](https://github.com/developeregrem/pve-examples/blob/master/images/download.png) kann man sich die gespeicherten Dokumente vor dem Versandt noch einmal ansehen.
 
 > Hinweis:
-> Um E-Mails aus der Anwendung heraus versenden zu können muss ein externer Mailanbieter verwendet werden. Dies kann z.B. der eigene Mailserver sein, der für den Versandt der geschäftlichen Mails verwendet wird. Der Mailserver muss in der Anwendung konfiguriert sein. Siehe: [Konfiguration](https://github.com/developeregrem/pve/wiki/Konfiguration) oder [Konfiguration mit Docker](https://github.com/developeregrem/pve/wiki/Docker-Setup#configuration).
+> Um E-Mails aus der Anwendung heraus versenden zu können muss ein externer Mailanbieter verwendet werden. Dies kann z.B. der eigene Mailserver sein, der für den Versandt der geschäftlichen Mails verwendet wird. Der Mailserver muss in der Anwendung konfiguriert sein. Siehe: [Konfiguration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration) oder [Konfiguration mit Docker](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup#configuration).
 
 ## Bearbeiten
 

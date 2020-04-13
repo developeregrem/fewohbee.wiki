@@ -47,5 +47,5 @@ Führe den folgenden Befehl aus, um die Datenbank und die Anwendung zu initialis
     php bin/console app:first-run
 
 Anschließend kann mit einem Webbrowser zu dem Installationsordner gewechselt werden  z.B.
-http://localhost/pve/public/index.php
+http://localhost/fewohbee/public/index.php
 um sich mit den zuvor angelegten Logindaten anzumelden.

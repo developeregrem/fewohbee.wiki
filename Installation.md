@@ -2,8 +2,8 @@
 
 * [Vorwort](#vorwort)
 * [Anforderungen](#requirements)
-* [Hardware](https://github.com/developeregrem/pve/wiki/Hardware)
-* [Software](https://github.com/developeregrem/pve/wiki/Software)
+* [Hardware](https://github.com/developeregrem/fewohbee/wiki/Hardware)
+* [Software](https://github.com/developeregrem/fewohbee/wiki/Software)
 
 <a name="vorwort"></a>
 ## Vorwort

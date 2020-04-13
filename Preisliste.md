@@ -24,7 +24,7 @@ Es wird zwischen zwei Typen unterschieden:
 
 Hierbei kann auch der Steuersatz (z.B. 19% / 7%) gesetzt werden.
 
-Darüber hinaus kann für jede [Reservierungsherkunft](https://github.com/developeregrem/pve/wiki/Reservierungsherkunft) eine eigene Preiskategorie gespeichert werden.
+Darüber hinaus kann für jede [Reservierungsherkunft](https://github.com/developeregrem/fewohbee/wiki/Reservierungsherkunft) eine eigene Preiskategorie gespeichert werden.
 
 ![Objects Add](https://github.com/developeregrem/pve-examples/blob/master/images/prices-add-2.png)
 
@@ -34,7 +34,7 @@ Jeder Preiskategorie können Saisonale Informationen hinzugefügt werden. Eine P
 
 ![Objects Add](https://github.com/developeregrem/pve-examples/blob/master/images/prices-add-3.png)
 
-Für jede Preiskategorie kann zudem bestimmt werden, für welche Zimmerkategorie der Preis gelten soll. Die Werte für Anzahl Personen und Anzahl Betten ist identisch mit denen der [Zimmerverwaltung](https://github.com/developeregrem/pve/wiki/Zimmer). Für eine Preiskategorie eines Einzelzimmers ist jeweils eine `1` einzutragen, für ein Doppelzimmer eine `2` und für z.B. ein DZ mit Aufbettung eine `3` und eine `2`.
+Für jede Preiskategorie kann zudem bestimmt werden, für welche Zimmerkategorie der Preis gelten soll. Die Werte für Anzahl Personen und Anzahl Betten ist identisch mit denen der [Zimmerverwaltung](https://github.com/developeregrem/fewohbee/wiki/Zimmer). Für eine Preiskategorie eines Einzelzimmers ist jeweils eine `1` einzutragen, für ein Doppelzimmer eine `2` und für z.B. ein DZ mit Aufbettung eine `3` und eine `2`.
 
 ## Details
 

@@ -67,7 +67,7 @@ Zur Unterstützung der Konfiguration erledigt das Script `install.sh` alle wicht
   ./install.sh
   ````
 
-Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com/developeregrem/pve/wiki/Konfiguration#e-mails) 
+Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#e-mails) 
 
 <a name="app-start"></a>
 ## Anwendung manuell starten/stopen
@@ -109,7 +109,7 @@ _(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 
   > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login.
 
-* Um die Anwendung zu nutzen, bitte die Anleitung [Erste Schritte](https://github.com/developeregrem/pve/wiki/Erste-Schritte) beachten.
+* Um die Anwendung zu nutzen, bitte die Anleitung [Erste Schritte](https://github.com/developeregrem/fewohbee/wiki/Erste-Schritte) beachten.
 
 <a name="updates"></a>
 # Updates
