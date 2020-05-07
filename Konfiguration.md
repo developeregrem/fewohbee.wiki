@@ -49,3 +49,15 @@ Führe den folgenden Befehl aus, um die Datenbank und die Anwendung zu initialis
 Anschließend kann mit einem Webbrowser zu dem Installationsordner gewechselt werden  z.B.
 http://localhost/fewohbee/public/index.php
 um sich mit den zuvor angelegten Logindaten anzumelden.
+
+## Testdaten
+
+Mit der Version 2.1.1 können automatisiert Testdaten eingespielt werden. Dies erleichtert die erste Verwendung.
+
+Der folgende Befehl muss ausgeführt werden, um Testdaten für: Einstellungen, Reservierungen, Rechnungen und Vorlagen zu installieren:
+
+`php bin/console doctrine:fixtures:load --append`
+
+Wenn man z.B. nur die Vorlagen haben möchte:
+
+`php bin/console doctrine:fixtures:load --append --group templates`
