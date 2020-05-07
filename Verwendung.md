@@ -1,0 +1,1 @@
+Das aktuell Benutzerhandbuch für die Verwendung der Pensionsverwaltungssoftware ist auf [FewohBee.de](https://fewohbee.de/documentation/documentation.html) zu finden.
