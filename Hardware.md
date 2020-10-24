@@ -24,7 +24,7 @@ Auf der Rechten Seite im Bild ist der Server zu sehen, auf dem die notwendige So
 
 Einige werden sich jetzt vermutlich denken, so ein separater Server ist doch groß und teuer. Dies muss in der heutigen Zeit nicht mehr sein. Die Pensionsverwaltung wurde von Beginn an so entwickelt, dass sie mit möglichst geringen Ressourcen auskommt. Die Installation erfordert daher nur einen Kleinstrechner, wie z.B. den Raspberry Pi 4 oder Odroid C2/C4, welche es bereits für unter 100 Euro gibt. Hierbei handelt es sich um einen vollwertigen Rechner (ohne Monitor), der nur etwas größer ist als ein normales Smartphone. In diesen Kleinstrechnern befindet sich zum Teil auch die selbe Hardware (z.B Prozessor), wie in modernen Smartphones. 
 
-Ich selbst habe zurzeit den [Odroid C2](https://www.hardkernel.com/shop/odroid-c2/) von hardkernel im Einsatz. 
+Ich selbst habe zurzeit den [Odroid C2](https://www.hardkernel.com/shop/odroid-c2/) bzw. [Odroid C4](https://www.hardkernel.com/shop/odroid-c4/) von hardkernel im Einsatz. 
 Als Betriebssystem kommt das Linux derivat [Armbian](https://www.armbian.com/odroid-c2/) in der headless Variante zum Einsatz.
 
 Um den Installationsaufwand gering zu halten habe ich die benötigte Software (siehe [Anforderungen](https://github.com/developeregrem/fewohbee/wiki/Installation#requirements)) in Form von Docker-Images und docker-compose vorkonfiguriert bereitgestellt siehe: [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup).
