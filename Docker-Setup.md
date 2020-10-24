@@ -19,7 +19,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
 * Sicherstellen, dass alle Abhängigkeiten verfügbar sind
 
-  `sudo apt install apt-transport-https ca-certificates curl gnupg2 software-properties-common`
+  `sudo apt install apt-transport-https ca-certificates curl gnupg2 software-properties-common git`
 
 * Dockers GPG Schlüssel hinzufügen
 
