@@ -8,7 +8,7 @@
 * `.env` mit einem Texteditor öffnen und anpassen
   * Sprache der Anwendung setzen mittels `LOCALE`
 
-    > aktuell wird nur `de` unterstützt, für andere Sprachen existiert noch keine Übersetzung.
+    > Verfügbar `de` (deutsch) und `en` (englisch)
 
   * `APP_ENV` setzen (prod|dev)
 
