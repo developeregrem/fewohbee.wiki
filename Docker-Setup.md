@@ -109,7 +109,7 @@ _(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 
   > Wenn in der .env Datei SELF_SIGNED=true gewählt wurde, wird beim ersten Besuch eine Sicherheitswarnung des Browsers angezeigt. Diese muss akzeptiert werden, anschließend gelangt man zum Login.
 
-* Um die Anwendung zu nutzen, bitte die Anleitung [Erste Schritte](https://github.com/developeregrem/fewohbee/wiki/Erste-Schritte) beachten.
+* Um die Anwendung zu nutzen, bitte die Anleitung [Erste Schritte](https://www.fewohbee.de/documentation/manual-first-steps.html) beachten.
 
 <a name="updates"></a>
 # Updates
