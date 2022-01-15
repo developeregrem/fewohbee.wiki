@@ -8,6 +8,7 @@
   * [Hardware](https://github.com/developeregrem/fewohbee/wiki/Hardware)
   * [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup)
   * [Konfiguration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
+    * [City Lookup](https://github.com/developeregrem/fewohbee/wiki/City-Lookup)
 * [Verwendung](https://github.com/developeregrem/fewohbee/wiki/Verwendung)
 * Für Entwickler
   * Technologie Stack
