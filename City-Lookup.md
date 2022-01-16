@@ -18,5 +18,5 @@ Next, go to the fewohbee root folder and execute the build-in command to do the 
 
 If you want to update the database with a newer version of the genonames database please add the `--override` option to the command:
 
-`php bin/console app:import-postalcodedata "DE/DE.txt" --overrode`
+`php bin/console app:import-postalcodedata "DE/DE.txt" --override`
 
