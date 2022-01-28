@@ -25,7 +25,7 @@
 
   * Um aus der Anwendung heraus Mails senden zu können (Konversationen), muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter `MAILER_URL` der Datei `.env` eingetragen.
 
-    > z.B.: `MAILER_URL=smtp://domain.tld:587?encryption=tls&auth_mode=login&username=<username>&password=<password>`
+    > z.B.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
 
   * die restlichen Mail Parameter entsprechend der Beispiele in der Datei anpassen
 
