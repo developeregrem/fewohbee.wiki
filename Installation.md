@@ -16,7 +16,7 @@ Bevor die Anwendung verwendet werden kann, benötigt man einen Webserver, wo die
 
 Um das Tool nutzen zu können, benötigt man einen kleinen Webserver, der die folgenden Anforderungen erfüllt:
 
- - PHP 7.4.0 oder höher (php-intl extension muss installiert sein)
+ - PHP 8.0.2 oder höher (php-intl extension muss installiert sein)
  - einen Webserver z.B. nginx oder apache
  - einen Datenbankserver (empfohlen wird mysql oder mariadb)
 
