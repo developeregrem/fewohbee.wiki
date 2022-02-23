@@ -1,4 +1,4 @@
-When creating or editing an address for a customer the hotel management tool has an automatic city lookup based on a given postal code implemented. When entering a postal code a list with cities is displayed and when selected the the city field will be filled.
+When creating or editing an address for a customer the hotel management tool has an automatic city lookup based on a given postal code implemented. When entering a postal code a list with cities is displayed and when selected the city field will be filled.
 
 > In order to use this function a database for your country or other countries must be manually imported.
 
