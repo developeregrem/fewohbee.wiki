@@ -7,7 +7,7 @@
 
 `sudo apt install composer`
 
-Remember the version of MySQL (will be needed later)
+Remember the version of MySQL (will be needed later in the file `.env`)
 
 `sudo mysql -V`
 
