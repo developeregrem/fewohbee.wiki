@@ -91,7 +91,7 @@ Enable FewohBee config
 
 ```
 sudo a2ensite fewohbee.conf
-sudo  systemctl reload apache2
+sudo systemctl reload apache2
 ```
 
 Done. You should be now ready to open the application via http://yourdomainname
