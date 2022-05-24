@@ -23,7 +23,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
 * Dockers GPG Schlüssel hinzufügen
 
-  `curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -`
+  `curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg`
 
 * Dockers repository für die arm64 Architektur hinzufügen
 
