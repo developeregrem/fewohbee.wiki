@@ -15,7 +15,7 @@ Auf dieser Seite wird beschrieben, wie die Pensionsverwaltung mithilfe von Docke
 <a name="docker-setup"></a>
 # Docker und docker-compose installieren
 
-Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debian 10 (buster) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/install/#supported-platforms) konsultieren.
+Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debian 10 (buster) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/engine/install/) konsultieren.
 
 * Sicherstellen, dass alle Abhängigkeiten verfügbar sind
 
