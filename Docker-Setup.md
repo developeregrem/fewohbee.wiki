@@ -25,9 +25,11 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   `curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg`
 
-* Dockers repository für die arm64 Architektur hinzufügen
+* Dockers repository für die aktuelle Architektur (z.b arm64) hinzufügen
 
-  `sudo add-apt-repository "deb [arch=arm64] https://download.docker.com/linux/debian $(lsb_release -cs) stable"`
+  `echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
 
 * Docker installieren
 
