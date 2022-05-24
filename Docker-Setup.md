@@ -66,7 +66,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 Zur Unterstützung der Konfiguration erledigt das Script `install.sh` alle wichtigen Schritte automatisiert. Das Script leitet den Nutzer durch die restlichen Schritte:
   ````
   chmod +x install.sh
-  ./install.sh
+  sudo ./install.sh
   ````
 
 Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#e-mails) 
