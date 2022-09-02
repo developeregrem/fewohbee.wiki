@@ -60,6 +60,12 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
   ````
   > Falls noch nicht vorhanden, muss git installiert werden: `apt install git`
 
+## Bekannte Probleme
+
+* _Installation auf einem Server ohne öffentliche IPv4 Adresse_
+
+  git clone schlägt fehl, wenn man den obigen Befehl auf einem Server ohne eigene IPv4 Adresse (also IPv6 only) versucht aufzurufen. Grund ist der fehlende IPv6 Support von Github! Siehe auch die Diskussion hier [fehlender IPv6 Support](https://github.com/community/community/discussions/10539)
+
 <a name="configuration"></a>
 ## Konfiguration
 
