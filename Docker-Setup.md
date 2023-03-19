@@ -35,7 +35,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
 
   ````
   sudo apt update
-  sudo apt install docker-ce docker-ce-cli containerd.io
+  sudo apt install docker-ce docker-ce-cli containerd.io apparmor
   ````
 
 * docker-compose installieren
