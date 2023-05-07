@@ -1,30 +1,30 @@
-### Möglichkeiten
+### Possibilities
 
-Grundlegend gibt es die folgenden Möglichkeiten, die Pensionsverwaltung einzusetzen:
+Basically, there are the following ways to use the pension administration:
 
-* Installation der gesamten Software auf dem selben Arbeits-PC
-* Nutzung eines Webservers im Internet
-* **Installation der Software auf einen separaten Server, der sich nicht im Internet befindet.**
+* Installation of the entire software on the same work PC.
+* Use of a web server on the Internet
+* **Installing the software on a separate server that is not located on the Internet.**
 
-Da die Sicherheit der Daten und der Anwendung an erster Stelle steht, ist es empfehlenswert die Anwendung im selben Netzwerk zu betreiben, indem sich auch der oder die PCs befindet, mit denen die Unterkunft derzeit verwaltet wird.
+Since the security of the data and the application is of primary importance, it is recommended to run the application on the same network as the PC(s) currently managing the accommodation.
 
-Sofern in der Unterkunft nur ein Arbeits-PC existiert, wäre es grundlegend auch denkbar die Anwendung auf eben diesem PC mitzuinstallieren. Die bevorzugte Variante ist jedoch ein eigenes Stück Hardware anzuschaffen, auf dem ausschließlich die Anwendung läuft. Dies hat folgende Vorteile:
+If there is only one work PC in the accommodation, it is also possible to install the application on this PC. The preferred variant, however, is to purchase a separate piece of hardware on which only the application runs. This has the following advantages:
 
-* Sollte der Arbeits-PC einmal ausfallen, sind alle Daten weiterhin verfügbar und nicht verloren.
-* Der Zugriff kann von jedem Gerät PC oder Smartphone erfolgen, die Anwendung ist nicht an ein best. Gerät gekoppelt
-* zentrale Verwaltung und Pflege der Anwendung
+* Should the work PC ever fail, all data is still available and not lost.
+* Access can be from any device PC or smartphone, the application is not tied to a specific device.
+* Central administration and maintenance of the application
 
-## Hardware-Setup separater Server
+## Hardware setup separate server
 
-Anbei ein Schaubild, wie die Anwendung aktuell von mir selbst eingesetzt wird:
+Attached is a diagram of how the application is currently used by myself:
 
 ![PVE Hardware Setup](https://github.com/developeregrem/pve-examples/blob/master/images/setup-overview.png)
 
-Auf der Rechten Seite im Bild ist der Server zu sehen, auf dem die notwendige Software (Web Server, Datenbank Server und PHP) sowie die Pensionsverwaltung selbst installiert sind. In dieser Konstellation ist der Zugriff auf das Gerät nur im "Heimnetzwerk" möglich. Aus dem Internet ist der Zugriff nicht möglich (es sei denn, dies wurde explizit im Router aktiviert).
+On the right side of the picture you can see the server where the necessary software (web server, database server and PHP) and the pension administration itself are installed. In this constellation the access to the device is only possible in the "home network". Access is not possible from the Internet (unless this has been explicitly enabled in the router).
 
-Einige werden sich jetzt vermutlich denken, so ein separater Server ist doch groß und teuer. Dies muss in der heutigen Zeit nicht mehr sein. Die Pensionsverwaltung wurde von Beginn an so entwickelt, dass sie mit möglichst geringen Ressourcen auskommt. Die Installation erfordert daher nur einen Kleinstrechner, wie z.B. den Raspberry Pi 4 oder Odroid C2/C4, welche es bereits für unter 100 Euro gibt. Hierbei handelt es sich um einen vollwertigen Rechner (ohne Monitor), der nur etwas größer ist als ein normales Smartphone. In diesen Kleinstrechnern befindet sich zum Teil auch die selbe Hardware (z.B Prozessor), wie in modernen Smartphones. 
+Some will probably think now, such a separate server is big and expensive. This does not have to be in the today's time any more. The pension administration was developed from the beginning in such a way that it gets along with as small resources as possible. The installation therefore requires only a small computer, such as the Raspberry Pi 4 or Odroid C2/C4, which are already available for under 100 euros. This is a full-fledged computer (without monitor) that is only slightly larger than a normal smartphone. Some of these small computers also have the same hardware (e.g. processor) as modern smartphones. 
 
-Ich selbst habe zurzeit den [Odroid C2](https://www.hardkernel.com/shop/odroid-c2/) bzw. [Odroid C4](https://www.hardkernel.com/shop/odroid-c4/) von hardkernel im Einsatz. 
-Als Betriebssystem kommt das Linux derivat [Armbian](https://www.armbian.com/odroid-c2/) in der headless Variante zum Einsatz.
+I currently use the [Odroid C2](https://www.hardkernel.com/shop/odroid-c2/) and [Odroid C4](https://www.hardkernel.com/shop/odroid-c4/) from hardkernel. 
+As operating system the Linux derivative [Armbian](https://www.armbian.com/odroid-c4/) is used in the headless variant.
 
-Um den Installationsaufwand gering zu halten habe ich die benötigte Software (siehe [Anforderungen](https://github.com/developeregrem/fewohbee/wiki/Installation#requirements)) in Form von Docker-Images und docker-compose vorkonfiguriert bereitgestellt siehe: [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup).
+To keep the installation effort low, I have provided the required software (see [Requirements](https://github.com/developeregrem/fewohbee/wiki/Installation#requirements)) preconfigured in the form of Docker images and docker-compose see: [Docker setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup).
