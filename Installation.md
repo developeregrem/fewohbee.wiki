@@ -1,23 +1,21 @@
-### Inhaltsverzeichnis
+### Table of contents
 
-* [Vorwort](#vorwort)
-* [Anforderungen](#requirements)
+* [Introduction](#vorwort)
+* [Requirements](#requirements)
 * [Hardware](https://github.com/developeregrem/fewohbee/wiki/Hardware)
 * [Software](https://github.com/developeregrem/fewohbee/wiki/Software)
 
 <a name="vorwort"></a>
-## Vorwort
+## Introduction
 
-Bevor die Anwendung verwendet werden kann, benötigt man einen Webserver, wo die Anwendung darauf laufen kann. 
-> Es handelt sich bei der Pensionsverwaltungssoftware um eine Webanwendung, die mit jedem modernen Browser oder Smartphone aufgerufen werden kann. Es handelt sich hierbei **nicht** um eine Desktopsoftware, die z.B. mit einer .exe Datei einfach installiert wird.
+Before the application can be used, you need a web server on which the application can run. 
+> The pension management software is a web application that can be accessed with any modern browser or smartphone. It is **not** desktop software that is simply installed with an .exe file, for example.
 
 <a name="requirements"></a>
-## Anforderungen
+## Requirements
 
-Um das Tool nutzen zu können, benötigt man einen kleinen Webserver, der die folgenden Anforderungen erfüllt:
+To use the tool, you need a small web server that meets the following requirements:
 
- - PHP 8.0.2 oder höher (php-intl extension muss installiert sein)
- - einen Webserver z.B. nginx oder apache
- - einen Datenbankserver (empfohlen wird mysql oder mariadb)
-
-
+ - PHP 8.1 or higher (php-intl extension must be installed)
+ - a webserver e.g. nginx or apache
+ - a database server (mysql or mariadb is recommended)
