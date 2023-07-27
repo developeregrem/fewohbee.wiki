@@ -15,7 +15,7 @@ Auf dieser Seite wird beschrieben, wie die Pensionsverwaltung mithilfe von Docke
 <a name="docker-setup"></a>
 # Docker und docker-compose installieren
 
-Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debian 10 (buster) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/engine/install/) konsultieren.
+Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debian 12 (bookworm) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/engine/install/) konsultieren.
 
 * Sicherstellen, dass alle Abhängigkeiten verfügbar sind
 
@@ -31,19 +31,11 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debi
   "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian \
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
 
-* Docker installieren
+* Docker und docker compose plugin installieren
 
   ````
   sudo apt update
-  sudo apt install docker-ce docker-ce-cli containerd.io apparmor
-  ````
-
-* docker-compose installieren
-
-  ````
-  sudo apt install python3-pip python3-dev libffi-dev libssl-dev
-  pip3 install setuptools wheel
-  pip3 install docker-compose
+  sudo apt install docker-ce docker-ce-cli containerd.io apparmor docker-compose-plugin
   ````
 
 <a name="fewohbee-dockerized"></a>
@@ -84,11 +76,11 @@ Das Script `install.sh` startet die Anwendung automatisch. Möchte man Konfigura
 
 * im Ordner von fewohbee-dockerized (`/opt/fewohbee-dockerized/`) die Anwendung stopen
 
-  `docker-compose stop`
+  `docker compose stop`
 
 * Anschließend wieder starten
 
-  `docker-compose up -d`
+  `docker compose up -d`
 
   > mit `-d` wird auch sichergestellt, dass die Anwendung bei einem Neustart des Betriebssystems automatisch mitgestartet wird.
 
@@ -100,7 +92,7 @@ Das Script `install.sh` startet die Anwendung automatisch. Möchte man Konfigura
 
   ![docker ps](https://github.com/developeregrem/fewohbee-examples/blob/master/images/docker-ps.png)
 
-  > Falls einer der Dienste nicht korrekt gestartet ist kann man z.B. mittels `docker-compose logs web` auf Logs des Containers zugreifen und sehen wo das Problem liegt. (gültige Containernamen hierbei sind: web, php, db, acme, redis)
+  > Falls einer der Dienste nicht korrekt gestartet ist kann man z.B. mittels `docker compose logs web` auf Logs des Containers zugreifen und sehen wo das Problem liegt. (gültige Containernamen hierbei sind: web, php, db, acme, redis)
 
 <a name="fewohbee-init"></a>
 # Pensionsverwaltung manuell initialisieren
@@ -109,7 +101,7 @@ _(nicht notwendig, wenn das Script `install.sh`verwendet wurde)_
 
 * mittels
 
-  `docker-compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:first-run"`
+  `docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:first-run"`
 
 * Zuletzt mit einem Webbrowser auf die Anwendung zugreifen (hier im Beispiel mit)
 
