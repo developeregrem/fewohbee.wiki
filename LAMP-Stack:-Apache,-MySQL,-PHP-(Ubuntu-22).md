@@ -51,7 +51,7 @@ sudo chown -R www-data:www-data /var/www/html/fewohbee/
 Adjust settings in the `.env` file according to the docu from here: [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#basis-konfiguration). Afterwards run the following commands:
 
 ```
-sudo -u www-data composer update --no-dev --optimize-autoloader
+sudo -u www-data composer install --no-dev --optimize-autoloader
 sudo -u www-data php bin/console doctrine:migration:migrate
 sudo -u www-data php bin/console app:first-run
 sudo -u www-data php bin/console doctrine:fixtures:load --append
