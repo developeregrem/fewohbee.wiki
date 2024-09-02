@@ -7,6 +7,7 @@
 * [Pensionsverwaltung initialisieren](#fewohbee-init)
 * [Updates](#updates)
 * [Datenbank Backups](#db-backups)
+  * [Backup Wiederherstellen](#backup-wiederherstellen)
 
 Mit [fewohbee-dockerized](https://github.com/developeregrem/fewohbee-dockerized) steht ein vorkunfiguriertes docker-compose setup bereit, was alles beinhaltet, um die Pensionsverwaltung in der aktuell stabilen Version laufen zu lassen. Dies beinhaltet einen Webserver, Datenbankserver, PHP und das Tool selbst.
 
@@ -133,3 +134,24 @@ In dem Ordner `fewohbee-dockerized` existiert ein Script, mit dem eine vollautom
     ./backup-db.sh
   ````
   > Die Datanbank-Backups sind im Ordner `../dbbackup` zu finden.
+
+## Backup Wiederherstellen
+
+Die in `../dbbackup` abgelegten Backups können wie folgt wieder eingespielt werden:
+
+```shell
+cd /opt/fewohbee-dockerized
+
+# enter database container
+docker compose exec db /bin/sh
+cd /dbbackup
+
+# look for the file you want to restore and untar it to get the sql file
+ls -l
+tar -xf <file>.tar.gz
+
+# restore backup
+mariadb -p$MYSQL_ROOT_PASSWORD -u root fewohbee < <file>.sql
+
+# use Strg+D to exit the container at the end
+```
