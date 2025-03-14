@@ -4,15 +4,20 @@ When creating or editing an address for a customer the hotel management tool has
 
 At the moment databases from the [geonames](https://www.geonames.org/) project are supported. Please pick one or more countries you wish to import and download them from here: http://download.geonames.org/export/zip/
 
-Afterwards, extract the zip file to e.g. the root folder of the fewohbee installation (e.g. /opt/data/fewohbee).
+Afterwards, extract the zip file to e.g. `/opt/data`.
 
 Next, go to the fewohbee root folder and execute the build-in command to do the import (e.g. with cities of germany). 
 
-`php bin/console app:import-postalcodedata "DE/DE.txt"`
+```
+php bin/console app:import-postalcodedata "DE/DE.txt"
+```
 
 ... or when using fewohbee-dockerized
 
-`docker-compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:import-postalcodedata fewohbee/DE/DE.txt"`
+```
+cd /opt/fewohbee-dockerized
+docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:import-postalcodedata ../data/DE/DE.txt"
+```
 
 ## Update
 
