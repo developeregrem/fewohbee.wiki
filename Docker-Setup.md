@@ -16,21 +16,31 @@ Auf dieser Seite wird beschrieben, wie die Pensionsverwaltung mithilfe von Docke
 <a name="docker-setup"></a>
 # Docker und docker-compose installieren
 
-Im folgenden wird exemplarisch gezeigt, wie Docker und docker-compose unter Debian 12 (bookworm) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/engine/install/) konsultieren.
+Im folgenden wird exemplarisch gezeigt, wie Docker und docker compose unter Debian 13 (Trixie) auf einem Odroid C2 (arm64) installiert werden. Für andere Plattformen bitte die Docker [Dokumentation](https://docs.docker.com/engine/install/) konsultieren.
 
 * Sicherstellen, dass alle Abhängigkeiten verfügbar sind
 
-  `sudo apt install apt-transport-https ca-certificates curl gnupg2 software-properties-common git`
+  `sudo apt apt-transport-https ca-certificates curl git`
 
 * Dockers GPG Schlüssel hinzufügen
 
-  `curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg`
+```
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+```
 
 * Dockers repository für die aktuelle Architektur (z.b arm64) hinzufügen
 
-  `echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian \
-  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
+```
+tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+```
 
 * Docker und docker compose plugin installieren
 
