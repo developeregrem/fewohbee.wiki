@@ -161,7 +161,7 @@ ls -l
 tar -xf <file>.tar.gz
 
 # restore backup
-mariadb -p$MYSQL_ROOT_PASSWORD -u root fewohbee < <file>.sql
+mariadb -p$MARIADB_ROOT_PASSWORD -u root fewohbee < <file>.sql
 
 # use Strg+D to exit the container at the end
 ```
