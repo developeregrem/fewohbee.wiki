@@ -1,5 +1,3 @@
-## Development
-
 ## Initialize the application
 
 Create a database for the tool:
