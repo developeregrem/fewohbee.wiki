@@ -1,63 +1,61 @@
 <a name="configuration"></a>
-## Basis Konfiguration 
+## Basic Configuration
 
-* die Datei `.env.dist` kopieren und in `.env` umbenennen
+* copy the `.env.dist` file and rename it to `.env`
 
   `cp .env.dist .env`
 
-* `.env` mit einem Texteditor öffnen und anpassen
-  * Sprache der Anwendung setzen mittels `LOCALE`
+* open `.env` with a text editor and adjust it
+  * set the application language via `LOCALE`
 
-    > Verfügbar `de` (deutsch) und `en` (englisch)
+    > Available `de` (German) and `en` (English)
 
-  * `APP_ENV` setzen (prod|dev)
+  * set `APP_ENV` (prod|dev)
 
-    > Während der Entwicklung dev, ansonsten prod nutzen
+    > Use dev during development, otherwise use prod
 
-  * erzeuge und setze einen zufälligen Wert für `APP_SECRET`
+  * generate and set a random value for `APP_SECRET`
 
-    > z.B. mittels `openssl rand 23 | sha1sum`
+    > e.g. via `openssl rand 23 | sha1sum`
 
-  * unter `DATABASE_URL` die Parameter für die Datenbank setzen.
-  * `DB_SERVER_VERSION` entsprechend der Kommentare in der Datei anpassen
+  * under `DATABASE_URL` set the database parameters.
+  * adjust `DB_SERVER_VERSION` according to the comments in the file
 
-### E-Mails
+### Emails
 
-  * Um aus der Anwendung heraus Mails senden zu können (Konversationen), muss ein externer Mail Anbieter existieren. Die Zugangsdaten hierfür werden in den Parameter `MAILER_URL` der Datei `.env` eingetragen.
+  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_URL` parameter in the `.env` file.
 
-    > z.B.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
+> e.g.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
 
-  * die restlichen Mail Parameter entsprechend der Beispiele in der Datei anpassen
+adjust the remaining mail parameters according to the examples in the file
 
-## Anwendung initialisieren
+### Salutations
 
-Wenn noch nicht vorhanden, lade den PHP dependency manager [composer](https://getcomposer.org/download/) herunter, um die Pensionsverwaltungstool Abhängigkeiten installieren zu können. Führe anschließend den folgenden Befehl im root-Ordner des Projekts aus:
+The salutation field for guests can be configured via the following parameter:
 
-Für `APP_ENV=dev`:
+ `CUSTOMER_SALUTATIONS="Ms,Mr,Family"`
 
-    composer update
+ You can specify any number of salutations separated by a , (comma).
 
-Für `APP_ENV=prod`:
+ ### Webauthn / Passkey Login
 
-    composer update --no-dev --optimize-autoloader
+ Since version 4.0.0, passwordless login is possible in FewohBee. Three parameters are available for this:
 
-Führe den folgenden Befehl aus, um die Datenbank und die Anwendung zu initialisieren:
+ ```
+RELYING_PARTY_ID=example.com
+RELYING_PARTY_NAME="FewohBee"
+PASSKEY_ENABLED=false
+```
 
-    php bin/console doctrine:migration:migrate
-    php bin/console app:first-run
+Passkeys are disabled by default (`PASSKEY_ENABLED`). To use the feature, `RELYING_PARTY_ID` must be set to the domain name under which the application is accessed.
+> A valid SSL certificate must exist for this domain, otherwise the login may not work correctly.
 
-Anschließend kann mit einem Webbrowser zu dem Installationsordner gewechselt werden  z.B.
-http://localhost/fewohbee/public/index.php
-um sich mit den zuvor angelegten Logindaten anzumelden.
+`PASSKEY_ENABLED` must also be set to `true`.
 
-## Testdaten
+When passkey login is enabled, an additional button appears on the login screen to allow login. Users must log in once in advance with username and password. Under "Profile" each user can register for passwordless login. It is possible to store multiple devices that can be used for passwordless login (e.g. Chrome, iCloud Keychain, etc.). The user is guided through the process by the respective operating system / browser.
 
-Mit der Version 2.1.1 können automatisiert Testdaten eingespielt werden. Dies erleichtert die erste Verwendung.
+### Password blacklist
 
-Der folgende Befehl muss ausgeführt werden, um Testdaten für: Einstellungen, Reservierungen, Rechnungen und Vorlagen zu installieren:
+By default, the application checks when creating a new user and when changing a password whether it is secure. A password is considered insecure if it has appeared in the Have I Been Pwned database. This check can be configured via the following parameter.
 
-`php bin/console doctrine:fixtures:load --append`
-
-Wenn man z.B. nur die Vorlagen haben möchte:
-
-`php bin/console doctrine:fixtures:load --append --group templates`
+`USE_PASSWORD_BLACKLIST=true`

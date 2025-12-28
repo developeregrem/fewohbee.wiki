@@ -11,7 +11,7 @@
     * [City Lookup](https://github.com/developeregrem/fewohbee/wiki/City-Lookup)
 * [Verwendung](https://github.com/developeregrem/fewohbee/wiki/Verwendung)
 
-> Das Wiki befindet sich derzeit noch im Aufbau. Inhalte werden nach und nach hinzugefügt. Sollte etwas wichtiges fehlen kontaktier mich gerne unter alex.pensionsverwaltung (at) gmail.com.
+> Das Wiki befindet sich derzeit noch im Aufbau. Inhalte werden nach und nach hinzugefügt. Sollte etwas wichtiges fehlen kontaktier mich gerne unter info (at) fewohbee.de
 
 <a name="about"></a>
 ## Über die Anwendung

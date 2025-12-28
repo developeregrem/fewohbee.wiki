@@ -9,4 +9,5 @@
   * [LAMP-Stack:-Apache,MySQL,PHP](https://github.com/developeregrem/fewohbee/wiki/LAMP-Stack:-Apache,-MySQL,-PHP-(Ubuntu-22))
   * [Konfiguration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
     * [City Lookup](https://github.com/developeregrem/fewohbee/wiki/City-Lookup)
+  * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
 * [Verwendung](https://github.com/developeregrem/fewohbee/wiki/Verwendung)

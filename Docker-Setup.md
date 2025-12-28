@@ -78,7 +78,7 @@ Zur Unterstützung der Konfiguration erledigt das Script `install.sh` alle wicht
   sudo ./install.sh
   ````
 
-Zur Konfiguration der E-Mail Funktion siehe: [Wiki -> E-Mail](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#e-mails) 
+Zusätzliche Konfigurationsmöglichkeiten (wie z.B. E-Mail Funktion oder Passkey-Login) siehe: [Wiki -> Konfiguration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration) 
 
 <a name="app-start"></a>
 ## Anwendung manuell starten/stopen

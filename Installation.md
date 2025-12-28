@@ -16,6 +16,10 @@ Before the application can be used, you need a web server on which the applicati
 
 To use the tool, you need a small web server that meets the following requirements:
 
- - PHP 8.1 or higher (php-intl extension must be installed)
+ - PHP 8.4 or higher (php-intl extension must be installed)
  - a webserver e.g. nginx or apache
  - a database server (mysql or mariadb is recommended)
+
+ It is recommended to use the fewohbee-dockerized version of the application which is a pre-build setup with all necessary dependencies and configurations, see [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup).
+
+ If you need a custom setup (without docker), see detailed installation guide [here](https://github.com/developeregrem/fewohbee/wiki/LAMP-Stack:-Apache,-MySQL,-PHP-(Ubuntu-22)).
