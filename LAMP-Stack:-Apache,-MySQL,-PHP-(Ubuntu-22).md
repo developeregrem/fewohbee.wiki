@@ -55,6 +55,7 @@ sudo -u www-data composer install --no-dev --optimize-autoloader
 sudo -u www-data php bin/console doctrine:migration:migrate
 sudo -u www-data php bin/console app:first-run
 sudo -u www-data php bin/console doctrine:fixtures:load --append
+sudo -u www-data php bin/console asset-map:compile
 sudo -u www-data composer require symfony/apache-pack
 ```
 
