@@ -20,7 +20,7 @@ Im folgenden wird exemplarisch gezeigt, wie Docker und docker compose unter Debi
 
 * Sicherstellen, dass alle Abhängigkeiten verfügbar sind
 
-  `sudo apt apt-transport-https ca-certificates curl git`
+  `sudo apt install apt-transport-https ca-certificates curl git`
 
 * Dockers GPG Schlüssel hinzufügen
 
