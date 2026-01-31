@@ -11,3 +11,4 @@
     * [City Lookup](https://github.com/developeregrem/fewohbee/wiki/City-Lookup)
   * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
 * [Verwendung](https://github.com/developeregrem/fewohbee/wiki/Verwendung)
+  * [Operations Report Templates](https://github.com/developeregrem/fewohbee/wiki/Verwendung-Operations-Report-Templates)
