@@ -37,6 +37,20 @@ The salutation field for guests can be configured via the following parameter:
 
  You can specify any number of salutations separated by a , (comma).
 
+### Invoice filenames
+
+Invoice export filenames can be configured via the following parameter (without extension):
+
+ `INVOICE_FILENAME_PATTERN="Invoice-<number>"`
+
+ Allowed placeholders: `<company>`, `<lastname>`, `<firstname>`, `<status>`, `<payment>`, `<number>`, `<date>`.
+ The `<date>` placeholder is formatted as `Y-m-d`.
+
+ You can define fallbacks with the `|` separator, for example `<company|lastname>`. The first non-empty value will be used.
+
+ For e-invoice exports, `-einvoice` is appended automatically.
+
+
  ### Webauthn / Passkey Login
 
  Since version 4.0.0, passwordless login is possible in FewohBee. Three parameters are available for this:
