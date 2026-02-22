@@ -1,108 +1,185 @@
 # Operations Report Templates
 
-Operations report templates are HTML/Twig snippets used in **Operations → Reports**. They are rendered server‑side and converted to PDF (mPDF). You can create and edit them in **Settings → Templates** with the template type `TEMPLATE_OPERATIONS_PDF`.
+This page documents operations-specific template data.
+General editor behavior is documented here:
+- [Templates (Overview)](https://github.com/developeregrem/fewohbee/wiki/Templates)
 
 ## Purpose
-Templates let you generate custom operational PDFs (housekeeping lists, frontdesk checklists, management summaries, meals lists, etc.) using the filters selected on the reports page.
+Operations report templates generate PDF output (e.g. housekeeping, frontdesk, meals, management summaries) from the selected date range, subsidiary, and occupancy filters.
 
-## Available Variables (Template Context)
-Below is the main context passed into every Operations report template. Types are provided to clarify when a value is an application Entity or a primitive type.
+## Root Variables
+- `filters` (array)
+- `rangeView` (array)
+- `dayViews` (array, alias of `rangeView.dayViews`)
+- `reservations` (array, alias of `rangeView.reservations`)
+- `occupancyLabels` (array)
+- `statusLabels` (array)
+- `invoiceStatusLabels` (array)
+- `simple` (array)
+- `statistics` (array, optional; only added if template text contains `statistics.`)
 
-### filters (array)
-- `filters.start` → `DateTimeImmutable`
-- `filters.end` → `DateTimeImmutable`
-- `filters.subsidiary` → `Subsidiary|null` (Entity)
-- `filters.occupancyTypes` → `string[]` (e.g. `FREE`, `ARRIVAL`, `DEPARTURE`, `STAYOVER`, `TURNOVER`)
-- `filters.template` → `Template` (Entity, only on export)
-- `filters.subsidiaryId` → `string` (e.g. `"all"` or numeric id)
+## Why `simple` Exists
+`simple` keeps complex logic in PHP and provides template-safe, flat data for visual editing (`data-repeat`, `data-if`).
 
-### rangeView (array)
-Computed by `HousekeepingViewService::buildRangeView()`.
-- `rangeView.start` → `DateTimeImmutable`
-- `rangeView.end` → `DateTimeImmutable`
-- `rangeView.days` → `DateTimeImmutable[]`
-- `rangeView.apartments` → `Appartment[]` (Entity)
-- `rangeView.reservations` → `Reservation[]` (Entity)
-- `rangeView.dayViews` → `array<string, DayView>` (see below)
+## `simple` Structure
 
-### dayViews (array)
-Alias of `rangeView.dayViews`, keyed by `YYYY-MM-DD`.
+### `simple.meta`
+- `simple.meta.periodLabel` (string, `d.m.Y` or `d.m.Y - d.m.Y`)
+- `simple.meta.generatedAt` (string, `d.m.Y H:i`)
+- `simple.meta.subsidiaryName` (string|null, concrete subsidiary name when a subsidiary is selected)
+- `simple.meta.subsidiaryAllLabelKey` (translation key; default: `housekeeping.subsidiary.all`)
+- `simple.meta.occupancyTypeLabelKeys` (`string[]`)
+- `simple.meta.dayKey` (string, `Y-m-d`)
 
-**DayView structure**
-- `dayView.date` → `DateTimeImmutable`
-- `dayView.apartments` → `Appartment[]` (Entity)
-- `dayView.rows` → `array<int, DayRow>`
+### `simple.days`
+Shared day list for week-like tables.
 
-**DayRow structure**
-- `row.apartment` → `Appartment` (Entity)
-- `row.occupancyType` → `string`
-- `row.guestCount` → `int|null`
-- `row.reservationSummary` → `string|null`
-- `row.status` → `RoomDayStatus|null` (Entity)
-- `row.apartmentReservations` → `Reservation[]` (Entity, filtered to the day)
+`simple.days[]`:
+- `day.date` (`DateTimeImmutable`)
+- `day.dateKey` (string, `Y-m-d`)
+- `day.label` (string, `d.m.`)
 
-### reservations (array)
-- `reservations` → `Reservation[]` (Entity)
+### `simple.reservations`
+Normalized reservation rows reused across reports.
 
-### occupancyLabels (array)
-- `occupancyLabels[type]` → translation key (`Housekeeping` domain)
+`simple.reservations[]`:
+- `row.roomNumber` (string)
+- `row.roomLabel` (string)
+- `row.guest` (string)
+- `row.persons` (int|string)
+- `row.start` (`DateTimeImmutable`)
+- `row.end` (`DateTimeImmutable`)
+- `row.period` (string)
+- `row.frontdeskSectionKey` (string|null)
+- `row.invoiceStatusLabelKey` (string|null)
+- `row.apartmentId` (int|null)
 
-### statusLabels (array)
-- `statusLabels[value]` → translation key (`Housekeeping` domain)
+### `simple.views`
+Report-specific shaped data based on the shared structures above.
 
-### invoiceStatusLabels (array)
-- `invoiceStatusLabels[intStatus]` → translation key (`messages` domain)
+#### `simple.views.housekeepingDay`
+- `simple.views.housekeepingDay.date` (`DateTimeImmutable`)
+- `simple.views.housekeepingDay.rows[]` with:
+- `row.date` (string, `Y-m-d`)
+- `row.room` (string)
+- `row.occupancyLabelKey` (string)
+- `row.guests` (int|string)
+- `row.reservationSummary` (string)
+- `row.statusLabelKey` (string|null)
+- `row.assignedTo` (string)
+- `row.note` (string)
 
-### statistics (array, optional)
-`statistics` is only added **if your template text contains `statistics.`** (lazy loading). Structure:
-- `statistics.range.start` → `DateTimeImmutable`
-- `statistics.range.end` → `DateTimeImmutable`
-- `statistics.months` → `array<int, MonthStats>`
+#### `simple.views.housekeepingWeek`
+- `simple.views.housekeepingWeek.rows[]`
+- `row.apartmentLabel` (string)
+- `row.cells[]` with:
+- `cell.occupancyLabelKey` (string)
+- `cell.statusLabelKey` (string)
+- `cell.guests` (string)
 
-**MonthStats structure**
-- `year` → `int`
-- `month` → `int`
-- `metrics` → `array` (from `MonthlyStatsService::buildMetrics()`)
-- `warnings` → `string[]`
+#### `simple.views.frontdesk`
+- `simple.views.frontdesk.sections[]`
+- `section.titleKey` (translation key)
+- `section.rows[]` with:
+- `row.guest` (string)
+- `row.persons` (int|string)
+- `row.room` (string)
+- `row.period` (string)
+- `row.invoiceStatusLabelKey` (string|null)
 
-## Example Snippets
+#### `simple.views.mealsChecklist`
+- `simple.views.mealsChecklist.rows[]`
+- `row.room` (string)
+- `row.guest` (string)
+- `row.cells` (string[])
 
-### Daily rows for a single day
-```twig
-{% set dayKey = filters.start|date('Y-m-d') %}
-{% set dayView = dayViews[dayKey] ?? null %}
-{% set rows = dayView ? dayView.rows : [] %}
+## Other Root Variables
 
+### `filters`
+- `filters.start` (`DateTimeImmutable`)
+- `filters.end` (`DateTimeImmutable`)
+- `filters.subsidiary` (`Subsidiary|null`)
+- `filters.occupancyTypes` (`string[]`)
+- `filters.template` (`Template`, export only)
+- `filters.subsidiaryId` (`string`, e.g. `"all"`)
+
+### `rangeView`
+Built by `HousekeepingViewService::buildRangeView()`:
+- `rangeView.start` (`DateTimeImmutable`)
+- `rangeView.end` (`DateTimeImmutable`)
+- `rangeView.days` (`DateTimeImmutable[]`)
+- `rangeView.apartments` (`Appartment[]`)
+- `rangeView.reservations` (`Reservation[]`)
+- `rangeView.dayViews` (`array<string, DayView>`)
+
+`DayView` rows include:
+- `row.apartment` (`Appartment`)
+- `row.occupancyType` (`FREE|STAYOVER|ARRIVAL|DEPARTURE|TURNOVER`)
+- `row.guestCount` (`int|null`)
+- `row.reservationSummary` (`string|null`)
+- `row.status` (`RoomDayStatus|null`)
+- `row.apartmentReservations` (`Reservation[]`)
+
+### Label Maps
+- `occupancyLabels`: occupancy type value -> translation key
+- `statusLabels`: housekeeping status value -> translation key
+- `invoiceStatusLabels`: invoice status value -> translation key
+
+### `statistics` (optional)
+Only present when template text contains `statistics.`.
+
+- `statistics.range.start` (`DateTimeImmutable`)
+- `statistics.range.end` (`DateTimeImmutable`)
+- `statistics.months[]`:
+- `entry.year` (int)
+- `entry.month` (int)
+- `entry.metrics` (array)
+- `entry.warnings` (string[])
+
+## Example Snippets (Easy Mode)
+
+### Shared header
+```html
+<div class="header">
+  <div style="text-align:center; color:#666; font-size:11px;">
+    [[ simple.meta.periodLabel ]]
+    <span data-repeat="simple.meta.occupancyTypeLabelKeys" data-repeat-as="type">
+      | [[ occupancyLabels[type]|trans({}, 'Housekeeping') ]]
+    </span>
+    | [[ simple.meta.subsidiaryName ?: (simple.meta.subsidiaryAllLabelKey|trans({}, 'Housekeeping')) ]]
+    | [[ simple.meta.generatedAt ]]
+  </div>
+</div>
+```
+
+### Housekeeping week table
+```html
 <table>
   <tr>
-    <th>Date</th>
     <th>Room</th>
-    <th>Occupancy</th>
-    <th>Status</th>
+    <th data-repeat="simple.days" data-repeat-as="day">[[ day.label ]]</th>
   </tr>
-  {% for row in rows %}
-    {% set statusValue = row.status ? row.status.hkStatus.value : '' %}
-    {% set statusKey = statusValue ? (statusLabels[statusValue] ?? statusValue) : '' %}
-    <tr>
-      <td>{{ dayView.date|date('d.m.Y') }}</td>
-      <td>{{ row.apartment.number }} {{ row.apartment.description }}</td>
-      <td>{{ occupancyLabels[row.occupancyType]|trans({}, 'Housekeeping') }}</td>
-      <td>{{ statusKey ? (statusKey|trans({}, 'Housekeeping')) : '' }}</td>
-    </tr>
-  {% endfor %}
+  <tr data-repeat="simple.views.housekeepingWeek.rows" data-repeat-as="row">
+    <td>[[ row.apartmentLabel ]]</td>
+    <td data-repeat="row.cells" data-repeat-as="cell">
+      [[ cell.occupancyLabelKey ? (cell.occupancyLabelKey|trans({}, 'Housekeeping')) : '' ]]
+    </td>
+  </tr>
 </table>
 ```
 
-### Use statistics (monthly metrics)
-```twig
-<h3>Monthly Summary</h3>
-{% for entry in statistics.months %}
-  <p>{{ entry.month }}/{{ entry.year }}: {{ entry.metrics.summary.reservations_total ?? '-' }}</p>
-{% endfor %}
+### Frontdesk sections
+```html
+<div data-repeat="simple.views.frontdesk.sections" data-repeat-as="section">
+  <h3>[[ section.titleKey|trans ]]</h3>
+  <table>
+    <tr data-repeat="section.rows" data-repeat-as="row">
+      <td>[[ row.guest ]]</td>
+      <td>[[ row.room ]]</td>
+      <td>[[ row.period ]]</td>
+      <td>[[ row.invoiceStatusLabelKey ? (row.invoiceStatusLabelKey|trans) : '-' ]]</td>
+    </tr>
+    <tr data-if="section.rows is empty"><td colspan="4">-</td></tr>
+  </table>
+</div>
 ```
-
-## Notes
-- Entity access in Twig follows property getters (e.g. `reservation.startDate`, `apartment.number`).
-- Keep templates minimal; heavy logic should stay in services.
-- If you need additional data in templates, open a ticket
-- Further examples of templates can be found [here](https://github.com/developeregrem/fewohbee-examples/tree/master/templates).

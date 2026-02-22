@@ -1,3 +1,4 @@
-Das aktuell Benutzerhandbuch für die Verwendung der Pensionsverwaltungssoftware ist auf [FewohBee.de](https://fewohbee.de/documentation/documentation.html) zu finden.
-## Operations Report Templates
-A short guide is available here: [Operations Report Templates](https://github.com/developeregrem/fewohbee/wiki/Verwendung-Operations-Report-Templates)
+The current end-user documentation for using FewohBee is available at [FewohBee.de](https://fewohbee.de/documentation/documentation.html).
+
+## Technical Docs: Templates
+- [Templates (Overview)](https://github.com/developeregrem/fewohbee/wiki/Templates)

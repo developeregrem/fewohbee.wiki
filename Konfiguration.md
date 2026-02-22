@@ -23,7 +23,7 @@
 
 ### Emails
 
-  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_URL` parameter in the `.env` file.
+  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_DSN` parameter in the `.env` file.
 
 > e.g.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
 
