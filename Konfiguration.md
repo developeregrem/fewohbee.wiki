@@ -1,6 +1,8 @@
 <a name="configuration"></a>
 ## Basic Configuration
 
+> **Note for fewohbee-dockerized users:** All application settings described on this page are located in `.env.app` (not `.env`). The `.env` file in fewohbee-dockerized only contains Docker infrastructure settings (database passwords, SSL, hostname, etc.). See [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup) for details.
+
 * copy the `.env.dist` file and rename it to `.env`
 
   `cp .env.dist .env`
@@ -23,7 +25,7 @@
 
 ### Emails
 
-  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_DSN` parameter in the `.env` file.
+  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_DSN` parameter in the `.env` file (fewohbee-dockerized: `.env.app`).
 
 > e.g.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
 
