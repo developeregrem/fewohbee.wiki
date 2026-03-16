@@ -6,10 +6,9 @@
   * [Start/Stop the application manually](#app-start)
 * [Initialize the application](#fewohbee-init)
 * [Running behind a reverse proxy](#reverse-proxy)
-* [Deploying with Portainer](#portainer)
 * [Updates](#updates)
 * [Database backups](#db-backups)
-  * [Restore a backup](#backup-wiederherstellen)
+  * [Restore a backup](#restore-a-backup)
 
 [fewohbee-dockerized](https://github.com/developeregrem/fewohbee-dockerized) provides a pre-configured docker-compose setup that includes everything needed to run the guesthouse management application in the current stable version. This includes a web server, database server, PHP, and the application itself.
 
@@ -92,7 +91,7 @@ The container interactively asks a few questions (hostname, SSL, language), gene
 
 ### Option B – install.sh (Linux)
 
-Alternatively, a Bash script is available for Linux that can also set up optional cron jobs:
+Alternatively, a Bash script is available for Linux that can also set up optional cron jobs like automated updates and database backups:
 
 ````
 chmod +x install.sh
@@ -100,6 +99,8 @@ sudo ./install.sh
 ````
 
 For additional configuration options (such as email or passkey login) see: [Wiki -> Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
+
+> **Advanced – custom PHP settings:** PHP configuration is baked into the image (`conf.ini`). To add custom settings without modifying the image, set `PHP_INI_SCAN_DIR=:/your/custom/path` in the PHP service environment and mount a bind mount or named volume to that path. Any `.ini` files placed there will be loaded in addition to the built-in configuration.
 
 <a name="app-start"></a>
 ## Start/Stop the application manually
@@ -161,71 +162,15 @@ To switch manually, set in `.env`:
 
 ````
 COMPOSE_FILE=docker-compose.no-ssl.yml
-LISTEN_PORT=8080
+LISTEN_PORT=80
 ````
 
 > The reverse proxy must be configured to forward requests to `http://<host>:${LISTEN_PORT}` and manage the TLS certificate itself.
 
-<a name="portainer"></a>
-# Deploying with Portainer
-
-The standard `docker-compose.yml` works directly with Portainer. All environment variables are listed explicitly in the compose file using `${VAR}` substitution — Portainer supplies them via its "Environment variables" UI.
-
-**Steps:**
-
-1. In Portainer, create a new Stack and select **Repository** as the build method.
-
-2. Enter the repository URL:
-   `https://github.com/developeregrem/fewohbee-dockerized`
-
-3. Leave the **Compose path** as `docker-compose.yml` (default).
-
-4. Under **Environment variables**, add all required variables. Use `.env.dist` as a reference. At minimum:
-
-   | Variable | Example value |
-   |---|---|
-   | `HOST_NAME` | `fewohbee` |
-   | `TZ` | `Europe/Berlin` |
-   | `MARIADB_ROOT_PASSWORD` | _(generate a random password)_ |
-   | `MARIADB_USER` | `fewohbee` |
-   | `MARIADB_PASSWORD` | _(generate a random password)_ |
-   | `MARIADB_DATABASE` | `fewohbee` |
-   | `MYSQL_BACKUP_USER` | `backupuser` |
-   | `MYSQL_BACKUP_PASSWORD` | _(generate a random password)_ |
-   | `SELF_SIGNED` | `true` |
-   | `LETSENCRYPT` | `false` |
-   | `LETSENCRYPT_DOMAINS` | _(your domain)_ |
-   | `EMAIL` | _(your email)_ |
-   | `DYNDNS_PROVIDER` | _(leave empty if unused)_ |
-   | `DEDYN_TOKEN` | _(leave empty if unused)_ |
-   | `DEDYN_NAME` | _(leave empty if unused)_ |
-   | `LOCALE` | `de` |
-   | `APP_ENV` | `redis` |
-   | `APP_SECRET` | _(generate: `openssl rand -base64 23`)_ |
-   | `REDIS_IDX` | `1` |
-   | `REDIS_HOST` | `redis` |
-   | `USE_PASSWORD_BLACKLIST` | `true` |
-   | `DATABASE_URL` | `mysql://fewohbee:<MARIADB_PASSWORD>@db:3306/fewohbee` |
-   | `MAILER_DSN` | `null://localhost` |
-   | `FROM_MAIL` | `info@domain.tld` |
-   | `FROM_NAME` | `PENSION XY` |
-   | `RETURN_PATH` | `info@domain.tld` |
-   | `MAIL_COPY` | `true` |
-   | `CUSTOMER_SALUTATIONS` | `Ms,Mr,Family` |
-   | `INVOICE_FILENAME_PATTERN` | `Invoice-<number>` |
-   | `RELYING_PARTY_ID` | _(your domain, e.g. `fewohbee`)_ |
-   | `RELYING_PARTY_NAME` | `FewohBee` |
-   | `PASSKEY_ENABLED` | `false` |
-   | `WEB_HOST` | `http://web:8080` |
-
-5. Click **Deploy the stack**.
-
-6. Once deployed, initialize the application (see [Initialize the application](#fewohbee-init)).
-
-> **Note:** Database backups are stored in the named Docker volume `db-backup-vol`. See [Database backups](#db-backups) for how to access them.
-
 <a name="updates"></a>
 # Updates
+
+## Linux / macOS
 
 The `fewohbee-dockerized` directory contains a script that can update the application fully automatically. Run the following commands:
 
@@ -235,6 +180,25 @@ chmod +x update-docker.sh
 ````
 
 This script pulls the latest `docker-compose.yml` and configuration via `git pull`, updates all Docker images, and downloads the latest stable version of the application. New environment variables are automatically added to `.env` – existing values are not changed. Newly added variables should be reviewed and adjusted as needed after the update.
+
+## Other platforms (e.g. Windows)
+
+Run the following commands manually from within the `fewohbee-dockerized` directory:
+
+````shell
+docker compose pull
+docker compose build --force-rm --pull
+docker compose stop
+docker compose up --force-recreate -d
+# clean up old images
+docker image prune -f
+````
+
+After the update, check the [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/main/.env.dist) file in the repository for any newly added variables and add them manually to your `.env` file if missing. Then restart the affected containers:
+
+````
+docker compose up --force-recreate -d php cron
+````
 
 <a name="db-backups"></a>
 # Database backups

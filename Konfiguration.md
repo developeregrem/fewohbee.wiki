@@ -70,6 +70,16 @@ Passkeys are disabled by default (`PASSKEY_ENABLED`). To use the feature, `RELYI
 
 When passkey login is enabled, an additional button appears on the login screen to allow login. Users must log in once in advance with username and password. Under "Profile" each user can register for passwordless login. It is possible to store multiple devices that can be used for passwordless login (e.g. Chrome, iCloud Keychain, etc.). The user is guided through the process by the respective operating system / browser.
 
+### Trusted proxies
+
+If fewohbee is operated behind a reverse proxy or load balancer, the trusted proxy IPs or networks must be configured via:
+
+`TRUSTED_PROXIES=172.18.0.0/16`
+
+Symfony only needs this setting when another proxy sits in front of the application and provides `X-Forwarded-*` headers.
+
+Typical examples where `TRUSTED_PROXIES` is needed are setups with Traefik, Caddy, HAProxy, or an external Nginx reverse proxy in front of FewohBee.
+
 ### Password blacklist
 
 By default, the application checks when creating a new user and when changing a password whether it is secure. A password is considered insecure if it has appeared in the Have I Been Pwned database. This check can be configured via the following parameter.
