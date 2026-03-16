@@ -75,6 +75,8 @@ Click **Deploy the stack**. Portainer will clone the repository, build the nginx
 
 Once all containers are running, the application must be initialized once to create the first admin user and load required base data.
 
+> **Important:** The PHP container clones the application and runs database migrations on first start. This takes approximately 1–2 minutes. Before proceeding, check the **Logs** of the `php` container and wait until you see `ready to handle connections`. Running the command below too early will fail.
+
 1. In Portainer, navigate to **Containers** and click on the `php` container.
 
 2. Open the **Exec Console** tab.
