@@ -31,7 +31,7 @@ In Portainer, navigate to **Stacks → Add Stack**.
 | Field | Value |
 |---|---|
 | Repository URL | `https://github.com/developeregrem/fewohbee-dockerized` |
-| Repository reference | `refs/heads/main` |
+| Repository reference | `refs/heads/master` |
 | Compose path | `docker-compose.yml` (standard, with SSL) **or** `docker-compose.no-ssl.yml` (reverse proxy, no SSL) |
 
 > **Which compose file to choose?**
@@ -40,7 +40,7 @@ In Portainer, navigate to **Stacks → Add Stack**.
 
 ### Step 3 – Environment Variables
 
-Add all required variables under **Environment variables**. Use the [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/main/.env.dist) file in the repository as a reference for all available variables and their default values.
+Add all required variables under **Environment variables**. Use the [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/master/.env.dist) file in the repository as a reference for all available variables and their default values.
 
 **Infrastructure variables** (required to start the stack):
 
@@ -62,7 +62,7 @@ Add all required variables under **Environment variables**. Use the [`.env.dist`
 | `EMAIL` | Your e-mail for Let's Encrypt expiry notifications |
 | `LISTEN_PORT` | HTTP port exposed by the web container (only for `docker-compose.no-ssl.yml`), e.g. `80` |
 
-> For all application settings (language, mailer, passkey, salutations, etc.) refer to the [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration) page and [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/main/.env.dist).
+> For all application settings (language, mailer, passkey, salutations, etc.) refer to the [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration) page and [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/master/.env.dist).
 
 ### Step 4 – Deploy
 
