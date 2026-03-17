@@ -1,8 +1,6 @@
 <a name="configuration"></a>
 ## Basic Configuration
 
-> **Note for fewohbee-dockerized users:** All application settings described on this page are located in `.env.app` (not `.env`). The `.env` file in fewohbee-dockerized only contains Docker infrastructure settings (database passwords, SSL, hostname, etc.). See [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup) for details.
-
 * copy the `.env.dist` file and rename it to `.env`
 
   `cp .env.dist .env`
