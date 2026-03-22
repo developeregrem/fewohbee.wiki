@@ -54,7 +54,7 @@ Add all required variables under **Environment variables**. Use the [`.env.dist`
 | `MARIADB_DATABASE` | Database name, e.g. `fewohbee` |
 | `MYSQL_BACKUP_USER` | Backup user name, e.g. `backupuser` |
 | `MYSQL_BACKUP_PASSWORD` | Backup user password _(generate randomly)_ |
-| `DATABASE_URL` | `mysql://fewohbee:<MARIADB_PASSWORD>@db:3306/fewohbee` |
+| `DATABASE_URL` | `mysql://fewohbee:<MARIADB_PASSWORD>@db:3306/fewohbee`; replace _<MARIADB_PASSWORD>_ with the password in `MARIADB_PASSWORD`|
 | `APP_SECRET` | Random secret _(generate: `openssl rand -base64 23`)_ |
 | `SELF_SIGNED` | `true` to use a self-signed certificate (only for `docker-compose.yml`) |
 | `LETSENCRYPT` | `false` unless you want a Let's Encrypt certificate |
