@@ -231,6 +231,9 @@ docker compose cp db:/dbbackup/mysql_1.tar.gz .
 ```shell
 cd /opt/fewohbee-dockerized
 
+# make sure to copy file to be restored into the container
+docker compose cp ../dbbackup/<file>.tar.gz db:/dbbackup/
+
 # enter database container
 docker compose exec db /bin/sh
 cd /dbbackup
