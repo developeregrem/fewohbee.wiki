@@ -66,7 +66,7 @@ Add all required variables under **Environment variables**. Use the [`.env.dist`
 
 ### Step 4 – Deploy
 
-Click **Deploy the stack**. Portainer will clone the repository, build the nginx image, and start all containers.
+Click **Deploy the stack**. Portainer will clone the repository, pull the referenced images, and start all containers.
 
 > **Note:** The PHP container clones and sets up the fewohbee application on first start. This takes approximately 1–2 minutes. The database container also needs a moment to initialize. Wait until all containers show status **running** before continuing.
 

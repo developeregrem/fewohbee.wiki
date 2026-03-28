@@ -69,6 +69,28 @@ Example:
 All PDF types provide header/footer snippets (`<div class="header">`, `<div class="footer">`).
 Note: If a template would result in more than one PDF page, you should place the footer at the top of your template otherwise it will be visible only on the last page of the generated PDF.
 
+## Templates in Templates
+Templates can be embedded into other templates and used as reusable building blocks. A typical use case is a shared footer based on `TEMPLATE_FILE_PDF` that is included in multiple PDF templates such as invoices or reservations.
+
+### Usage
+- Open the snippets sidebar and use the **Templates** section.
+- The sidebar only shows templates that are embeddable into the currently edited template.
+- Clicking or dragging an entry inserts a template include placeholder.
+- In Visual Mode, the include is rendered as a non-editable pill.
+- In Code Mode, the include is stored as HTML:
+
+```html
+<span data-template-id="42" class="template-include">Footer</span>
+```
+
+- During preview/rendering, the referenced template is resolved and replaced with its rendered content.
+
+### Compatibility Rules
+- `TEMPLATE_FILE_PDF` can be embedded into any template type.
+- All other template combinations require the same base type. Example: `TEMPLATE_RESERVATION_PDF` and `TEMPLATE_RESERVATION_EMAIL` are compatible with each other, but not with unrelated types.
+- Circular references are detected automatically.
+- Template includes are limited to a maximum nesting depth of 5 levels.
+
 ## Template Types
 - [Reservation PDF / Registration PDF / Reservation Email](https://github.com/developeregrem/fewohbee/wiki/Templates-Reservation)
 - [Invoice PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-Invoice)

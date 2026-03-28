@@ -102,6 +102,8 @@ For additional configuration options (such as email or passkey login) see: [Wiki
 
 > **Advanced – custom PHP settings:** PHP configuration is baked into the image (`conf.ini`). To add custom settings without modifying the image, set `PHP_INI_SCAN_DIR=:/your/custom/path` in the PHP service environment and mount a bind mount or named volume to that path. Any `.ini` files placed there will be loaded in addition to the built-in configuration.
 
+> **Advanced – custom web server settings:** The `web` service uses the prebuilt image `developeregrem/fewohbee-web:latest`. If you want to customize nginx locally, add bind mounts for the `web` service in `docker-compose.override.yml` instead of changing the base compose files. Typical overrides are replacing `/etc/nginx/conf.d/site.conf`, adding custom files under `/etc/nginx/conf.d/site-enabled-http/` or `/etc/nginx/conf.d/site-enabled-https/`, or replacing snippets/templates under `/etc/nginx/conf.d/snippets/` and `/etc/nginx/conf.d/templates/`.
+
 <a name="app-start"></a>
 ## Start/Stop the application manually
 
@@ -187,7 +189,6 @@ Run the following commands manually from within the `fewohbee-dockerized` direct
 
 ````shell
 docker compose pull
-docker compose build --force-rm --pull
 docker compose stop
 docker compose up --force-recreate -d
 # clean up old images
