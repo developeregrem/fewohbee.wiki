@@ -16,7 +16,10 @@ php bin/console app:import-postalcodedata "DE/DE.txt"
 
 ```
 cd /opt/fewohbee-dockerized
-docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:import-postalcodedata ../data/DE/DE.txt"
+# copy file into the container
+docker compose cp ../data/DE/DE.txt php:/var/www/html
+
+docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console --env=prod app:import-postalcodedata DE.txt"
 ```
 
 ## Update
