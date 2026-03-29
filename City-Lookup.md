@@ -28,7 +28,7 @@ docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console --e
 Either use the GUI and navigate to Volumes find the `feb-data` volume and click browse to upload the file. 
 
 Or in the terminal: 
-* remeber the `Mount Path` from the feb-data voume (Portainer -> Volumes -> feb-data)
+* remeber the `Mount Path` from the feb-data volume (Portainer -> Volumes -> feb-data)
 * copy the file on the host to the mount path directory of feb-data, e.g.
   ```sh
   cp DE.txt /var/lib/docker/volumes/fewohbee-dockerized_feb-data/_data
