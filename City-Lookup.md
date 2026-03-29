@@ -13,7 +13,7 @@ Next, go to the fewohbee root folder and execute the build-in command to do the 
 php bin/console app:import-postalcodedata "DE/DE.txt"
 ```
 
-... or when using fewohbee-dockerized
+... or when using **fewohbee-dockerized**
 
 ```
 cd /opt/fewohbee-dockerized
@@ -23,9 +23,30 @@ docker compose cp ../data/DE/DE.txt php:/var/www/html
 docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console --env=prod app:import-postalcodedata DE.txt"
 ```
 
+... or in **Portainer CE**
+
+Either use the GUI and navigate to Volumes find the `feb-data` volume and click browse to upload the file. 
+
+Or in the terminal: 
+* remeber the `Mount Path` from the feb-data voume (Portainer -> Volumes -> feb-data)
+* copy the file on the host to the mount path directory of feb-data, e.g.
+  ```sh
+  cp DE.txt /var/lib/docker/volumes/fewohbee-dockerized_feb-data/_data
+  ```
+* In Portainer, navigate to **Containers** and click on the `php` container.
+* Open the **Exec Console** tab.
+* Configure the console:
+   * **Command:** `/bin/sh`
+   * **User:** `www-data`
+* Click **Connect**, then run:
+
+   ```sh
+   php fewohbee/bin/console --env=prod app:import-postalcodedata DE.txt
+   ```
+
 ## Update
 
 If you want to update the database with a newer version of the genonames database please add the `--override` option to the command:
 
-`php bin/console app:import-postalcodedata "DE/DE.txt" --override`
+`php bin/console --env=prod app:import-postalcodedata "DE/DE.txt" --override`
 
