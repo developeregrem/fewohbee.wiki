@@ -78,6 +78,22 @@ Symfony only needs this setting when another proxy sits in front of the applicat
 
 Typical examples where `TRUSTED_PROXIES` is needed are setups with Traefik, Caddy, HAProxy, or an external Nginx reverse proxy in front of FewohBee.
 
+### Embedding of the booking page
+
+Embedding the booking page (`/book`) in an iframe is controlled via:
+
+`FRAME_ANCESTORS=`
+
+The value is passed to the `Content-Security-Policy` header as additional `frame-ancestors` entries and expects a space-separated list of allowed origins.
+
+`frame-ancestors` defines which websites are allowed to embed FewohBee in an iframe. If this is not configured correctly and FewohBee and the embedding website run under different domains or origins, the browser will block the embedding and the booking page will not be displayed.
+
+Example:
+
+`FRAME_ANCESTORS=https://example.com https://partner.example`
+
+`'self'` is always allowed automatically, so the variable can be left empty or used only for additional domains. This setting only affects booking page requests under `/book`.
+
 ### Password blacklist
 
 By default, the application checks when creating a new user and when changing a password whether it is secure. A password is considered insecure if it has appeared in the Have I Been Pwned database. This check can be configured via the following parameter.

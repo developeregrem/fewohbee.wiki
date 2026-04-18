@@ -15,7 +15,7 @@
   * [Templates](https://github.com/developeregrem/fewohbee/wiki/Templates)
   * [Templates: Reservation](https://github.com/developeregrem/fewohbee/wiki/Templates-Reservation)
   * [Templates: Invoice](https://github.com/developeregrem/fewohbee/wiki/Templates-Invoice)
-  * [Templates: Cash Journal](https://github.com/developeregrem/fewohbee/wiki/Templates-Cashjournal)
+  * [Templates: Booking Journal](https://github.com/developeregrem/fewohbee/wiki/Templates-BookingJournal)
   * [Templates: GDPR](https://github.com/developeregrem/fewohbee/wiki/Templates-GDPR)
   * [Templates: File PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-File-PDF)
   * [Templates: Operations](https://github.com/developeregrem/fewohbee/wiki/Verwendung-Operations-Report-Templates)

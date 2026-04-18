@@ -91,10 +91,15 @@ Templates can be embedded into other templates and used as reusable building blo
 - Circular references are detected automatically.
 - Template includes are limited to a maximum nesting depth of 5 levels.
 
+## Example Templates
+
+Ready-to-use example templates for all template types are available at:
+[github.com/developeregrem/fewohbee-examples/tree/master/templates](https://github.com/developeregrem/fewohbee-examples/tree/master/templates)
+
 ## Template Types
 - [Reservation PDF / Registration PDF / Reservation Email](https://github.com/developeregrem/fewohbee/wiki/Templates-Reservation)
 - [Invoice PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-Invoice)
 - [Operations PDF](https://github.com/developeregrem/fewohbee/wiki/Verwendung-Operations-Report-Templates)
-- [Cash Journal PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-Cashjournal)
+- [Booking Journal PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-BookingJournal)
 - [GDPR Export PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-GDPR)
 - [Generic File PDF](https://github.com/developeregrem/fewohbee/wiki/Templates-File-PDF)

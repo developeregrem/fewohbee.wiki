@@ -1,7 +1,10 @@
-# Templates: Invoice PDF
+# Templates: Invoice PDF / Invoice Email
 
 Applies to:
 - `TEMPLATE_INVOICE_PDF`
+- `TEMPLATE_INVOICE_EMAIL`
+
+Both template types share the same render context. The email variant is used by the workflow engine to send invoice-related emails (e.g. payment reminders). PDF-specific elements like `<div class="header">` / `<div class="footer">` are not supported in email templates.
 
 ## Root Variables (Render Context)
 - `invoice` (Invoice)
