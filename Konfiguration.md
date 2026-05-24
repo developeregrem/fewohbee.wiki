@@ -99,3 +99,25 @@ Example:
 By default, the application checks when creating a new user and when changing a password whether it is secure. A password is considered insecure if it has appeared in the Have I Been Pwned database. This check can be configured via the following parameter.
 
 `USE_PASSWORD_BLACKLIST=true`
+
+### HEALTH endpoint
+
+The application provides a health-check endpoint (default: /health/ready) for load balancers and monitoring.
+
+Security: You can protect it with a token by setting in .env:
+
+```
+HEALTH_TOKEN=
+```
+
+Recommendation: generate a long random value, e.g. `openssl rand -base64 32`.
+
+Behavior:
+- If HEALTH_TOKEN is empty, the endpoint is public (not recommended for production).
+- If HEALTH_TOKEN is set, requests must include the X-Health-Token header with the token.
+
+Example curl call with token:
+
+```
+curl -H "X-Health-Token: <token>" https://fewohbee/health/ready
+```
