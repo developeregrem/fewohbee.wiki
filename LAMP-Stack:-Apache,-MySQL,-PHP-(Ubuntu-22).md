@@ -35,7 +35,7 @@ CREATE DATABASE fewohbee CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 `sudo nano /etc/php/8.1/apache2/php.ini`
 
 and adjust/enable settings according to this example:
-https://github.com/developeregrem/fewohbee-dockerized/blob/master/conf/php/conf.ini 
+https://github.com/developeregrem/fewohbee/blob/master/docker/app/conf.ini 
 
 Set the correct time zone of your location (e.g. "Europe/Berlin")
 _(You can ignore the two lines for the session)_
