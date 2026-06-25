@@ -17,6 +17,7 @@ Operations report templates generate PDF output (e.g. housekeeping, frontdesk, m
 - `invoiceStatusLabels` (array)
 - `simple` (array)
 - `statistics` (array, optional; only added if template text contains `statistics.`)
+- `touristTax` (array, optional; only added if template text contains `touristTax`)
 
 ## Why `simple` Exists
 `simple` keeps complex logic in PHP and provides template-safe, flat data for visual editing (`data-repeat`, `data-if`).
@@ -130,11 +131,50 @@ Only present when template text contains `statistics.`.
 
 - `statistics.range.start` (`DateTimeImmutable`)
 - `statistics.range.end` (`DateTimeImmutable`)
+- `statistics.countryNames` (`array<string, string>`, locale-resolved ISO-alpha-2 → country name)
 - `statistics.months[]`:
 - `entry.year` (int)
 - `entry.month` (int)
 - `entry.metrics` (array)
 - `entry.warnings` (string[])
+
+`entry.metrics.tourism` includes (in addition to the country/state buckets):
+- `metrics.tourism.overnights_by_guest_category` (`array<int, int>`, keyed by `GuestCategory.id` → overnight count)
+- `metrics.tourism.overnights_by_country_and_category` (`array<string, array<int, float>>`, keyed by ISO country code → category id → overnight count; fractional because category counts are split proportionally across linked customers' addresses)
+
+### `touristTax` (optional)
+Only present when template text contains `touristTax`. Live-calculated via `TouristTaxService::calculateForReservation()` — the **same source of truth** as the invoice positions and the booking journal. If the hotelier changes a tariff or report-group setting, the next report render shows the new values automatically.
+
+- `touristTax.range.start` (`DateTimeImmutable`)
+- `touristTax.range.end` (`DateTimeImmutable`)
+- `touristTax.guestCategories[]` — active guest categories for the selected subsidiary:
+- `category.id` (int)
+- `category.name` (string)
+- `category.statisticalGroup` (string: `ADULT|CHILD|INFANT|OTHER`)
+- `category.isCountedInOccupancy` (bool)
+- `category.sortOrder` (int)
+- `touristTax.months[]` — one entry per month inside the reporting range:
+- `entry.year` (int)
+- `entry.month` (int)
+- `entry.taxes` — keyed by `TouristTax.id`, **only contains taxes that are active and valid within this month** (sorted by `sortOrder`):
+- `tax.taxId` (int)
+- `tax.name` (string)
+- `tax.sortOrder` (int)
+- `tax.appliesOnlyToAdult` (bool) — when true, only categories with `statisticalGroup === ADULT` contribute
+- `tax.calculationMode` (string: `per_night_flat|percent_per_room`)
+- `tax.percentageRate` (float|null) — only for percent modes
+- `tax.percentageBase` (string|null: `net|gross`) — only for percent modes
+- `tax.totalNights` (int) — sum across all groups
+- `tax.totalAmount` (float) — money total
+- `tax.groups[]` — one row per **report group** (multiple `TouristTaxRate` entries sharing the same `reportGroup` text are merged here; rates without a `reportGroup` fall back to one row per `GuestCategory`):
+- `group.label` (string) — `reportGroup` if set, otherwise the category name
+- `group.reportGroup` (string|null) — raw report-group key, useful for debugging
+- `group.pricePerNight` (float)
+- `group.pricePerNightConsistent` (bool) — `false` when merged rates have differing tariffs (signals a config issue)
+- `group.totalNights` (int)
+- `group.totalCount` (int)
+- `group.totalAmount` (float)
+- `group.categoryIds` (int[]) — which `GuestCategory.id`s ended up in this group
 
 ## Example Snippets (Easy Mode)
 
@@ -182,4 +222,75 @@ Only present when template text contains `statistics.`.
     <tr data-if="section.rows is empty"><td colspan="4">-</td></tr>
   </table>
 </div>
+```
+
+### Tourist tax — monthly report block
+Pulls the taxes that are active **and** valid for the selected month, then renders one
+section per tax with its report-group rows. `pricePerNightConsistent` is a soft warning
+when multiple rates were merged into the same report group but carry different tariffs.
+
+```html
+[% set selectedYear = filters.start|date('Y') %]
+[% set selectedMonth = filters.start|date('n') %]
+[% set currentTaxMonth = touristTax.months|filter(m => m.year == selectedYear and m.month == selectedMonth)|first %]
+[% set currentTaxes = currentTaxMonth ? currentTaxMonth.taxes : [] %]
+
+<div data-repeat="currentTaxes" data-repeat-as="tax">
+  <h3>[[ tax.name ]]</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nights</th>
+        <th>Guests</th>
+        <th>Rate per night</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-repeat="tax.groups" data-repeat-as="group">
+        <td>[[ group.totalNights ]]</td>
+        <td>
+          [[ group.label ]]
+          <span data-if="not group.pricePerNightConsistent">⚠ inconsistent rates</span>
+        </td>
+        <td>[[ group.pricePerNight|number_format(2, '.', '') ]]</td>
+        <td>[[ group.totalAmount|number_format(2, '.', '') ]]</td>
+      </tr>
+      <tr data-if="tax.groups is empty"><td colspan="4">No bookings.</td></tr>
+      <tr data-if="tax.groups is not empty">
+        <td>[[ tax.totalNights ]]</td>
+        <td colspan="2">Total</td>
+        <td>[[ tax.totalAmount|number_format(2, '.', '') ]]</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div data-if="currentTaxes is empty">No active tourist tax for the selected month.</div>
+```
+
+### Overnights by country × guest category
+Uses the snapshot bucket `statistics.months[].metrics.tourism.overnights_by_country_and_category`
+together with the locale-resolved country names. Values are fractional because category counts
+are split proportionally across the linked customers' countries; round in the template as needed.
+
+```html
+[% set currentStats = statistics.months|filter(m => m.year == selectedYear and m.month == selectedMonth)|first %]
+[% set countryAndCategory = currentStats.metrics.tourism.overnights_by_country_and_category ?? {} %]
+
+<table>
+  <thead>
+    <tr>
+      <th>Country</th>
+      <th data-repeat="touristTax.guestCategories" data-repeat-as="category">[[ category.name ]]</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-repeat="countryAndCategory" data-repeat-key="countryCode" data-repeat-as="rowData">
+      <td>[[ statistics.countryNames[countryCode|upper] ?? countryCode ]]</td>
+      <td data-repeat="touristTax.guestCategories" data-repeat-as="category">
+        [[ (rowData[category.id] ?? 0)|round(0) ]]
+      </td>
+    </tr>
+  </tbody>
+</table>
 ```
