@@ -67,5 +67,9 @@ FROM_NAME="FewohBee Tests"
 RETURN_PATH=test@example.com
 MAIL_COPY=false
 WEB_HOST=http://localhost
-CUSTOMER_SALUTATIONS=Herr,Frau
+
+# Passkey / WebAuthn configuration for tests
+PASSKEY_ENABLED=true
+RELYING_PARTY_ID=localhost
+RELYING_PARTY_NAME="FewohBee Test"
 ````
