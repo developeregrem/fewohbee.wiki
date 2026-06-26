@@ -88,7 +88,7 @@ Once all containers are running, the application must be initialized once to cre
 4. Click **Connect**, then run:
 
    ```sh
-   php fewohbee/bin/console app:first-run
+   php bin/console app:first-run
    ```
 
    Follow the interactive prompts to create the first admin user.

@@ -20,7 +20,7 @@ cd /opt/fewohbee-dockerized
 # copy file into the container
 docker compose cp ../data/DE/DE.txt php:/var/www/html
 
-docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console --env=prod app:import-postalcodedata DE.txt"
+docker compose exec --user www-data php /bin/sh -c "php bin/console --env=prod app:import-postalcodedata DE.txt"
 ```
 
 ... or in **Portainer CE**
@@ -41,7 +41,7 @@ Or in the terminal:
 * Click **Connect**, then run:
 
    ```sh
-   php fewohbee/bin/console --env=prod app:import-postalcodedata DE.txt
+   php bin/console --env=prod app:import-postalcodedata DE.txt
    ```
 
 ## Update

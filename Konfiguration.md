@@ -12,7 +12,8 @@
 
   * set `APP_ENV` (prod|dev)
 
-    > Use dev during development, otherwise use prod
+    > Use dev during development, otherwise use prod.
+    > **Docker setup (fewohbee-dockerized):** `APP_ENV` is baked into the image and chosen via the image tag (`FEWOHBEE_VERSION=4.6.0` for prod, `FEWOHBEE_VERSION=4.6.0-debug` for dev). Setting `APP_ENV` in `.env` has no effect there.
 
   * generate and set a random value for `APP_SECRET`
 

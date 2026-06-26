@@ -7,6 +7,7 @@
 * [Initialize the application](#fewohbee-init)
 * [Running behind a reverse proxy](#reverse-proxy)
 * [Updates](#updates)
+  * [Image tags and debug builds](#image-tags)
 * [Database backups](#db-backups)
   * [Restore a backup](#restore-a-backup)
 
@@ -102,7 +103,7 @@ For additional configuration options (such as email or passkey login) see: [Wiki
 
 > **Advanced – custom PHP settings:** PHP configuration is baked into the image (`conf.ini`). To add custom settings without modifying the image, set `PHP_INI_SCAN_DIR=:/your/custom/path` in the PHP service environment and mount a bind mount or named volume to that path. Any `.ini` files placed there will be loaded in addition to the built-in configuration.
 
-> **Advanced – custom web server settings:** The `web` service uses the prebuilt image `developeregrem/fewohbee-web:latest`. If you want to customize nginx locally, add bind mounts for the `web` service in `docker-compose.override.yml` instead of changing the base compose files. Typical overrides are replacing `/etc/nginx/conf.d/site.conf`, adding custom files under `/etc/nginx/conf.d/site-enabled-http/` or `/etc/nginx/conf.d/site-enabled-https/`, or replacing snippets/templates under `/etc/nginx/conf.d/snippets/` and `/etc/nginx/conf.d/templates/`.
+> **Advanced – custom web server settings:** The `web` service uses the prebuilt image `ghcr.io/developeregrem/fewohbee-nginx:latest`. If you want to customize nginx locally, add bind mounts for the `web` service in `docker-compose.override.yml` instead of changing the base compose files. Typical overrides are replacing `/etc/nginx/conf.d/site.conf`, adding custom files under `/etc/nginx/conf.d/site-enabled-http/` or `/etc/nginx/conf.d/site-enabled-https/`, or replacing snippets/templates under `/etc/nginx/conf.d/snippets/` and `/etc/nginx/conf.d/templates/`.
 
 <a name="app-start"></a>
 ## Start/Stop the application manually
@@ -127,16 +128,22 @@ The `install.sh` script starts the application automatically. If you want to mak
 
   ![docker ps](https://github.com/developeregrem/fewohbee-examples/blob/master/images/docker-ps.png)
 
-  > If one of the services did not start correctly, you can access the container logs with e.g. `docker compose logs web` to see what went wrong. (Valid container names are: web, php, db, acme, redis)
+  > If one of the services did not start correctly, you can access the container logs with e.g. `docker compose logs web` to see what went wrong. (Valid container names are: web, php, cron, db, acme, redis)
 
 <a name="fewohbee-init"></a>
 # Initialize the application
 
 _(not required if the `install.sh` script was used – the setup container prints this command at the end)_
 
-* Wait until the PHP container has fully started (approx. 1–2 minutes on first launch). Monitor progress with `docker compose logs -f php` – once `ready to handle connections` appears, run the following command once:
+* The full stack reaches a healthy state in roughly 30–60 seconds on a typical server. The app code is pre-built into the image (no runtime clone); the boot time is dominated by the database initialization and the Doctrine migrations run by the php container. Wait until the `php` service reports `healthy`:
 
-  `docker compose exec --user www-data php /bin/sh -c "php fewohbee/bin/console app:first-run"`
+  ```
+  docker compose ps
+  ```
+
+  Once the `php` service is shown as `healthy`, run the following command once:
+
+  `docker compose exec --user www-data php /bin/sh -c "php bin/console app:first-run"`
 
   This command creates the first admin user, loads the required base templates, and optionally loads sample data.
 
@@ -181,7 +188,57 @@ chmod +x update-docker.sh
 ./update-docker.sh
 ````
 
-This script pulls the latest `docker-compose.yml` and configuration via `git pull`, updates all Docker images, and downloads the latest stable version of the application. New environment variables are automatically added to `.env` – existing values are not changed. Newly added variables should be reviewed and adjusted as needed after the update.
+This script pulls the latest `docker-compose.yml` and configuration via `git pull`, updates all Docker images and restarts the stack. New environment variables are automatically added to `.env` – existing values are not changed. Newly added variables should be reviewed and adjusted as needed after the update.
+
+> **Cache backend migration:** Earlier fewohbee releases used the non-standard `APP_ENV=redis` to switch to the Redis cache backend. The cache adapter is now part of the image identity (prod image → Redis, debug image → filesystem) and chosen via the image tag — no `.env` flags needed. The image entrypoint still tolerates the old `APP_ENV=redis` value (with a deprecation warning) and `update-docker.sh` rewrites your `.env` automatically. Portainer/Windows users without `update-docker.sh` keep working unchanged because the compose file no longer forwards `APP_ENV`/`USE_REDIS_CACHE` to the container — the image defaults take over.
+
+> **One-time legacy migration:** When updating from an older fewohbee-dockerized setup that used the runtime git-clone images (`developeregrem/fewohbee-phpfpm` etc. from Docker Hub), a one-shot `uploads-migration` init container in the compose file copies your user uploads from the legacy `feb-data` volume into the new `uploads-export` / `uploads-roomcat` volumes on the next `docker compose up`. This runs automatically — regardless of whether you use `update-docker.sh`, Portainer's stack redeploy, or plain `docker compose` on Windows. The legacy `feb-data` volume is kept for rollback; remove it manually with `docker volume rm fewohbee-dockerized_feb-data` once everything works.
+
+
+<a name="image-tags"></a>
+## Image tags and debug builds
+
+fewohbee-dockerized uses the same tag for all application images:
+
+- `ghcr.io/developeregrem/fewohbee-nginx:<tag>`
+- `ghcr.io/developeregrem/fewohbee-phpfpm:<tag>`
+- `ghcr.io/developeregrem/fewohbee-cli:<tag>`
+
+The tag is selected through `FEWOHBEE_VERSION` in `.env`. For normal operation, only change this single variable and then run the update commands again.
+
+Common tags:
+
+| Tag | Meaning | Recommended use |
+| --- | --- | --- |
+| `latest` | Current stable release image. This points to the latest release tag, not to the latest commit on `master`. It is rebuilt regularly so base image and package fixes are picked up without changing the application version. | Recommended default for most self-hosted installations. |
+| `4.8.0` | Stable release line for fewohbee `4.8.0`. This tag may be rebuilt with newer PHP/nginx/Alpine base packages, but the application code remains the `v4.8.0` release. | Use when you want to stay on a specific application version. |
+| `4` / `4.8` | Major/minor aliases for the newest matching release. For example `4.8` follows the newest `4.8.x` release. | Useful when you want controlled automatic upgrades within a major or minor line. |
+| `edge` | Current build from the default branch. This can contain unreleased changes. | Testing only. Not recommended for production. |
+| `branch-master` | Build from the `master` branch. Similar to `edge`, but named as a branch tag. | Testing only. Not recommended for production. |
+| `branch-4.9.0-dev` | Build from the `4.9.0-dev` branch. Branch tags move whenever the branch is rebuilt. | Development/testing for a specific branch. |
+| `sha-fc4939e` | Build for one specific commit SHA. SHA tags are useful for exact reproduction or rollback. | Troubleshooting, testing, or temporary pinning. |
+
+Debug/dev images use the same tag with a `-debug` suffix, for example:
+
+```shell
+FEWOHBEE_VERSION=4.8.0-debug
+```
+
+With this one change, PHP-FPM switches to the debug build and the cron container uses the matching debug CLI image. Do not set `APP_ENV`, `APP_DEBUG`, or `USE_REDIS_CACHE` manually in `.env` for dockerized installations. These settings are baked into the selected PHP image:
+
+| Image type | Symfony environment | Debug mode | Cache backend |
+| --- | --- | --- | --- |
+| Production tag, e.g. `4.8.0` or `latest` | `prod` | off | Redis |
+| Debug tag, e.g. `4.8.0-debug` | `dev` | on | filesystem cache, no Redis cache |
+
+After changing `FEWOHBEE_VERSION`, update and recreate the containers:
+
+```shell
+docker compose pull
+docker compose up --force-recreate -d
+```
+
+For production systems, prefer `latest` or a stable version tag such as `4.8.0`. Use `edge`, `branch-*`, `sha-*`, and `*-debug` only when you explicitly want development, testing, or troubleshooting behavior.
 
 ## Other platforms (e.g. Windows)
 
