@@ -24,33 +24,10 @@
 
 ### Emails
 
-  To be able to send emails from the application (conversations), an external mail provider must exist. The credentials are entered in the `MAILER_DSN` parameter in the `.env` file (fewohbee-dockerized: `.env.app`).
+  To be able to send emails from the application (conversations), an external mail provider must exist. 
+  The file `.env` holds a central kill switch for all outgoing emails. Configure sender and SMTP settings in the UI under Settings -> General.
 
-> e.g.: `MAILER_DSN= smtp://username:password@yourdomain.tld:port/?encryption=tls`
-
-adjust the remaining mail parameters according to the examples in the file
-
-### Salutations
-
-The salutation field for guests can be configured via the following parameter:
-
- `CUSTOMER_SALUTATIONS="Ms,Mr,Family"`
-
- You can specify any number of salutations separated by a , (comma).
-
-### Invoice filenames
-
-Invoice export filenames can be configured via the following parameter (without extension):
-
- `INVOICE_FILENAME_PATTERN="Invoice-<number>"`
-
- Allowed placeholders: `<company>`, `<lastname>`, `<firstname>`, `<status>`, `<payment>`, `<number>`, `<date>`.
- The `<date>` placeholder is formatted as `Y-m-d`.
-
- You can define fallbacks with the `|` separator, for example `<company|lastname>`. The first non-empty value will be used.
-
- For e-invoice exports, `-einvoice` is appended automatically.
-
+`MAIL_ENABLED=true`
 
  ### Webauthn / Passkey Login
 
@@ -78,22 +55,6 @@ If fewohbee is operated behind a reverse proxy or load balancer, the trusted pro
 Symfony only needs this setting when another proxy sits in front of the application and provides `X-Forwarded-*` headers.
 
 Typical examples where `TRUSTED_PROXIES` is needed are setups with Traefik, Caddy, HAProxy, or an external Nginx reverse proxy in front of FewohBee.
-
-### Embedding of the booking page
-
-Embedding the booking page (`/book`) in an iframe is controlled via:
-
-`FRAME_ANCESTORS=`
-
-The value is passed to the `Content-Security-Policy` header as additional `frame-ancestors` entries and expects a space-separated list of allowed origins.
-
-`frame-ancestors` defines which websites are allowed to embed FewohBee in an iframe. If this is not configured correctly and FewohBee and the embedding website run under different domains or origins, the browser will block the embedding and the booking page will not be displayed.
-
-Example:
-
-`FRAME_ANCESTORS=https://example.com https://partner.example`
-
-`'self'` is always allowed automatically, so the variable can be left empty or used only for additional domains. This setting only affects booking page requests under `/book`.
 
 ### Password blacklist
 
