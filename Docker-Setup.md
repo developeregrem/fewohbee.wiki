@@ -176,7 +176,7 @@ LISTEN_PORT=80
 
 > The reverse proxy must be configured to forward requests to `http://<host>:${LISTEN_PORT}` and manage the TLS certificate itself.
 
-Note: Make sure to set the env variable `TRUSTED_PROXIES` accordingly (see description in [configuarion)](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#trusted-proxies)
+Note: Make sure to set the env variable `TRUSTED_PROXIES` accordingly (see description in [configuarion](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#trusted-proxies))
 
 <a name="updates"></a>
 # Updates
