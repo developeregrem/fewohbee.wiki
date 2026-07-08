@@ -100,33 +100,87 @@ Once all containers are running, the application must be initialized once to cre
 <a name="database-backups"></a>
 ## Database Backups
 
-Backups are stored in the named Docker volume `db-backup-vol` as compressed `.tar.gz` files. You can browse them directly in Portainer under **Volumes → db-backup-vol → Browse**.
+Backups created inside the database container are stored in the named Docker volume `db-backup-vol`. You can browse them directly in Portainer under **Volumes → db-backup-vol → Browse**.
 
-### Running a backup
+### Database backup user
+
+The backup commands below use the dedicated database backup user (`MYSQL_BACKUP_USER`) instead of the database `root` user.
+
+Make sure both `MYSQL_BACKUP_USER` and `MYSQL_BACKUP_PASSWORD` are configured in Portainer under **Environment variables**. See [Infrastructure variables](#step-3--environment-variables).
+
+The backup user is normally created during the first start of the database container. In Portainer CE, this step may be skipped due to a bind-mount limitation. If backups fail with an access error, create the user manually via the `db` container Exec Console (as `root`):
+
+```sh
+mariadb -u root --password="$MARIADB_ROOT_PASSWORD" -e \
+  "GRANT LOCK TABLES, SELECT ON *.* TO '$MYSQL_BACKUP_USER'@'%' IDENTIFIED BY '$MYSQL_BACKUP_PASSWORD';"
+```
+
+Restore commands still use the database `root` user because restoring imports data into the database and requires write permissions.
+
+### Running a manual backup
 
 Open the **Exec Console** of the `db` container (as `root`) and run:
 
 ```sh
-mariadb-dump -u root -p$MARIADB_ROOT_PASSWORD fewohbee | gzip > /dbbackup/manual_backup.sql.gz
+mariadb-dump -u "$MYSQL_BACKUP_USER" --password="$MYSQL_BACKUP_PASSWORD" "$MARIADB_DATABASE" | gzip > /dbbackup/manual_backup.sql.gz
+```
+
+### Running an automated host backup
+
+For automated backups, run the dump from the Docker host instead of from the Portainer Exec Console.
+
+1. In Portainer, navigate to **Containers** and copy the name of the database container. It is usually similar to `fewohbee-dockerized-db-1`.
+
+2. On the Docker host, create a directory for the backup files:
+
+   ```sh
+   sudo mkdir -p /opt/fewohbee-backups/db
+   ```
+
+3. Test the backup command manually. Replace `fewohbee-dockerized-db-1` with your actual database container name:
+
+   ```sh
+   docker exec fewohbee-dockerized-db-1 /bin/sh -c 'mariadb-dump -u"$MYSQL_BACKUP_USER" --password="$MYSQL_BACKUP_PASSWORD" "$MARIADB_DATABASE" | gzip' > /opt/fewohbee-backups/db/backup_$(date +%F).sql.gz
+   ```
+
+   The single quotes around the container command are intentional: the environment variables are expanded inside the database container, not on the Docker host.
+
+4. Add a daily cron job on the Docker host, for example with `sudo crontab -e`:
+
+   ```cron
+   0 3 * * * /usr/bin/docker exec fewohbee-dockerized-db-1 /bin/sh -c 'mariadb-dump -u"$MYSQL_BACKUP_USER" --password="$MYSQL_BACKUP_PASSWORD" "$MARIADB_DATABASE" | gzip' > /opt/fewohbee-backups/db/backup_$(date +\%F).sql.gz 2>> /var/log/fewohbee-db-backup.log
+   ```
+
+   Adjust `/usr/bin/docker` if Docker is installed elsewhere. You can check the path with:
+
+   ```sh
+   command -v docker
+   ```
+
+   In cron, the `%` in `date +%F` must be escaped as `\%`.
+
+Optional retention example, keeping 30 days of backups:
+
+```cron
+30 3 * * * find /opt/fewohbee-backups/db -name 'backup_*.sql.gz' -mtime +30 -delete
 ```
 
 ### Restoring a backup
 
-Open the Exec Console of the `db` container (as `root`) and run:
+Restoring imports data into the current database. Create a fresh backup before restoring if the current state might still be needed.
+
+To restore a backup from the Portainer backup volume, open the Exec Console of the `db` container (as `root`) and run:
 
 ```sh
 # List available backups
 ls /dbbackup
 
 # Decompress and restore
-gunzip < /dbbackup/<file>.sql.gz | mariadb -u root -p$MARIADB_ROOT_PASSWORD fewohbee
+gunzip < /dbbackup/<file>.sql.gz | mariadb -u root --password="$MARIADB_ROOT_PASSWORD" "$MARIADB_DATABASE"
 ```
 
-### Database backup user
-
-The automatic database backup user (`MYSQL_BACKUP_USER`) is normally created during the first start of the database container. In Portainer CE, this step may be skipped due to a bind-mount limitation. If you want to use automated backups, create the user manually via the `db` container Exec Console (as `root`):
+To restore a host backup created by the automated command, run this on the Docker host. Replace the container name and backup file path as needed:
 
 ```sh
-mariadb -u root -p$MARIADB_ROOT_PASSWORD -e \
-  "GRANT LOCK TABLES, SELECT ON *.* TO '$MYSQL_BACKUP_USER'@'%' IDENTIFIED BY '$MYSQL_BACKUP_PASSWORD';"
+gunzip < /opt/fewohbee-backups/db/backup_YYYY-MM-DD.sql.gz | docker exec -i fewohbee-dockerized-db-1 /bin/sh -c 'mariadb -uroot --password="$MARIADB_ROOT_PASSWORD" "$MARIADB_DATABASE"'
 ```
