@@ -8,6 +8,7 @@ FewohBee provides a REST API to query data through a well-defined interface — 
 * [Permissions (scopes)](#permissions-scopes)
 * [Endpoints](#endpoints)
   * [Query reservations](#query-reservations)
+  * [Invoices](#invoices)
   * [Occupancy calendar (iCal)](#occupancy-calendar-ical)
   * [Public holidays](#public-holidays)
   * [Custom calendars](#custom-calendars)
@@ -43,6 +44,7 @@ A token can be revoked (deleted) in the profile at any time.
 | `reservations:read` | Read reservations | `ROLE_RESERVATIONS_RO` |
 | `calendar:read` | Read calendars: iCal export, public holidays, custom calendars | `ROLE_RESERVATIONS_RO` |
 | `statistics:read` | Read statistics | `ROLE_STATISTICS` |
+| `invoices:read` | Read invoices | `ROLE_INVOICES` |
 
 ## Endpoints
 
@@ -95,14 +97,88 @@ Response:
       "optionDate": null,
       "reservationDate": "2026-07-30T15:21:08+02:00",
       "types": ["arrival", "inhouse"],
-      "isImported": false
+      "isImported": false,
+      "invoices": [
+        {"id": 12, "number": "111", "date": "2026-08-06", "status": {"id": 2, "code": "PAID"}}
+      ]
     }
   ],
   "meta": {"start": "2026-08-01", "end": "2026-08-31", "count": 1}
 }
 ```
 
+`invoices` lists the invoices linked to the reservation as metadata only (no amounts). It is only filled when the token **also** carries the `invoices:read` scope; otherwise the field is `null`, so a caller can tell "not permitted" apart from "no invoices" (`[]`). Amounts and line items are available through the [invoice endpoints](#invoices).
+
 `types` describes the reservation **relative to the requested date range**: it contains `arrival` if the arrival day falls inside the range, `departure` if the departure day does, and `inhouse` if at least one day of the range lies strictly between arrival and departure. Over a multi-day range a reservation can therefore have several types at once (e.g. `["arrival", "inhouse"]`). When querying a single day (`start` = `end`), exactly one type is returned — matching the front desk view. For a per-day breakdown, query day by day or derive it from `startDate`/`endDate`.
+
+### Invoices
+
+Both invoice endpoints require the `invoices:read` scope and return the same object shape, including line items and the VAT breakdown.
+
+> **Privacy note:** Invoices contain the recipient's name and address. Payment credentials (IBAN, card number, card holder, mandate reference) are **never** returned by the API.
+
+**List invoices in a period:**
+
+```
+GET /api/v1/invoices
+```
+
+| Parameter | Description | Default |
+|---|---|---|
+| `start` | First invoice date (`YYYY-MM-DD`) | today |
+| `end` | Last invoice date (`YYYY-MM-DD`), range at most 366 days | = `start` |
+| `status` | Invoice status IDs, repeatable (1 = open, 2 = paid, 3 = prepaid, 4 = canceled) | all |
+
+**Single invoice:**
+
+```
+GET /api/v1/invoices/{id}
+```
+
+```bash
+curl -H "Authorization: Bearer fwb_..." \
+  "https://your-installation/api/v1/invoices?start=2026-08-01&end=2026-08-31&status=1,2"
+```
+
+```json
+{
+  "data": [
+    {
+      "id": 63,
+      "number": "151",
+      "date": "2026-08-07",
+      "status": {"id": 1, "code": "OPEN"},
+      "paymentMeans": {"code": 48, "name": "CARD_PAYMENT"},
+      "payment": null,
+      "recipient": {
+        "salutation": "Herr", "firstname": "Max", "lastname": "Mustermann", "company": null,
+        "address": "Musterstr. 1", "zip": "12345", "city": "Musterhausen", "country": "DE",
+        "email": "max@example.com", "phone": "987654321",
+        "buyerReference": null, "buyerVatId": null
+      },
+      "remark": null,
+      "totals": {"gross": 256.00, "vat": 30.96, "net": 225.04},
+      "vatRates": [
+        {"rate": 7.0, "gross": 90.00, "vat": 5.89, "net": 84.11},
+        {"rate": 19.0, "gross": 157.00, "vat": 25.07, "net": 131.93}
+      ],
+      "apartments": [
+        {"id": 41, "number": "1", "description": "Doppelzimmer", "startDate": "2026-08-03", "endDate": "2026-08-06",
+         "beds": 2, "persons": 2, "amount": 3, "price": 90.00, "vat": 7.0,
+         "includesVat": true, "isFlatPrice": false, "isPerRoom": true, "total": 270.00}
+      ],
+      "positions": [
+        {"id": 135, "description": "Frühstück", "amount": 3, "price": 10.00, "vat": 19.0,
+         "includesVat": true, "isFlatPrice": false, "positionGroup": "misc", "total": 30.00}
+      ],
+      "reservations": [{"id": 18, "uuid": "658cf1da-c324-4be3-83fd-7e6fcd41a138"}]
+    }
+  ],
+  "meta": {"start": "2026-08-01", "end": "2026-08-31", "status": [1, 2], "count": 1}
+}
+```
+
+Notes on the amounts: `totals.gross` is the invoice total, `totals.vat` the VAT contained in it, and `totals.net` = gross − vat. The same three values are broken down per VAT rate in `vatRates`. `apartments` holds the accommodation lines (a snapshot of room, period and price at the time of invoicing), `positions` the remaining items. `reservations` links back to the reservations the invoice was created for.
 
 ### Occupancy calendar (iCal)
 
