@@ -6,6 +6,7 @@ FewohBee provides a REST API to query data through a well-defined interface — 
 * [Authentication](#authentication)
 * [Creating an API token](#creating-an-api-token)
 * [Permissions (scopes)](#permissions-scopes)
+* [API description (OpenAPI)](#api-description-openapi)
 * [Endpoints](#endpoints)
   * [Query reservations](#query-reservations)
   * [Invoices](#invoices)
@@ -45,6 +46,19 @@ A token can be revoked (deleted) in the profile at any time.
 | `calendar:read` | Read calendars: iCal export, public holidays, custom calendars | `ROLE_RESERVATIONS_RO` |
 | `statistics:read` | Read statistics | `ROLE_STATISTICS` |
 | `invoices:read` | Read invoices | `ROLE_INVOICES` |
+
+## API description (OpenAPI)
+
+The API ships with a machine-readable OpenAPI 3.1 description. It is not public — it is available to authenticated users in two ways:
+
+- **In the browser:** profile → *API access* → **Download API description**. No token needed, your normal login is enough.
+- **With a token:** `GET /api/v1/openapi.yaml`. Any valid token works; no particular scope is required.
+
+```bash
+curl -H "Authorization: Bearer fwb_..." "https://your-installation/api/v1/openapi.yaml" -o openapi.yaml
+```
+
+The file can be imported into API clients such as Postman or Insomnia, opened at [editor.swagger.io](https://editor.swagger.io), or used to generate a client with `openapi-generator`. In the document, set the `baseUrl` server variable to your installation (including a subdirectory if the app is not served from the domain root).
 
 ## Endpoints
 
