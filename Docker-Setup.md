@@ -6,6 +6,7 @@
   * [Start/Stop the application manually](#app-start)
 * [Initialize the application](#fewohbee-init)
 * [Running behind a reverse proxy](#reverse-proxy)
+  * [Serving fewohbee from a subpath](#serving-fewohbee-from-a-subpath)
 * [Updates](#updates)
   * [Image tags and debug builds](#image-tags)
 * [Database backups](#db-backups)
@@ -176,7 +177,52 @@ LISTEN_PORT=80
 
 > The reverse proxy must be configured to forward requests to `http://<host>:${LISTEN_PORT}` and manage the TLS certificate itself.
 
-Note: Make sure to set the env variable `TRUSTED_PROXIES` accordingly (see description in [configuarion](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#trusted-proxies))
+Make sure to set the environment variable `TRUSTED_PROXIES` accordingly (see the description in [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration#trusted-proxies)). Only add the IP address or network of the reverse proxy; do not trust arbitrary clients.
+
+## Serving fewohbee from a subpath
+
+Fewohbee can also be served alongside other applications on the same domain, for example:
+
+```
+https://example.com/fewohbee/
+```
+
+No custom nginx configuration is required inside the fewohbee container. The external reverse proxy must:
+
+1. Remove `/fewohbee` from the path before forwarding the request to fewohbee.
+2. Set `X-Forwarded-Prefix: /fewohbee`.
+3. Forward the original host and protocol.
+
+Symfony then detects `/fewohbee` as the application's base path and automatically includes it in generated links, redirects and asset URLs.
+
+Example configuration for an external nginx reverse proxy:
+
+```nginx
+location = /fewohbee {
+    return 308 /fewohbee/;
+}
+
+location /fewohbee/ {
+    # The trailing slash removes /fewohbee/ before forwarding the request.
+    proxy_pass http://127.0.0.1:80/;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Prefix /fewohbee;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+Replace `127.0.0.1:80` with the host and `LISTEN_PORT` used by your installation. Incoming `X-Forwarded-*` headers should be overwritten by the reverse proxy, as in the example above, rather than accepted directly from clients.
+
+In `.env`, configure `TRUSTED_PROXIES` with the IP address or network from which the fewohbee container receives the proxy connection:
+
+```dotenv
+TRUSTED_PROXIES=172.18.0.0/16
+```
+
+The value above is only an example. Docker network ranges vary between installations; use the narrowest address or network that matches your reverse proxy.
 
 <a name="updates"></a>
 # Updates
