@@ -55,18 +55,11 @@ Make sure the file `.env.test`exists which contains the following entries (updat
 ```
 APP_ENV=test
 APP_SECRET=<secret>
+LOCALE=de
 
 # keep tests isolated from dev data by pointing Doctrine to a dedicated MariaDB schema
 DATABASE_URL=mysql://<user>:<pw>@db:3306/fewohbee_test_suite
 DB_SERVER_VERSION=12.1.2-MariaDB
-
-# mailers are disabled when tests run
-MAILER_DSN=null://null
-FROM_MAIL=test@example.com
-FROM_NAME="FewohBee Tests"
-RETURN_PATH=test@example.com
-MAIL_COPY=false
-WEB_HOST=http://localhost
 
 # Passkey / WebAuthn configuration for tests
 PASSKEY_ENABLED=true
