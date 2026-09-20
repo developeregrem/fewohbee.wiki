@@ -12,6 +12,7 @@ Both template types share the same render context. The email variant is used by 
 - `brutto`, `netto`, `bruttoFormated`, `nettoFormated`
 - `periods`, `numbers` (Arrays)
 - `appartmentTotal`, `miscTotal`
+- `paymentDueDate` (`DateTimeImmutable|null`)
 
 ## `vats` Structure
 `vats` is an associative array grouped by VAT rate.
@@ -70,6 +71,53 @@ Apartment positions:
   <td>[[ appartment.totalPrice ]] €</td>
 </tr>
 ```
+
+## Payment Due Date
+
+`paymentDueDate` is calculated from the invoice date and the payment period configured for the invoice’s issuer. In installations with multiple subsidiaries, the settings assigned to the invoice’s subsidiary are used.
+
+```html
+<p data-if="paymentDueDate">
+  Payment due date: [[ paymentDueDate|date('d.m.Y') ]]
+</p>
+```
+
+The value is `null` when the invoice settings contain no payment period, for example when they only provide free-text payment terms. Guard the output with `data-if` so no empty due-date line is rendered. The same calculation is used for the due date in the electronic invoice.
+
+## Payment QR Code (GiroCode)
+
+Invoice templates can generate an EPC QR code for a SEPA credit transfer with the `payment_qr` function:
+
+```html
+<div data-if="payment_qr(invoice)">
+  <img src="[[ payment_qr(invoice, 300) ]]" alt="Payment QR code" width="30mm">
+</div>
+```
+
+### Function signature
+
+```twig
+payment_qr(invoice, size = 300)
+```
+
+- `invoice` is the current `Invoice` entity.
+- `size` is the PNG edge length in pixels. It defaults to `300` and is clamped to `100`–`1000`.
+- The function returns a base64-encoded PNG `data:` URI suitable for an image `src`.
+- It returns an empty string when no valid QR code can be generated. The surrounding `data-if` therefore prevents an empty image from appearing.
+
+The QR code contains the beneficiary name, IBAN, optional BIC, invoice gross total, and the invoice number as remittance information. Bank details are resolved from the invoice's settings.
+
+A code is generated only when:
+
+- the application currency is EUR;
+- invoice settings provide an account holder and IBAN; and
+- the gross amount is between EUR 0.01 and EUR 999,999,999.99.
+
+The pixel `size` controls image resolution, not its physical size in the document. Set the displayed size with the image's `width` attribute or the resize handle in the visual editor. The example uses `300` pixels rendered at `30mm`.
+
+The function deliberately does not check the invoice payment method or payment status. Templates may add their own `data-if` condition when the QR code should only appear for particular invoices.
+
+The function is available to invoice PDF and invoice email templates because both share the same invoice context. For email, be aware that support for inline `data:` images depends on the receiving mail client; invoice PDFs are the reliable use case.
 
 ## Position Groups (`invoice.positions`)
 Every entry of `invoice.positions` (an `InvoicePosition`) carries an optional `positionGroup` marker that allows you to render different kinds of positions in dedicated tables. Possible values:

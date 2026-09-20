@@ -46,6 +46,94 @@ Passkeys are disabled by default (`PASSKEY_ENABLED`). To use the feature, `RELYI
 
 When passkey login is enabled, an additional button appears on the login screen to allow login. Users must log in once in advance with username and password. Under "Profile" each user can register for passwordless login. It is possible to store multiple devices that can be used for passwordless login (e.g. Chrome, iCloud Keychain, etc.). The user is guided through the process by the respective operating system / browser.
 
+### Single Sign-On (OIDC)
+
+Since version 4.12.0 FewohBee can delegate the login to an existing OpenID Connect identity
+provider (Keycloak, Authentik, Entra ID, Google Workspace, Zitadel, …). When configured, an
+additional button appears on the login screen.
+
+```
+OIDC_ENABLED=false
+OIDC_ISSUER=
+OIDC_CLIENT_ID=
+OIDC_CLIENT_SECRET=
+OIDC_SCOPES="openid profile email"
+OIDC_BUTTON_LABEL=
+OIDC_USER_MATCHING=email
+OIDC_REQUIRE_VERIFIED_EMAIL=true
+OIDC_ENFORCE=false
+OIDC_END_SESSION=false
+```
+
+At the identity provider, register FewohBee as a **confidential client** using the authorization
+code flow with PKCE, and set the redirect URI to:
+
+```
+https://<your-host>/login/oidc/callback
+```
+
+`OIDC_ISSUER` is the base URL of the provider — FewohBee reads
+`<issuer>/.well-known/openid-configuration` from it, so the endpoints do not have to be configured
+individually. The `openid` scope is always requested; `email` is needed for the initial user
+matching.
+
+> Users are **not** created automatically. A user must already exist in FewohBee (Settings →
+> Users). On the first SSO login it is matched by the `email` claim, and from then on bound to the
+> provider's `sub`, so a later change of e-mail address does not break the login. Roles are managed
+> in FewohBee — the identity provider only decides *whether* someone may sign in.
+
+`OIDC_END_SESSION=true` additionally ends the session at the identity provider on logout
+(RP-initiated logout), if the provider publishes an `end_session_endpoint`.
+
+#### User matching
+
+On the first SSO login the account is found by a claim and then permanently bound to the provider's
+`sub`; every later login resolves through that binding.
+
+* `OIDC_USER_MATCHING=email` (default) matches the `email` claim and requires `email_verified`.
+* `OIDC_USER_MATCHING=username` matches `preferred_username` against the FewohBee username.
+* `OIDC_REQUIRE_VERIFIED_EMAIL=false` drops that requirement — the provider must then be
+  authoritative for e-mail addresses.
+* An e-mail matching several users is refused as ambiguous, never guessed.
+
+To keep in mind at your identity provider: OIDC guarantees uniqueness for neither `email` nor
+`preferred_username`.
+
+> ⚠️ Only use `username` matching when your identity provider guarantees `preferred_username` is
+> unique **and** users cannot change it themselves (an LDAP or directory-backed account name, for
+> instance). If users can edit it, someone can claim a colleague's FewohBee account by renaming
+> themselves before that colleague's first SSO login.
+
+#### Transport security
+
+The issuer must use HTTPS. Plain `http://` is rejected in production, because it would expose the
+client secret and every token in transit; it is permitted when the application runs with
+`APP_ENV=dev` or `test`, so a local provider without a certificate can be used for trying things
+out.
+
+#### Behind a reverse proxy
+
+If FewohBee runs behind a proxy or load balancer, `TRUSTED_PROXIES` must be set correctly — see
+[Trusted proxies](#trusted-proxies) below. 
+
+#### Claims and the UserInfo endpoint
+
+Claims are read from the ID token, and from the UserInfo endpoint when the ID token does not carry
+the one needed for matching.
+
+#### Enforcing single sign-on
+
+`OIDC_ENFORCE=true` disables password login completely: the form disappears from the login page,
+credentials posted directly to `/login` are rejected, existing "remember me" cookies stop working,
+and `/reset-password` returns 404. Passkey login stays available.
+
+#### Example: Keycloak
+
+* Create a client with **Client authentication** enabled (confidential).
+* Valid redirect URI: `https://<your-host>/login/oidc/callback`
+* Copy the client secret from the *Credentials* tab into `OIDC_CLIENT_SECRET`.
+* `OIDC_ISSUER=https://<keycloak-host>/realms/<realm-name>`
+
 ### Trusted proxies
 
 If fewohbee is operated behind a reverse proxy or load balancer, the trusted proxy IPs or networks must be configured via:

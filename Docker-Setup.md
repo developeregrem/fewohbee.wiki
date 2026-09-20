@@ -89,11 +89,11 @@ docker run --rm -it -v $(pwd):/config developeregrem/fewohbee-setup
 docker run --rm -it -v ${PWD}:/config developeregrem/fewohbee-setup
 ````
 
-The container interactively asks a few questions (hostname, SSL, language), generates passwords, and writes `.env`.
+The container interactively asks a few questions (hostname, SSL, host ports, language), generates passwords, and writes `.env`.
 
 ### Option B – install.sh (Linux)
 
-Alternatively, a Bash script is available for Linux that can also set up optional cron jobs like automated updates and database backups:
+Alternatively, a Bash script is available for Linux that checks the default host ports and can also set up optional cron jobs like automated updates and database backups:
 
 ````
 chmod +x install.sh
@@ -101,6 +101,8 @@ sudo ./install.sh
 ````
 
 For additional configuration options (such as email or passkey login) see: [Wiki -> Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
+
+The host ports published by `docker-compose.yml` can be configured with `LISTEN_PORT` for HTTP (default: `80`) and `HTTPS_LISTEN_PORT` for HTTPS (default: `443`). The Linux script only asks for alternatives when a default port is occupied. The setup container always asks because it cannot reliably inspect the Docker host from inside the container. In reverse proxy mode, only `LISTEN_PORT` is used.
 
 > **Advanced – custom PHP settings:** PHP configuration is baked into the image (`conf.ini`). To add custom settings without modifying the image, set `PHP_INI_SCAN_DIR=:/your/custom/path` in the PHP service environment and mount a bind mount or named volume to that path. Any `.ini` files placed there will be loaded in addition to the built-in configuration.
 

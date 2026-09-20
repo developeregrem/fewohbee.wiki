@@ -60,7 +60,8 @@ Add all required variables under **Environment variables**. Use the [`.env.dist`
 | `LETSENCRYPT` | `false` unless you want a Let's Encrypt certificate |
 | `LETSENCRYPT_DOMAINS` | Your domain(s) for the certificate |
 | `EMAIL` | Your e-mail for Let's Encrypt expiry notifications |
-| `LISTEN_PORT` | HTTP port exposed by the web container (only for `docker-compose.no-ssl.yml`), e.g. `80` |
+| `LISTEN_PORT` | HTTP port exposed by the web container (both compose files, default: `80`) |
+| `HTTPS_LISTEN_PORT` | HTTPS port exposed by the web container (only for `docker-compose.yml`, default: `443`) |
 
 > For all application settings (language, mailer, passkey, salutations, etc.) refer to the [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration) page and [`.env.dist`](https://github.com/developeregrem/fewohbee-dockerized/blob/master/.env.dist).
 

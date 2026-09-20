@@ -157,6 +157,9 @@ UI without writing code.
 - **Granular roles** — reservations (including a read-only variant), customers, invoices,
   statistics, cash journal, operations and administration
 - **Passkeys / WebAuthn** as an alternative or addition to password login
+- **Single sign-on via OpenID Connect** against an existing identity provider; roles stay in
+  FewohBee, and password login can optionally be switched off entirely —
+  see [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
 - **Read-only REST API** with personal access tokens and scopes; a scope only ever grants what its
   owner is already allowed to see —
   see [REST API](https://github.com/developeregrem/fewohbee/wiki/REST-API)

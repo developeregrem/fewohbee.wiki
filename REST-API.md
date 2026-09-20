@@ -13,6 +13,9 @@ FewohBee provides a REST API to query data through a well-defined interface — 
   * [Occupancy calendar (iCal)](#occupancy-calendar-ical)
   * [Public holidays](#public-holidays)
   * [Custom calendars](#custom-calendars)
+  * [Branches](#branches)
+  * [Prices](#prices)
+  * [Tourist tax](#tourist-tax)
   * [Statistics](#statistics)
 * [Subscribing to the calendar in Thunderbird](#subscribing-to-the-calendar-in-thunderbird)
 * [Error format and limits](#error-format-and-limits)
@@ -46,6 +49,9 @@ A token can be revoked (deleted) in the profile at any time.
 | `calendar:read` | Read calendars: iCal export, public holidays, custom calendars | `ROLE_RESERVATIONS_RO` |
 | `statistics:read` | Read statistics | `ROLE_STATISTICS` |
 | `invoices:read` | Read invoices | `ROLE_INVOICES` |
+| `prices:read` | Read prices: price list, price quote, rate calendar | `ROLE_RESERVATIONS_RO` |
+| `tourist-tax:read` | Read tourist tax: settings and monthly report | `ROLE_OPERATIONS` |
+| `subsidiaries:read` | Read branch master data, opening hours and check-in times | `ROLE_RESERVATIONS_RO` |
 
 ## API description (OpenAPI)
 
@@ -259,6 +265,262 @@ GET /api/v1/calendars/{id}/entries
 ```json
 {"data": [{"id": 12, "date": "2026-05-10", "title": "Restmüll", "isManuallyCreated": false, "isConfirmed": true}], "meta": {"start": "2026-05-01", "end": "2026-05-31", "calendar": {"id": 1, "name": "Abfallkalender"}, "count": 1}}
 ```
+
+### Branches
+
+```
+GET /api/v1/subsidiaries
+```
+
+Requires the `subsidiaries:read` scope. Returns the configured branches and the guest-facing
+master data stored for them.
+
+```json
+{"data": [{
+  "id": 1, "name": "Main house", "description": "Reception building",
+  "openingHours": {
+    "1": [{"from": "08:00", "to": "12:00"}, {"from": "16:00", "to": "19:00"}],
+    "6": [{"from": "09:00", "to": "12:00"}]
+  },
+  "openingHoursNote": "Outside these hours by arrangement",
+  "checkInFrom": "17:00", "checkInUntil": "02:00", "checkOutUntil": "10:00",
+  "checkInNote": "Later arrival by arrangement"
+}], "meta": {"count": 1}}
+```
+
+The keys in `openingHours` use ISO weekday numbers (`1` = Monday through `7` = Sunday).
+An omitted weekday is closed; `openingHours` is `null` when no hours are configured at all.
+The API returns the stored schedule and does not calculate whether a branch is currently open.
+
+Check-in and check-out values are local clock times in `HH:MM` format, without a date or time
+zone. A `checkInUntil` earlier than `checkInFrom`, such as 17:00 to 02:00, means that the window
+continues past midnight. These values describe the branch's general policy; a reservation's
+`arrivalTime` is the arrival announced for that particular stay.
+
+### Prices
+
+All price endpoints require the `prices:read` scope.
+
+There are three of them, and picking the right one matters:
+
+| Endpoint | Answers | Use it for |
+|---|---|---|
+| `/prices` | Which price rows are configured? | Rendering a price table, feeding a website |
+| `/prices/rates` | Which row applies on which night? | Rate calendars, channel managers |
+| `/prices/quote` | What does this stay cost? | Any amount you show a guest |
+
+> **Only `/prices/quote` computes money.** FewohBee's price calculation resolves season
+> periods by priority, matches weekdays, picks by minimum stay and applies guest-category
+> modifiers and the room type's minimum full-fare guests. Rebuilding that from the fields
+> in `/prices` is possible but will drift from what the invoice says. Use the quote.
+
+**Price catalogue:**
+
+```
+GET /api/v1/prices
+```
+
+| Parameter | Description | Default |
+|---|---|---|
+| `type` | `apartment` (room prices) or `misc` (extras) | both |
+| `roomCategoryId` | Restrict to prices bound to this room type (alone or with others) | all |
+| `originId` | Booking origin IDs, repeatable or comma separated | all |
+| `active` | `true`, `false` or `all` | `true` |
+| `bookableOnline` | `true` or `false` | all |
+
+```json
+{"data": [{"id": 12, "type": "apartment", "description": "Double room high season", "price": 119.00,
+  "vat": 7.0, "includesVat": true, "isFlatPrice": false, "isPerRoom": false, "numberOfPersons": 2,
+  "minStay": 3, "active": true, "roomCategory": {"id": 2, "name": "Double"},
+  "roomCategories": [{"id": 2, "name": "Double"}],
+  "origins": [{"id": 1, "name": "Website"}], "allDays": true,
+  "weekdays": {"monday": false, "tuesday": false, "wednesday": false, "thursday": false, "friday": false, "saturday": false, "sunday": false},
+  "allPeriods": false, "periods": [{"startDate": "2026-06-01", "endDate": "2026-09-15"}],
+  "seasonStart": "2026-06-01", "seasonEnd": "2026-09-15",
+  "isBookableOnline": true, "isMandatoryOnline": false,
+  "isDefaultActiveInReservationCreation": false, "isPackage": false, "components": []}],
+ "meta": {"type": "apartment", "roomCategoryId": null, "originIds": null,
+          "active": true, "bookableOnline": null, "count": 1}}
+```
+
+A few fields decide how `price` is to be read: `isFlatPrice` means the amount covers the
+whole stay, `isPerRoom` means per room-night regardless of occupancy, and neither set means
+per person-night. `includesVat` says whether the amount is gross. `numberOfPersons` is matched
+**exactly** — there is no fallback to a lower occupancy, so a party of three finds no price
+in a room type that only has rows for one and two people.
+
+A price can apply to several room types, listed in `roomCategories`; an extra with an empty
+list applies to every room type. `roomCategory` is deprecated and only filled when a price has
+exactly one room type. The entries in `extras` returned by `/prices/quote` use the same two
+fields for compatibility.
+
+**Price quote:**
+
+```
+GET /api/v1/prices/quote
+```
+
+| Parameter | Description | Default |
+|---|---|---|
+| `apartmentId` | Room to price (required) | — |
+| `start` | Arrival date (`YYYY-MM-DD`, required) | — |
+| `end` | Departure date (`YYYY-MM-DD`, required), exclusive | — |
+| `persons` | Occupancy the room price is matched against | sum of occupancy-counted `guestCounts` |
+| `guestCounts[<categoryId>]` | Guests per category, e.g. `guestCounts[1]=2&guestCounts[3]=1` | none |
+| `originId` | Booking origin the prices are looked up for | the origin configured for online booking |
+
+`end` is the departure date and therefore exclusive: 1st to 8th is seven nights, exactly as
+in a reservation. Prices are linked to booking origins, so different origins legitimately
+yield different amounts — pass `originId` explicitly if you care which one is used.
+
+```bash
+curl -H "Authorization: Bearer fwb_..." \
+  "https://your-installation/api/v1/prices/quote?apartmentId=7&start=2026-09-01&end=2026-09-08&guestCounts[1]=2&guestCounts[3]=1"
+```
+
+```json
+{"data": {
+  "apartment": {"id": 7, "number": "7", "description": "Double room"},
+  "object": {"id": 1, "name": "Main house"},
+  "roomCategory": {"id": 2, "name": "Double"},
+  "startDate": "2026-09-01", "endDate": "2026-09-08", "nightCount": 7, "persons": 3,
+  "guestCounts": {"1": 2, "3": 1},
+  "origin": {"id": 1, "name": "Website"},
+  "priceFound": true,
+  "room": {"gross": 833.00, "net": 778.50, "vat": 54.50, "base": 892.50, "modifiers": -59.50},
+  "vatRates": [{"rate": 7.0, "gross": 833.00, "vat": 54.50, "net": 778.50}],
+  "nights": [{"startDate": "2026-09-01", "endDate": "2026-09-08", "nights": 7,
+              "description": "Double room high season", "unitPrice": 119.00, "amount": 7,
+              "total": 833.00, "vat": 7.0, "includesVat": true, "isFlatPrice": false,
+              "isPerRoom": false, "persons": 3}],
+  "modifiers": [{"description": "Child 6-11 (-50%)", "amount": 7, "unitPrice": -8.50, "total": -59.50, "vat": 7.0, "includesVat": true}],
+  "extras": [{"id": 4, "description": "Final cleaning", "calculationType": "flat",
+              "unitPrice": 60.00, "validNights": 7, "total": 60.00, "vat": 19.0,
+              "includesVat": true, "isBookableOnline": true, "isMandatoryOnline": true,
+              "isDefaultActiveInReservationCreation": true, "roomCategory": null,
+              "roomCategories": [{"id": 2, "name": "Double"}, {"id": 3, "name": "Suite"}]}],
+  "extrasTotal": 60.00,
+  "touristTax": {"total": 21.00, "items": [{"taxId": 1, "taxName": "Kurtaxe", "calculationMode": "per_night_flat",
+                  "guestCategory": {"id": 1, "name": "Adult"}, "reportGroup": "Full rate",
+                  "pricePerNight": 1.50, "nights": 7, "count": 2, "percentageRate": null,
+                  "apartmentBase": null, "includesVat": true, "vatRate": 0.0, "total": 21.00}]},
+  "grandTotal": 914.00},
+ "meta": {"touristTaxIncluded": true}}
+```
+
+Points worth knowing:
+
+- **`priceFound: false` is not "free".** It means no price row applies to this room, occupancy
+  and period. All totals are `0.00` in that case — never present such a quote as a price.
+- **`nights` mirrors the invoice.** A stay crossing a season boundary comes back as two entries,
+  not one averaged figure. `nights` is the night span; `amount` is the billed unit count
+  (nights × persons for per-person rows, `1` for flat rows).
+- **`modifiers` are already part of the room total.** They are listed separately so you can show
+  a guest *why* their total differs from the room's list price. `room.gross`, `room.net` and
+  `room.vat` are the VAT-resolved amounts; `room.base` and `room.modifiers` split the same total
+  into room rate and adjustments, but in the stored flavour of the price rows — so they add up to
+  `room.gross` only where those rows are VAT-inclusive.
+- **`extrasTotal` only sums mandatory extras.** Optional ones are listed with their computed
+  amount so you can build your own basket, but they are not in the total.
+- **`touristTax` and `grandTotal` are `null` without the `tourist-tax:read` scope** — that keeps
+  "you may not see this" distinguishable from "no tourist tax applies".
+- **A quote is not a document.** For a stay that has been billed, the invoice is authoritative;
+  invoice positions can be edited by hand.
+
+**Rate calendar:**
+
+```
+GET /api/v1/prices/rates
+```
+
+| Parameter | Description | Default |
+|---|---|---|
+| `roomCategoryId` | Room type to report (required unless `apartmentId` is given) | — |
+| `apartmentId` | Alternative: the room's type is used | — |
+| `start` | First night (`YYYY-MM-DD`) | today |
+| `end` | Last night (`YYYY-MM-DD`), inclusive, at most 500 days | = `start` |
+| `nights` | Intended stay length — decides which minimum-stay rows qualify | `1` |
+| `occupancy` | Report a single occupancy | every occupancy that has a price |
+| `originId` | Booking origin | the origin configured for online booking |
+
+```json
+{"data": [{"date": "2026-09-01", "rates": [
+   {"occupancy": 2, "priceId": 12, "description": "Double room high season",
+    "pricingModel": "per_person_night", "unitPrice": 59.50, "perNight": 119.00,
+    "stayPrice": null, "minStay": 3, "vat": 7.0, "includesVat": true, "isBookableOnline": true}]}],
+ "meta": {"start": "2026-09-01", "end": "2026-09-01", "nights": 1,
+          "roomCategoryId": 2, "occupancies": [1, 2],
+          "origin": {"id": 1, "name": "Website"}, "count": 1}}
+```
+
+`nights` is not cosmetic: candidate prices are filtered by their minimum stay, so the rate
+reported for `nights=7` can legitimately differ from the one for `nights=1`. A night with no
+applicable price comes back with an empty `rates` array. `perNight` is the room total for that
+night at that occupancy; for a flat price there is no meaningful per-night figure, so `perNight`
+is `null` and the stay amount is in `stayPrice` instead.
+
+### Tourist tax
+
+All tourist-tax endpoints require the `tourist-tax:read` scope.
+
+**Configured taxes:**
+
+```
+GET /api/v1/tourist-taxes
+```
+
+```json
+{"data": [{"id": 1, "name": "Kurtaxe", "active": true, "calculationMode": "per_night_flat",
+  "percentageRate": null, "percentageBase": null, "appliesOnlyToAdult": false, "includesVat": true,
+  "validFrom": "2026-01-01", "validTo": null, "sortOrder": 0, "subsidiaries": [],
+  "taxRate": {"id": 3, "name": "Exempt", "rate": 0.0},
+  "rates": [{"guestCategory": {"id": 1, "name": "Adult"}, "pricePerNight": 1.50, "reportGroup": "Full rate"}]}],
+ "meta": {"count": 1}}
+```
+
+Two calculation modes exist. `per_night_flat` (the classic Kurtaxe) charges a tariff per guest
+category and night, listed in `rates`. `percent_per_room` (city-tax models such as Dresden or
+Berlin) charges a percentage of the room total instead and has no per-night tariff at all —
+`rates` is empty and `percentageRate`/`percentageBase` carry the configuration. An empty
+`subsidiaries` list means the tax applies to every property.
+
+**Monthly report:**
+
+```
+GET /api/v1/tourist-taxes/report
+```
+
+| Parameter | Description | Default |
+|---|---|---|
+| `start` | First month (`YYYY-MM`) | current month |
+| `end` | Last month (`YYYY-MM`), range at most 36 months | = `start` |
+| `objectId` | Restrict to one property/object (ID) | all |
+| `statusId` | Reservation status, repeatable | all blocking statuses |
+
+```json
+{"data": [{"month": "2026-09", "total": 1284.00, "taxes": [
+   {"taxId": 1, "name": "Kurtaxe", "calculationMode": "per_night_flat",
+    "sortOrder": 0, "appliesOnlyToAdult": false, "percentageRate": null,
+    "percentageBase": null, "totalNights": 856, "totalAmount": 1284.00,
+    "groups": [{"label": "Full rate", "reportGroup": "Full rate", "pricePerNight": 1.50,
+                "pricePerNightConsistent": true, "totalNights": 856, "totalCount": 214,
+                "totalAmount": 1284.00, "categoryIds": [1]}]}]}],
+ "meta": {"start": "2026-09", "end": "2026-09", "objectId": null, "guestCategories": [], "count": 1}}
+```
+
+This is the same aggregation the operations report template renders — the figures are
+calculated live per reservation through the same service the invoice uses, not read off
+invoices, so the report and your invoices cannot drift apart.
+
+Rows are grouped per tax and per **report group**, falling back to the guest category when a
+rate defines no group. That mirrors how municipalities declare tariffs: several guest
+categories charged the same rate collapse into one reportable line. `totalNights` counts
+guest-nights (nights × heads), and `pricePerNightConsistent: false` warns that categories with
+*different* tariffs were merged into one group — then `pricePerNight` is only one of them and
+the configuration is worth a second look.
+
+A tax that is valid in a month but had no matching reservations still appears, with zero
+totals — an explicit nil return rather than a missing row.
 
 ### Statistics
 
