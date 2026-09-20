@@ -114,7 +114,18 @@ out.
 #### Behind a reverse proxy
 
 If FewohBee runs behind a proxy or load balancer, `TRUSTED_PROXIES` must be set correctly — see
-[Trusted proxies](#trusted-proxies) below. 
+[Trusted proxies](#trusted-proxies) below.
+
+#### Identity provider on the local network only
+
+FewohBee calls the provider from the server side, so the application container needs DNS and
+network access to it — the browser reaching it is not enough. If you encounter problems try to 
+give the container the resolver that holds the record (`dns:` in `docker-compose.override.yml`). 
+Do not put the IP into `OIDC_ISSUER`: the hostname would no longer match the certificate.
+
+> ⚠️ macOS only: container runtimes need the "Local Network" permission (System Settings → Privacy
+> & Security → Local Network) before containers can reach LAN addresses. Without it the host
+> connects fine while the container gets "connection refused". 
 
 #### Claims and the UserInfo endpoint
 
