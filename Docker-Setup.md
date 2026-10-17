@@ -3,14 +3,16 @@
 * [fewohbee-dockerized](#fewohbee-dockerized)
   * [Installation](#installation)
   * [Configuration](#configuration)
+    * [Local overrides](#local-overrides)
   * [Start/Stop the application manually](#app-start)
 * [Initialize the application](#fewohbee-init)
 * [Running behind a reverse proxy](#reverse-proxy)
   * [Serving fewohbee from a subpath](#serving-fewohbee-from-a-subpath)
 * [Updates](#updates)
   * [Image tags and debug builds](#image-tags)
-* [Database backups](#db-backups)
-  * [Restore a backup](#restore-a-backup)
+* [Backups](#db-backups)
+  * [Restore the database](#restore-the-database)
+  * [Restore images and fonts](#restore-images-and-fonts)
 
 [fewohbee-dockerized](https://github.com/developeregrem/fewohbee-dockerized) provides a pre-configured docker-compose setup that includes everything needed to run the guesthouse management application in the current stable version. This includes a web server, database server, PHP, and the application itself.
 
@@ -108,6 +110,13 @@ The host ports published by `docker-compose.yml` can be configured with `LISTEN_
 
 > **Advanced – custom web server settings:** The `web` service uses the prebuilt image `ghcr.io/developeregrem/fewohbee-nginx:latest`. If you want to customize nginx locally, add bind mounts for the `web` service in `docker-compose.override.yml` instead of changing the base compose files. Typical overrides are replacing `/etc/nginx/conf.d/site.conf`, adding custom files under `/etc/nginx/conf.d/site-enabled-http/` or `/etc/nginx/conf.d/site-enabled-https/`, or replacing snippets/templates under `/etc/nginx/conf.d/snippets/` and `/etc/nginx/conf.d/templates/`.
 
+<a name="local-overrides"></a>
+### Local overrides
+
+All local changes to the Compose setup belong in `docker-compose.override.yml`. The setup container, `install.sh` and `update-docker.sh` create it from `docker-compose.override.yml.dist` if it does not exist. The file is not tracked by git, so updates never overwrite it and your changes never block `update-docker.sh`. It is loaded through `COMPOSE_FILE` in `.env` and must exist, even if it contains no overrides.
+
+Do not edit `docker-compose.yml`, `docker-compose.no-ssl.yml` or other tracked files: `update-docker.sh` aborts when tracked files have local changes.
+
 <a name="app-start"></a>
 ## Start/Stop the application manually
 
@@ -168,14 +177,16 @@ If you run fewohbee behind an external reverse proxy (e.g. Traefik, Nginx Proxy 
 - Web container listens on HTTP (default port 80, configurable via `LISTEN_PORT` in `.env`)
 - The reverse proxy forwards HTTPS requests to this HTTP port
 
-When using the setup container (Option A), selecting `reverse-proxy` as the SSL mode automatically sets `COMPOSE_FILE=docker-compose.no-ssl.yml` in `.env`. This means all subsequent `docker compose` commands (including `update-docker.sh`) will automatically use the correct file — no `-f` flag needed.
+When using the setup container (Option A) or `install.sh`, selecting `reverse-proxy` as the SSL mode automatically sets `COMPOSE_FILE=docker-compose.no-ssl.yml:docker-compose.override.yml` in `.env`. This means all subsequent `docker compose` commands (including `update-docker.sh`) will automatically use the correct files — no `-f` flag needed.
 
 To switch manually, set in `.env`:
 
 ````
-COMPOSE_FILE=docker-compose.no-ssl.yml
+COMPOSE_FILE=docker-compose.no-ssl.yml:docker-compose.override.yml
 LISTEN_PORT=80
 ````
+
+> On Windows, separate the files with `;` instead of `:`.
 
 > The reverse proxy must be configured to forward requests to `http://<host>:${LISTEN_PORT}` and manage the TLS certificate itself.
 
@@ -240,7 +251,17 @@ chmod +x update-docker.sh
 
 This script pulls the latest `docker-compose.yml` and configuration via `git pull`, updates all Docker images and restarts the stack. New environment variables are automatically added to `.env` – existing values are not changed. Newly added variables should be reviewed and adjusted as needed after the update.
 
-> **Cache backend migration:** Earlier fewohbee releases used the non-standard `APP_ENV=redis` to switch to the Redis cache backend. The cache adapter is now part of the image identity (prod image → Redis, debug image → filesystem) and chosen via the image tag — no `.env` flags needed. The image entrypoint still tolerates the old `APP_ENV=redis` value (with a deprecation warning) and `update-docker.sh` rewrites your `.env` automatically. Portainer/Windows users without `update-docker.sh` keep working unchanged because the compose file no longer forwards `APP_ENV`/`USE_REDIS_CACHE` to the container — the image defaults take over.
+> **Update aborts because of `docker-compose.override.yml`:** Older installations still have the override file under version control. If you changed it, `update-docker.sh` stops with "local changes in tracked files". Move your version aside once, update, and put it back:
+>
+> ```shell
+> cp docker-compose.override.yml ../docker-compose.override.yml.mine
+> git checkout -- docker-compose.override.yml
+> ./update-docker.sh
+> cp ../docker-compose.override.yml.mine docker-compose.override.yml
+> docker compose up -d
+> ```
+>
+> From then on the file is untracked and no longer affects updates. The two `conf/db/` mounts of the `db` service in your copy are no longer needed and can be removed.
 
 > **One-time legacy migration:** When updating from an older fewohbee-dockerized setup that used the runtime git-clone images (`developeregrem/fewohbee-phpfpm` etc. from Docker Hub), a one-shot `uploads-migration` init container in the compose file copies your user uploads from the legacy `feb-data` volume into the new `uploads-export` / `uploads-roomcat` volumes on the next `docker compose up`. This runs automatically — regardless of whether you use `update-docker.sh`, Portainer's stack redeploy, or plain `docker compose` on Windows. The legacy `feb-data` volume is kept for rollback; remove it manually with `docker volume rm fewohbee-dockerized_feb-data` once everything works.
 
@@ -309,16 +330,27 @@ docker compose up --force-recreate -d php cron
 ````
 
 <a name="db-backups"></a>
-# Database backups
+# Backups
 
-The `fewohbee-dockerized` directory contains a script to create a full database backup.
+The `fewohbee-dockerized` directory contains a script that backs up the database and the uploaded images and fonts. If you enabled backups in `install.sh`, it runs every night at 3:00.
 
   ````
     chmod +x backup-db.sh
     ./backup-db.sh
   ````
 
-Backups are stored inside the Docker volume `db-backup-vol` as compressed `.tar.gz` files (one per weekday, rotated weekly).
+Backups are stored inside the Docker volume `db-backup-vol` as compressed `.tar.gz` files, one per weekday (`1` = Monday … `7` = Sunday), rotated weekly:
+
+* `mysql_<weekday>.tar.gz` – the database dump
+* `files_<weekday>.tar.gz` – images uploaded for templates and room categories, and custom PDF fonts
+
+> The volume lives on the same server as fewohbee. Copy the backups to another device regularly, otherwise a disk failure destroys the backups as well.
+
+The dump runs as the read-only database user `MYSQL_BACKUP_USER`, which `install.sh` creates. If you used the setup container instead, or the backup fails with an access error, create the user once:
+
+```shell
+docker compose exec -T db /bin/sh -s < conf/db/create-backup-user.sh
+```
 
 **Accessing backup files:**
 
@@ -334,7 +366,7 @@ docker compose cp db:/dbbackup/mysql_1.tar.gz .
 
 > In Portainer, backups can also be browsed under **Volumes → db-backup-vol → Browse**.
 
-## Restore a backup
+## Restore the database
 
 ```shell
 cd /opt/fewohbee-dockerized
@@ -355,3 +387,17 @@ mariadb -p$MARIADB_ROOT_PASSWORD -u root fewohbee < <file>.sql
 
 # use Ctrl+D to exit the container at the end
 ```
+
+## Restore images and fonts
+
+```shell
+cd /opt/fewohbee-dockerized
+
+# copy the archive of the desired weekday from the volume to the current directory
+docker compose cp db:/dbbackup/files_1.tar.gz .
+
+# extract it into the volumes via the php container
+docker compose exec -T php tar -xzf - -C /var/www/html < files_1.tar.gz
+```
+
+Files from the backup overwrite files with the same name. Files added after the backup are kept.

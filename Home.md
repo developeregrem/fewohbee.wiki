@@ -18,8 +18,9 @@ reservations, write invoices — that lives on the website:
   * [Requirements & preface](https://github.com/developeregrem/fewohbee/wiki/Installation)
   * [Hardware](https://github.com/developeregrem/fewohbee/wiki/Hardware)
   * [Docker setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup) *(recommended)*
+  * [Arcane](https://github.com/developeregrem/fewohbee/wiki/Arcane)
   * [Portainer](https://github.com/developeregrem/fewohbee/wiki/Portainer)
-  * [LAMP stack (Ubuntu 22)](https://github.com/developeregrem/fewohbee/wiki/LAMP-Stack:-Apache,-MySQL,-PHP-(Ubuntu-22))
+  * [Manual installation (Ubuntu 26.04)](https://github.com/developeregrem/fewohbee/wiki/Manual-Installation)
 * **Configuration**
   * [Configuration reference](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
   * [City lookup](https://github.com/developeregrem/fewohbee/wiki/City-Lookup)
@@ -29,6 +30,7 @@ reservations, write invoices — that lives on the website:
   * [Templates](https://github.com/developeregrem/fewohbee/wiki/Templates)
 * **Integration & development**
   * [REST API](https://github.com/developeregrem/fewohbee/wiki/REST-API)
+  * [AI assistants (MCP)](https://github.com/developeregrem/fewohbee/wiki/MCP-AI-Assistants)
   * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
 
 > The wiki is still growing and content is added step by step. If something important is missing,

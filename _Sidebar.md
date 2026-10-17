@@ -6,8 +6,9 @@
 * [Requirements](https://github.com/developeregrem/fewohbee/wiki/Installation)
 * [Hardware](https://github.com/developeregrem/fewohbee/wiki/Hardware)
 * [Docker setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup)
+* [Arcane](https://github.com/developeregrem/fewohbee/wiki/Arcane)
 * [Portainer](https://github.com/developeregrem/fewohbee/wiki/Portainer)
-* [LAMP stack (Ubuntu 22)](https://github.com/developeregrem/fewohbee/wiki/LAMP-Stack:-Apache,-MySQL,-PHP-(Ubuntu-22))
+* [Manual installation (Ubuntu 26.04)](https://github.com/developeregrem/fewohbee/wiki/Manual-Installation)
 
 **Configuration**
 * [Configuration](https://github.com/developeregrem/fewohbee/wiki/Konfiguration)
@@ -26,6 +27,7 @@
 
 **Integration & development**
 * [REST API](https://github.com/developeregrem/fewohbee/wiki/REST-API)
+* [AI assistants (MCP)](https://github.com/developeregrem/fewohbee/wiki/MCP-AI-Assistants)
 * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
 
 **User manual**

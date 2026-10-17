@@ -1,6 +1,6 @@
 # REST API
 
-FewohBee provides a REST API to query data through a well-defined interface — e.g. for custom reports or for subscribing to the occupancy calendar from calendar applications.
+FewohBee provides a REST API to query data through a well-defined interface — e.g. for custom reports or for subscribing to the occupancy calendar from calendar applications. Pricing tools can also set day prices.
 
 ### Table of contents
 * [Authentication](#authentication)
@@ -14,7 +14,9 @@ FewohBee provides a REST API to query data through a well-defined interface — 
   * [Public holidays](#public-holidays)
   * [Custom calendars](#custom-calendars)
   * [Branches](#branches)
+  * [Availability](#availability)
   * [Prices](#prices)
+  * [Day prices](#day-prices)
   * [Tourist tax](#tourist-tax)
   * [Statistics](#statistics)
 * [Subscribing to the calendar in Thunderbird](#subscribing-to-the-calendar-in-thunderbird)
@@ -52,6 +54,8 @@ A token can be revoked (deleted) in the profile at any time.
 | `prices:read` | Read prices: price list, price quote, rate calendar | `ROLE_RESERVATIONS_RO` |
 | `tourist-tax:read` | Read tourist tax: settings and monthly report | `ROLE_OPERATIONS` |
 | `subsidiaries:read` | Read branch master data, opening hours and check-in times | `ROLE_RESERVATIONS_RO` |
+| `availability:read` | Read free, booked and blocked rooms per night, without reservation data (also allowed with `reservations:read`) | `ROLE_RESERVATIONS_RO` |
+| `prices:write` | Set and remove day prices | `ROLE_ADMIN` |
 
 ## API description (OpenAPI)
 
@@ -297,6 +301,28 @@ zone. A `checkInUntil` earlier than `checkInFrom`, such as 17:00 to 02:00, means
 continues past midnight. These values describe the branch's general policy; a reservation's
 `arrivalTime` is the arrival announced for that particular stay.
 
+### Availability
+
+```
+GET /api/v1/availability
+```
+
+Requires `availability:read` or `reservations:read`. Room counts per night, without any reservation data — enough for a pricing tool.
+
+| Parameter | Description | Default |
+|---|---|---|
+| `start` | First night (`YYYY-MM-DD`) | today |
+| `end` | Last night (`YYYY-MM-DD`), inclusive, at most 500 days | = `start` |
+| `objectId` | Only this branch | all |
+| `roomCategoryId` | Only this room type | all |
+
+```json
+{"data": [{"date": "2026-09-01", "rooms": 3, "booked": 2, "blocked": 0, "available": 1}],
+ "meta": {"start": "2026-09-01", "end": "2026-09-01", "objectId": 1, "roomCategoryId": 2, "count": 1}}
+```
+
+`booked` counts rooms of reservations that block the room, `blocked` rooms blocked without such a reservation; a room that is both counts as booked.
+
 ### Prices
 
 All price endpoints require the `prices:read` scope.
@@ -436,7 +462,8 @@ GET /api/v1/prices/rates
 | Parameter | Description | Default |
 |---|---|---|
 | `roomCategoryId` | Room type to report (required unless `apartmentId` is given) | — |
-| `apartmentId` | Alternative: the room's type is used | — |
+| `apartmentId` | Alternative: the room's type and branch are used | — |
+| `objectId` | Branch whose price rules and day prices apply | branch of `apartmentId`, else a branch with a room of the type |
 | `start` | First night (`YYYY-MM-DD`) | today |
 | `end` | Last night (`YYYY-MM-DD`), inclusive, at most 500 days | = `start` |
 | `nights` | Intended stay length — decides which minimum-stay rows qualify | `1` |
@@ -458,6 +485,61 @@ reported for `nights=7` can legitimately differ from the one for `nights=1`. A n
 applicable price comes back with an empty `rates` array. `perNight` is the room total for that
 night at that occupancy; for a flat price there is no meaningful per-night figure, so `perNight`
 is `null` and the stay amount is in `stayPrice` instead.
+
+Price rules and day prices change the rates: `baseUnitPrice` is the amount of the price row,
+`unitPrice` the amount after them, `adjustmentPercent` the total change. `priceRules` lists the
+rules that applied, `dayPrice` the day price that replaced them (`null` otherwise), `limited`
+whether the change was held within the configured limits. Both can differ per branch, so pass
+`objectId` when you have more than one.
+
+### Day prices
+
+A day price sets the room price of one night for a room type in a branch, stated for a number
+of guests. Other occupancies and booking origins change in proportion, and on that night it takes
+the place of the price rules. Existing bookings keep the price they were booked at.
+
+**Read** (`prices:read`):
+
+```
+GET /api/v1/day-prices?start=2027-03-01&end=2027-03-31&objectId=1&roomCategoryId=2
+```
+
+`start` defaults to today, `end` to 499 days later; `objectId` and `roomCategoryId` are optional.
+Each entry has `objectId`, `roomCategoryId`, `night`, `amount`, `persons`, `source`
+(`manual`, `assistant` or `api`), `sourceLabel` (e.g. the token name) and `updatedAt`.
+
+**Set or remove** (`prices:write`, administrators only):
+
+```bash
+curl -X PUT -H "Authorization: Bearer fwb_..." -H "Content-Type: application/json" \
+  "https://your-installation/api/v1/day-prices" \
+  -d '{"objectId": 1, "roomCategoryId": 2, "persons": 2,
+       "nights": [{"night": "2027-03-12", "amount": 129}, {"night": "2027-03-13", "amount": null}]}'
+```
+
+| Field | Description |
+|---|---|
+| `objectId` | Branch; may be left out when there is only one |
+| `roomCategoryId` | Room type |
+| `persons` | Guests the amounts are for; one of the occupancies with a room price. Default: 2 if priced, else the smallest |
+| `nights` | 1 to 1000 entries `{night, amount}`, at most 730 days ahead; `amount: null` removes the day price |
+| `overwriteManual` | Also replace day prices set by hand in FewohBee (default `false`) |
+
+```json
+{"data": {"created": 1, "updated": 0, "removed": 0, "unchanged": 1,
+          "skipped": {"past": [], "noPrice": [], "manual": []},
+          "limited": [{"night": "2027-03-12", "requested": 129.0, "applied": 120.0}]},
+ "meta": {"objectId": 1, "roomCategoryId": 2, "persons": 2, "limits": {"minPercent": -30, "maxPercent": 50}}}
+```
+
+- Nights not listed stay as they are; sending the same prices again changes nothing.
+- Day prices from programs are held within the limits of the price rules; `limited` lists the
+  nights where that happened and the price that applies.
+- Past nights, nights without a room price and day prices set by hand are skipped.
+- Only with a bearer token (HTTP Basic is refused) and a JSON body. At most 60 requests per hour
+  per token.
+- If one entry is invalid, nothing is saved: the answer is `422` with every invalid field in
+  `error.details` (e.g. `nights[3].amount`).
 
 ### Tourist tax
 
@@ -594,4 +676,6 @@ Errors are returned as a consistent JSON structure:
 | 400 | Invalid parameters (e.g. wrong date format, date range > 180 days) |
 | 401 | Missing or invalid token |
 | 403 | Token lacks the required scope or the user lacks the role |
-| 429 | Too many requests (rate limit: 300 requests / 5 minutes per token) |
+| 415 | A writing request without a JSON body |
+| 422 | Invalid entries in a writing request; nothing was saved |
+| 429 | Too many requests (rate limit: 300 requests / 5 minutes per token, 60 writing requests / hour) |

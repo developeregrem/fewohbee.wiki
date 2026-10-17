@@ -65,6 +65,24 @@ Example:
 - Selecting collection suggestions can generate a `data-repeat` block automatically.
 - date types are inserted with `|date("d.m.Y")`automatically
 
+## Custom PDF Fonts
+
+Administrators can add their own fonts through the gear button on the **Settings → Templates**
+overview. FewohBee accepts TrueType (`.ttf`) and compatible OpenType (`.otf`) files up to 10 MB.
+Uploaded font families become available in the template editor and are embedded in generated PDF
+documents.
+
+Upload each required font face separately. A regular face is required before the family can be
+used for PDF generation; bold, italic and bold-italic faces are optional. Upload the corresponding
+face when templates should use one of these styles with the intended typeface.
+
+> By uploading a font, you confirm that it is used only within the scope permitted by its licence
+> terms and may be embedded in PDF documents. FewohBee validates the file technically, but does not
+> verify its licence.
+
+Storage configuration, backups and multi-server setups are described under
+[Image Storage](https://github.com/developeregrem/fewohbee/wiki/Image-Storage).
+
 ## Header and Footer
 All PDF types provide header/footer snippets (`<div class="header">`, `<div class="footer">`).
 Note: If a template would result in more than one PDF page, you should place the footer at the top of your template otherwise it will be visible only on the last page of the generated PDF.

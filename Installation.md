@@ -22,4 +22,4 @@ To use the tool, you need a small web server that meets the following requiremen
 
  It is recommended to use the fewohbee-dockerized version of the application which is a pre-build setup with all necessary dependencies and configurations, see [Docker-Setup](https://github.com/developeregrem/fewohbee/wiki/Docker-Setup).
 
- If you need a custom setup (without docker), see detailed installation guide [here](https://github.com/developeregrem/fewohbee/wiki/LAMP-Stack:-Apache,-MySQL,-PHP-(Ubuntu-22)).
+ If you need a custom setup (without docker), see detailed installation guide [here](https://github.com/developeregrem/fewohbee/wiki/Manual-Installation).

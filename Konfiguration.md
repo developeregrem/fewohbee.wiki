@@ -22,6 +22,18 @@
   * under `DATABASE_URL` set the database parameters.
   * adjust `DB_SERVER_VERSION` according to the comments in the file
 
+### Public address for guest links
+
+Online check-in links need a publicly reachable HTTPS address. Set it under
+**Settings → General → Public address**, or preset it for the installation with:
+
+```
+PUBLIC_BASE_URI=https://fewohbee.example.com
+```
+
+Set this in `.env` or in the container environment. When `PUBLIC_BASE_URI` is
+set, it takes precedence over the address in Settings.
+
 ### Emails
 
   To be able to send emails from the application (conversations), an external mail provider must exist. 

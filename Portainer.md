@@ -1,6 +1,8 @@
 # Deploying fewohbee with Portainer
 
-This guide describes how to deploy fewohbee using [Portainer](https://www.portainer.io/) CE.
+This guide describes how to deploy fewohbee using [Portainer](https://www.portainer.io/) CE. It was tested with Portainer CE 2.45 LTS.
+
+> **Note:** Portainer has [announced](https://www.portainer.io/blog/portainer-3-0-is-coming) that the Community Edition stays on version 2.x (2.45 LTS) and receives no new features. Further development happens in Portainer 3.x with a focus on Kubernetes. Existing Portainer installations of fewohbee continue to work. For new installations with a web interface, we recommend other tools, such as [Arcane](https://github.com/developeregrem/fewohbee/wiki/Arcane).
 
 ### Table of Contents
 * [Prerequisites](#prerequisites)
@@ -69,6 +71,8 @@ Add all required variables under **Environment variables**. Use the [`.env.dist`
 
 Click **Deploy the stack**. Portainer will clone the repository, pull the referenced images, and start all containers.
 
+> If a required variable is missing, the deployment fails with `required variable ... is missing a value` and no container is started. Add the variable and deploy again.
+
 > **Note:** The PHP container clones and sets up the fewohbee application on first start. This takes approximately 1–2 minutes. The database container also needs a moment to initialize. Wait until all containers show status **running** before continuing.
 
 <a name="initialize-the-application"></a>
@@ -109,11 +113,11 @@ The backup commands below use the dedicated database backup user (`MYSQL_BACKUP_
 
 Make sure both `MYSQL_BACKUP_USER` and `MYSQL_BACKUP_PASSWORD` are configured in Portainer under **Environment variables**. See [Infrastructure variables](#step-3--environment-variables).
 
-The backup user is normally created during the first start of the database container. In Portainer CE, this step may be skipped due to a bind-mount limitation. If backups fail with an access error, create the user manually via the `db` container Exec Console (as `root`):
+Portainer does not create the backup user automatically. Create it once via the `db` container Exec Console (as `root`):
 
 ```sh
 mariadb -u root --password="$MARIADB_ROOT_PASSWORD" -e \
-  "GRANT LOCK TABLES, SELECT ON *.* TO '$MYSQL_BACKUP_USER'@'%' IDENTIFIED BY '$MYSQL_BACKUP_PASSWORD';"
+  "CREATE USER IF NOT EXISTS '$MYSQL_BACKUP_USER'@'%' IDENTIFIED BY '$MYSQL_BACKUP_PASSWORD'; GRANT LOCK TABLES, SELECT ON *.* TO '$MYSQL_BACKUP_USER'@'%';"
 ```
 
 Restore commands still use the database `root` user because restoring imports data into the database and requires write permissions.
@@ -165,6 +169,27 @@ Optional retention example, keeping 30 days of backups:
 ```cron
 30 3 * * * find /opt/fewohbee-backups/db -name 'backup_*.sql.gz' -mtime +30 -delete
 ```
+
+### Backing up images and fonts
+
+Uploaded images and custom PDF fonts are stored in separate volumes, which are all mounted in the `php` container. Back them up the same way, with the name of your `php` container (usually similar to `fewohbee-dockerized-php-1`):
+
+```sh
+sudo mkdir -p /opt/fewohbee-backups/files
+```
+
+```cron
+15 3 * * * /usr/bin/docker exec fewohbee-dockerized-php-1 /bin/sh -c 'cd /var/www/html && tar -czf - public/resources/images/export public/resources/images/room-categories var/storage/fonts' > /opt/fewohbee-backups/files/files_$(date +\%F).tar.gz 2>> /var/log/fewohbee-files-backup.log
+45 3 * * * find /opt/fewohbee-backups/files -name 'files_*.tar.gz' -mtime +30 -delete
+```
+
+To restore, run on the Docker host:
+
+```sh
+docker exec -i fewohbee-dockerized-php-1 tar -xzf - -C /var/www/html < /opt/fewohbee-backups/files/files_YYYY-MM-DD.tar.gz
+```
+
+Files from the backup overwrite files with the same name. Files added after the backup are kept.
 
 ### Restoring a backup
 
