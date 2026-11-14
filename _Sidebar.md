@@ -29,6 +29,7 @@
 * [REST API](https://github.com/developeregrem/fewohbee/wiki/REST-API)
 * [AI assistants (MCP)](https://github.com/developeregrem/fewohbee/wiki/MCP-AI-Assistants)
 * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
+* [Translations](https://github.com/developeregrem/fewohbee/wiki/Translations)
 
 **User manual**
 * [fewohbee.app](https://www.fewohbee.app/en/documentation/documentation.html)

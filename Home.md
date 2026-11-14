@@ -32,6 +32,7 @@ reservations, write invoices — that lives on the website:
   * [REST API](https://github.com/developeregrem/fewohbee/wiki/REST-API)
   * [AI assistants (MCP)](https://github.com/developeregrem/fewohbee/wiki/MCP-AI-Assistants)
   * [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
+  * [Translations](https://github.com/developeregrem/fewohbee/wiki/Translations)
 
 > The wiki is still growing and content is added step by step. If something important is missing,
 > feel free to open a ticket.
@@ -197,3 +198,5 @@ requests are all welcome.
   root. Read it before opening a pull request; it also works as the instruction file for AI coding
   agents.
 - Local development setup: [Development](https://github.com/developeregrem/fewohbee/wiki/Development)
+- Translations: on [Hosted Weblate](https://hosted.weblate.org/projects/fewohbee/), right in the
+  browser – see [Translations](https://github.com/developeregrem/fewohbee/wiki/Translations)

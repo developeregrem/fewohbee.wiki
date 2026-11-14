@@ -34,6 +34,29 @@ PUBLIC_BASE_URI=https://fewohbee.example.com
 Set this in `.env` or in the container environment. When `PUBLIC_BASE_URI` is
 set, it takes precedence over the address in Settings.
 
+### Importing calendars from the local network
+
+FewohBee only needs outbound Internet access for public iCal feeds; the installation itself does
+not need to be publicly accessible. Internal feed destinations are blocked by default. Installation
+operators can allow individual servers using `ICS_FEED_ALLOWLIST`, for example in `.env`
+for a manual installation:
+
+```dotenv
+ICS_FEED_ALLOWLIST=192.168.1.20,fd12:3456:789a::20
+```
+
+Use comma-separated IPv4/IPv6 addresses or CIDR subnets such as `192.168.1.0/24`, not URLs or
+hostnames. Feed URLs can still contain hostnames; their resolved IP addresses are checked.
+Prefer individual servers: an exception permits iCal requests to all ports and paths on the
+approved addresses across the entire installation. An unset or empty variable keeps private
+destinations blocked.
+
+Exceptions apply to previews and scheduled imports and cannot be changed through the UI. Set the
+variable for both the web application and scheduled tasks; Docker deployments must pass it to
+both containers. Restart affected processes or containers afterwards. Redirects remain disabled,
+so use the direct feed URL. HTTP proxies are bypassed for iCal requests to prevent proxy-side DNS
+resolution from bypassing destination checks.
+
 ### Emails
 
   To be able to send emails from the application (conversations), an external mail provider must exist. 

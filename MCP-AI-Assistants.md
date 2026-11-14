@@ -94,12 +94,12 @@ claude mcp add --transport http fewohbee https://fewohbee.example.com/mcp \
 
 | Tool | Needs | Purpose |
 |---|---|---|
-| `get_property_overview` | Read reservations | Properties, rooms, categories, guest categories, statuses, origins with ids |
+| `get_property_overview` | Read reservations | Properties, rooms, categories with their kind (accommodation or event space), guest categories, statuses, origins with ids |
 | `search_reservations`, `get_reservation` | Read reservations | Reservations in a range (≤ 180 days) / by id; linked invoices with *Read invoices* |
 | `check_availability` | Read reservations | Free rooms for a stay |
 | `get_occupancy_forecast` | Read reservations | Booked, blocked and free rooms per night (≤ 366 nights) with totals and occupancy |
 | `get_price_quote` | Read prices | Price of a stay; tourist tax with *Read tourist tax* |
-| `get_rate_calendar` | Read prices | Rate per night and occupancy for a room category in a branch (≤ 366 nights): price list, price rules or day price; identical nights are merged into periods |
+| `get_rate_calendar` | Read prices | Rate per night and occupancy for a room category in a branch (≤ 366 nights): price list, price rules or day price, including the surcharge per additional person; identical nights are merged into periods |
 | `get_price_list` | Read prices | The configured price rows (room prices and extras with periods, weekdays, origins, categories) |
 | `get_price_rules` | Read prices | The price rules (percentage changes) with their limits and rounding |
 | `get_occupancy_statistics`, `get_turnover`, `get_monthly_metrics` | Read statistics | Utilization, turnover, monthly key figures |
@@ -115,6 +115,8 @@ claude mcp add --transport http fewohbee https://fewohbee.example.com/mcp \
 | `list_bank_import_drafts`, `get_bank_import_lines`, `get_bank_import_context`, `update_bank_import_lines` | Prepare bank statements | Fill in accounts, tax rates and remarks of the user's own uncommitted bank imports (see below) |
 
 The prompts `monthly_operations_report`, `daily_operations_briefing` and `price_review` guide an assistant through a monthly report, a daily briefing for front desk, housekeeping and breakfast, and a price review with suggestions for event price rules and day prices (the assistant changes prices only after a confirmed preview).
+
+**Event spaces**: room categories of the kind `event_space` (seminar room, hall) are booked per day. The tools keep the stored dates: a "night" of such a booking is a day, and the end date is the day after the last day, so a one-day event on 4 August ends on 5 August. Only the room plan of `get_operations_report` follows the web interface: the last day counts as `DEPARTURE`, while the `departure` of the reservations listed there stays the day after it. Reservations name the kind in `apartment.kind`, invoice lines say `eventSpace: true`. Occupancy figures, booking pace and tourist tax leave event spaces out; the turnover includes them. The tool descriptions tell the assistant the same.
 
 **Booking flow**: `preview_reservation` checks availability, beds and the "at least one adult" rule, calculates the price including the booked extras and returns a `previewToken` (valid 10 minutes, bound to the access token and the exact arguments). `create_reservation` only books with that token and identical arguments; repeating the call returns the same reservation. Extras (breakfast, dog, final cleaning, …) are the misc prices that apply to the stay, as in the back-office form: pass their ids in `extras`; without it the prices marked *active by default when creating a reservation* are booked, `[]` books none. Conflicts with other reservations or room blocks always refuse the booking. An existing guest (matched by email) is linked, never modified. Every assistant booking triggers the workflow *New reservation by AI assistant* and appears in the notification window.
 

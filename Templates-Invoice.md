@@ -72,6 +72,19 @@ Apartment positions:
 </tr>
 ```
 
+## Event Spaces (`eventSpace`, `visibleEndDate`)
+Rooms whose category has the kind *Event space* (seminar room, hall) are booked per day. Each apartment position remembers this when it is created:
+
+- `appartment.eventSpace` – `true` for an event space, `false` for accommodation and for positions created before FewohBee 4.14.0.
+- `appartment.endDate` – stays the day after the last day, like a departure. A one-day event on 4 August ends on 5 August.
+- `appartment.visibleEndDate` – the end as the web interface shows it: the last day of an event (4 August in the example), otherwise the same as `endDate`.
+- `appartment.amount` – counts days instead of nights.
+
+To print the period as the web interface does:
+```html
+<td>[[ appartment.startDate|date('d.m.Y') ]] – [[ appartment.visibleEndDate|date('d.m.Y') ]]</td>
+```
+
 ## Payment Due Date
 
 `paymentDueDate` is calculated from the invoice date and the payment period configured for the invoice’s issuer. In installations with multiple subsidiaries, the settings assigned to the invoice’s subsidiary are used.
@@ -122,7 +135,7 @@ The function is available to invoice PDF and invoice email templates because bot
 ## Position Groups (`invoice.positions`)
 Every entry of `invoice.positions` (an `InvoicePosition`) carries an optional `positionGroup` marker that allows you to render different kinds of positions in dedicated tables. Possible values:
 
-- `apartment_modifier` — surcharges / discounts attached to an apartment (e.g. last-minute discount, pet fee). Rendered in the UI in a separate table above the tourist-tax table.
+- `apartment_modifier` — surcharges / discounts attached to an apartment (e.g. guest-category discounts, the surcharge per additional person of a per-room price). Rendered in the UI in a separate table above the tourist-tax table.
 - `tourist_tax` — tourist tax / accommodation tax (Kurtaxe / Beherbergungsabgabe). One position per guest/night bucket; rendered in the UI in a dedicated table.
 - `null` or any other value — ancillary services / "weitere Leistungen" (breakfast, cleaning fee, …).
 

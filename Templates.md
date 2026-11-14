@@ -105,9 +105,27 @@ Templates can be embedded into other templates and used as reusable building blo
 
 ### Compatibility Rules
 - `TEMPLATE_FILE_PDF` can be embedded into any template type.
+- `TEMPLATE_GENERAL_EMAIL` can be embedded into any email template type. It is rendered without a reservation or invoice, which makes it the right type for a shared mail signature.
 - All other template combinations require the same base type. Example: `TEMPLATE_RESERVATION_PDF` and `TEMPLATE_RESERVATION_EMAIL` are compatible with each other, but not with unrelated types.
 - Circular references are detected automatically.
 - Template includes are limited to a maximum nesting depth of 5 levels.
+
+## Language Variants
+With more than one guest language (**Settings → General → Guests**), every template in the list offers **Add language variant** (language icon). The variant starts as a copy of the template and is edited like any other template.
+
+- A variant is always rendered in its language: application texts (`{{ '...'|trans }}`), dates and the filters below follow it, also in the preview. Snippets inserted into a variant use its language.
+- Automatic mails to the booker (workflow action *Send email*, recipient *booker*) use the variant in the booker's language (**Customer → Language for mails**, set automatically by online booking and online check-in), for the mail itself and for attached PDF templates and invoice layouts. Without a matching variant the configured template is used. The attachment's file name comes from the variant's name, so name it the way guests should read it. Every other recipient gets the configured template.
+- An embedded template follows the language of the template it is embedded into: a variant shows the embedded template's variant in the same language, without one the embedded template itself. The sidebar therefore lists only the base template, not its variants.
+- A variant is never the default template and is not bound to a payment means. A template with variants can be deleted only after its variants.
+
+### Guest-language filters
+
+| Expression | Output |
+|---|---|
+| `[[ reservation1.booker.salutation\|salutation_label ]]` | The salutation in the language of the template, e.g. "Ms" for the stored "Frau". |
+| `[[ reservation1.appartment.roomCategory\|localized('name') ]]` | An operator text in the language of the template, falling back to the stored text. |
+
+`localized` works for the translatable fields: room category `name` and `details`, room `description`, price `description`, guest category `name`, tourist tax `name` and property (object) `checkInNote`.
 
 ## Example Templates
 

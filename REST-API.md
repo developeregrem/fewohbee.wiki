@@ -74,6 +74,15 @@ The file can be imported into API clients such as Postman or Insomnia, opened at
 
 Base URL: `https://your-installation/api/v1`
 
+**Event spaces.** A room category has a `kind`: `accommodation` or `event_space` (seminar room,
+hall, outdoor area). Event spaces are booked per day, but the API keeps the stored dates: a
+"night" of such a booking is a day, and `endDate` is the day after the last day. A one-day event
+on 4 August has `startDate` `2026-08-04` and `endDate` `2026-08-05`, while the web interface shows
+it as 04.08. – 04.08. The same applies to invoice lines (`apartments[].endDate`; `amount` counts
+days). Reservations name the kind in `apartment.kind`, invoice lines say `eventSpace: true`, and
+the price endpoints return `kind` with every room category. Occupancy figures and tourist tax
+leave event spaces out, turnover includes them.
+
 ### Query reservations
 
 ```
@@ -113,7 +122,7 @@ Response:
       "persons": 2,
       "guestCounts": {"1": 2},
       "status": {"id": 1, "name": "Confirmed"},
-      "apartment": {"id": 22, "number": "18", "description": "Double room"},
+      "apartment": {"id": 22, "number": "18", "description": "Double room", "kind": "accommodation"},
       "object": {"id": 3, "name": "Hotel"},
       "origin": "Website",
       "bookerName": "Doe John",
@@ -188,7 +197,7 @@ curl -H "Authorization: Bearer fwb_..." \
       ],
       "apartments": [
         {"id": 41, "number": "1", "description": "Doppelzimmer", "startDate": "2026-08-03", "endDate": "2026-08-06",
-         "beds": 2, "persons": 2, "amount": 3, "price": 90.00, "vat": 7.0,
+         "eventSpace": false, "beds": 2, "persons": 2, "amount": 3, "price": 90.00, "vat": 7.0,
          "includesVat": true, "isFlatPrice": false, "isPerRoom": true, "total": 270.00}
       ],
       "positions": [
@@ -321,7 +330,7 @@ Requires `availability:read` or `reservations:read`. Room counts per night, with
  "meta": {"start": "2026-09-01", "end": "2026-09-01", "objectId": 1, "roomCategoryId": 2, "count": 1}}
 ```
 
-`booked` counts rooms of reservations that block the room, `blocked` rooms blocked without such a reservation; a room that is both counts as booked.
+`booked` counts rooms of reservations that block the room, `blocked` rooms blocked without such a reservation; a room that is both counts as booked. Without `roomCategoryId` only accommodation is counted; event spaces appear only when their own room category is requested.
 
 ### Prices
 
@@ -357,8 +366,9 @@ GET /api/v1/prices
 ```json
 {"data": [{"id": 12, "type": "apartment", "description": "Double room high season", "price": 119.00,
   "vat": 7.0, "includesVat": true, "isFlatPrice": false, "isPerRoom": false, "numberOfPersons": 2,
-  "minStay": 3, "active": true, "roomCategory": {"id": 2, "name": "Double"},
-  "roomCategories": [{"id": 2, "name": "Double"}],
+  "extraPersonSurcharge": null, "minStay": 3, "active": true,
+  "roomCategory": {"id": 2, "name": "Double", "kind": "accommodation"},
+  "roomCategories": [{"id": 2, "name": "Double", "kind": "accommodation"}],
   "origins": [{"id": 1, "name": "Website"}], "allDays": true,
   "weekdays": {"monday": false, "tuesday": false, "wednesday": false, "thursday": false, "friday": false, "saturday": false, "sunday": false},
   "allPeriods": false, "periods": [{"startDate": "2026-06-01", "endDate": "2026-09-15"}],
@@ -372,13 +382,18 @@ GET /api/v1/prices
 A few fields decide how `price` is to be read: `isFlatPrice` means the amount covers the
 whole stay, `isPerRoom` means per room-night regardless of occupancy, and neither set means
 per person-night. `includesVat` says whether the amount is gross. `numberOfPersons` is matched
-**exactly** — there is no fallback to a lower occupancy, so a party of three finds no price
-in a room type that only has rows for one and two people.
+**exactly**, unless a per-room row has an `extraPersonSurcharge`: such a row serves every party
+up to the room's beds. Its price includes up to `numberOfPersons`, each further person adds the
+surcharge per night (80.00 for two people with a surcharge of 15.00 makes 110.00 for four and
+80.00 for one). A row for exactly the booked occupancy takes precedence. Without a surcharge there is no fallback to a
+lower occupancy, so a party of three finds no price in a room type that only has rows for one
+and two people.
 
 A price can apply to several room types, listed in `roomCategories`; an extra with an empty
 list applies to every room type. `roomCategory` is deprecated and only filled when a price has
 exactly one room type. The entries in `extras` returned by `/prices/quote` use the same two
-fields for compatibility.
+fields for compatibility. A price applies either to accommodation or to event spaces, never to
+both; for event spaces "per night" means per day.
 
 **Price quote:**
 
@@ -396,7 +411,8 @@ GET /api/v1/prices/quote
 | `originId` | Booking origin the prices are looked up for | the origin configured for online booking |
 
 `end` is the departure date and therefore exclusive: 1st to 8th is seven nights, exactly as
-in a reservation. Prices are linked to booking origins, so different origins legitimately
+in a reservation. For an event space `end` is the day after the last day and `nightCount`
+counts days: a one-day event on 1 September is `start=2026-09-01&end=2026-09-02`. Prices are linked to booking origins, so different origins legitimately
 yield different amounts — pass `originId` explicitly if you care which one is used.
 
 ```bash
@@ -408,7 +424,7 @@ curl -H "Authorization: Bearer fwb_..." \
 {"data": {
   "apartment": {"id": 7, "number": "7", "description": "Double room"},
   "object": {"id": 1, "name": "Main house"},
-  "roomCategory": {"id": 2, "name": "Double"},
+  "roomCategory": {"id": 2, "name": "Double", "kind": "accommodation"},
   "startDate": "2026-09-01", "endDate": "2026-09-08", "nightCount": 7, "persons": 3,
   "guestCounts": {"1": 2, "3": 1},
   "origin": {"id": 1, "name": "Website"},
@@ -442,7 +458,9 @@ Points worth knowing:
   not one averaged figure. `nights` is the night span; `amount` is the billed unit count
   (nights × persons for per-person rows, `1` for flat rows).
 - **`modifiers` are already part of the room total.** They are listed separately so you can show
-  a guest *why* their total differs from the room's list price. `room.gross`, `room.net` and
+  a guest *why* their total differs from the room's list price: guest-category adjustments and
+  the surcharge per additional person of a per-room price, e.g. "Surcharge per additional
+  person (7 nights × 1 person)". `room.gross`, `room.net` and
   `room.vat` are the VAT-resolved amounts; `room.base` and `room.modifiers` split the same total
   into room rate and adjustments, but in the stored flavour of the price rows — so they add up to
   `room.gross` only where those rows are VAT-inclusive.
@@ -491,6 +509,12 @@ Price rules and day prices change the rates: `baseUnitPrice` is the amount of th
 rules that applied, `dayPrice` the day price that replaced them (`null` otherwise), `limited`
 whether the change was held within the configured limits. Both can differ per branch, so pass
 `objectId` when you have more than one.
+
+A per-room row with a surcharge reports `includedPersons` (the persons its price includes) and
+`extraPersonSurcharge` (per further person and night, after price rules or a day price). Its
+`perNight` already contains the surcharge for the reported occupancy. Without `occupancy` the
+calendar lists the occupancies that have a price row of their own; pass another `occupancy` to
+see what a surcharge row makes of it.
 
 ### Day prices
 
@@ -606,7 +630,7 @@ totals — an explicit nil return rather than a missing row.
 
 ### Statistics
 
-All statistics endpoints require the `statistics:read` scope. Unlike the chart endpoints used by the web UI, the responses are locale-independent (ISO month keys like `2026-08` instead of localized month names).
+All statistics endpoints require the `statistics:read` scope. Unlike the chart endpoints used by the web UI, the responses are locale-independent (ISO month keys like `2026-08` instead of localized month names). Utilization and booking origins cover the accommodation only; the turnover includes event spaces.
 
 **Bed utilization per month (percent):**
 

@@ -36,3 +36,13 @@ Loop outside a table:
   [[ position.description ]]: [[ position.totalPrice ]] €<br>
 </span>
 ```
+
+## Event Spaces (`eventSpace`, `visibleEndDate`)
+Rooms whose category has the kind *Event space* (seminar room, hall) are booked per day, but the reservation stores the day after the last day as `endDate`, like a departure. Reservations and `apartmentPositions` therefore offer two fields:
+
+- `eventSpace` – `true` for an event space.
+- `visibleEndDate` – the end as the web interface shows it: the last day of an event, otherwise the same as `endDate`.
+
+```html
+<p>[[ reservation1.startDate|date('d.m.Y') ]] – [[ reservation1.visibleEndDate|date('d.m.Y') ]]</p>
+```
