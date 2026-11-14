@@ -53,9 +53,8 @@ destinations blocked.
 
 Exceptions apply to previews and scheduled imports and cannot be changed through the UI. Set the
 variable for both the web application and scheduled tasks; Docker deployments must pass it to
-both containers. Restart affected processes or containers afterwards. Redirects remain disabled,
-so use the direct feed URL. HTTP proxies are bypassed for iCal requests to prevent proxy-side DNS
-resolution from bypassing destination checks.
+both containers. Restart affected processes or containers afterwards. HTTP proxies are bypassed
+for iCal requests to prevent proxy-side DNS resolution from bypassing destination checks.
 
 ### Emails
 
