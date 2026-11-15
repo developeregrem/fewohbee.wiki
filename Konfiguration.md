@@ -8,7 +8,7 @@
 * open `.env` with a text editor and adjust it
   * set the application language via `LOCALE`
 
-    > Available `de` (German) and `en` (English)
+    > Available `de` (German), `en` (English), `el`(Greek)
 
   * set `APP_ENV` (prod|dev)
 
