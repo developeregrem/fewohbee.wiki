@@ -59,6 +59,33 @@ Example:
 [% endfor %]
 ```
 
+Regular Twig syntax (`{{ }}`, `{% %}`) works as well.
+
+### Allowed Twig Features
+Templates run in a sandbox. They can read data, but cannot change it, load files or other
+templates, or run program code. Allowed are:
+
+- **Tags:** `if`, `for`, `set`, `apply`
+- **Filters:** `abs`, `batch`, `capitalize`, `column`, `date`, `date_modify`, `default`, `escape`/`e`,
+  `filter`, `find`, `first`, `format`, `join`, `json_encode`, `keys`, `last`, `length`, `lower`,
+  `map`, `merge`, `nl2br`, `number_format`, `raw`, `reduce`, `replace`, `reverse`, `round`,
+  `slice`, `sort`, `spaceless`, `split`, `striptags`, `title`, `trim`, `upper`, `url_encode`,
+  `trans`, `localized`, `localized_amount`, `salutation_label`, `display_name`,
+  `calendar_entry_time`, `toBase64`, `toHex`
+- **Functions:** `date`, `range`, `min`, `max`, `cycle`, `payment_qr`, `guest_checkin_url`,
+  `guest_checkin_qr`, `getLocalizedMonth`, `getLocalizedDate`, `date_difference`,
+  `get_date_diff_amount`, `is_decimal_place_0`, `check_in_times`, `opening_hours`
+- **Tests:** `defined`, `empty`, `null`/`none`, `even`, `odd`, `iterable`, `divisible by`,
+  `same as`, `sequence`, `mapping`, `true`
+- **Data:** values of the documented variables, e.g. `reservation1.booker.lastname`. Only read
+  access works (getters starting with `get`, `is` or `has`); user accounts are not accessible.
+- `filter`, `map`, `sort`, `reduce` and `find` take arrow functions, e.g.
+  `[[ reservations|filter(r => r.persons > 2)|length ]]`.
+- Of the `app` variable, only `app.request.locale` remains available.
+
+Saving a template that uses anything else shows which tag, filter or function is not allowed.
+Operators can list all affected templates with `php bin/console app:templates:check`.
+
 ## Code Mode Autocomplete
 - Autocomplete shows suggestions for variables when you are inside of  `[[  ]]` or by using shortcut `ctrl + space`
 - Suggestions are type-aware (Entity, Collection, Array, Scalar, Date).

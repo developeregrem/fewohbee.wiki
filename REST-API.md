@@ -10,6 +10,7 @@ FewohBee provides a REST API to query data through a well-defined interface — 
 * [Endpoints](#endpoints)
   * [Query reservations](#query-reservations)
   * [Invoices](#invoices)
+  * [Rooms](#rooms)
   * [Occupancy calendar (iCal)](#occupancy-calendar-ical)
   * [Public holidays](#public-holidays)
   * [Custom calendars](#custom-calendars)
@@ -54,6 +55,7 @@ A token can be revoked (deleted) in the profile at any time.
 | `prices:read` | Read prices: price list, price quote, rate calendar | `ROLE_RESERVATIONS_RO` |
 | `tourist-tax:read` | Read tourist tax: settings and monthly report | `ROLE_OPERATIONS` |
 | `subsidiaries:read` | Read branch master data, opening hours and check-in times | `ROLE_RESERVATIONS_RO` |
+| `apartments:read` | Read room master data and IDs | `ROLE_RESERVATIONS_RO` |
 | `availability:read` | Read free, booked and blocked rooms per night, without reservation data (also allowed with `reservations:read`) | `ROLE_RESERVATIONS_RO` |
 | `prices:write` | Set and remove day prices | `ROLE_ADMIN` |
 
@@ -96,7 +98,7 @@ Requires the `reservations:read` scope.
 | `start` | Start of the date range (`YYYY-MM-DD`) | today |
 | `end` | End of the date range (`YYYY-MM-DD`), at most 180 days after `start` | = `start` |
 | `objectId` | Restrict to one property/object (ID) | all |
-| `apartmentId` | Restrict to one room (ID) | all |
+| `apartmentId` | Restrict to one [room](#rooms) by ID | all |
 | `statusId` | Reservation status, repeatable (`statusId=1,2` or `statusId[]=1&statusId[]=2`) | all blocking statuses |
 | `type` | `arrival`, `departure` or `inhouse` — only arrivals, departures or in-house guests | all |
 
@@ -212,6 +214,31 @@ curl -H "Authorization: Bearer fwb_..." \
 ```
 
 Notes on the amounts: `totals.gross` is the invoice total, `totals.vat` the VAT contained in it, and `totals.net` = gross − vat. The same three values are broken down per VAT rate in `vatRates`. `apartments` holds the accommodation lines (a snapshot of room, period and price at the time of invoicing), `positions` the remaining items. `reservations` links back to the reservations the invoice was created for.
+
+### Rooms
+
+```
+GET /api/v1/apartments
+```
+
+Requires `apartments:read`. Omit `objectId` to list all rooms, or pass a [branch](#branches)
+ID to narrow the list. A branch without rooms returns an empty list. Invalid or unknown
+branch IDs return `400`.
+
+```bash
+curl -H "Authorization: Bearer fwb_..." \
+  "https://your-installation/api/v1/apartments?objectId=3"
+```
+
+```json
+{"data": [{"id": 42, "number": "007", "description": "Garden room", "objectId": 3, "roomCategoryId": 5, "kind": "accommodation", "active": true}], "meta": {"count": 1}}
+```
+
+Use `number` and `description` to identify a room, then use its `id` as `apartmentId` in
+other calls, for example `GET /api/v1/reservations?apartmentId=42`. Room numbers are strings
+and either label may occur more than once. Inactive rooms are included for historical
+references. The `kind` is `accommodation` or `event_space`. Missing branch and category
+IDs are returned as `null`.
 
 ### Occupancy calendar (iCal)
 
