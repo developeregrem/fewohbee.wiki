@@ -165,7 +165,7 @@ _(not required if the `install.sh` script was used – the setup container print
 
   > If `SELF_SIGNED=true` is set in the `.env` file, the browser will show a security warning on the first visit. Accept the warning to proceed to the login page.
 
-* To get started with the application, please refer to the [Getting Started](https://www.fewohbee.de/documentation/manual-first-steps.html) guide.
+* To get started with the application, please refer to the [Getting Started](https://www.fewohbee.app/documentation/manual-first-steps.html) guide.
 
 <a name="reverse-proxy"></a>
 # Running behind a reverse proxy
